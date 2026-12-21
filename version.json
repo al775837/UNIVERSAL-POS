@@ -1,6 +1,6 @@
 {
-  "build":28,
-  "version": "v1.0.4 DEV28 TEST",
+  "build": 29,
+  "version": "v1.0.4 DEV29 TEST",
   "url": "https://al775837.github.io/UNIVERSAL-POS/",
-  "notes": "Rebuilt compact mobile presentation; preserves DEV26 scroll and installation."
+  "notes": "Rebuilt mobile shell with fixed checkout, compact reference controls and unchanged POS data."
 }
