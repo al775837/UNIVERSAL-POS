@@ -1,4 +1,4 @@
-# UNIVERSAL POS — v1.0.4 DEV25 TEST
+# UNIVERSAL POS — v1.0.4 DEV26 TEST
 
 Test release; not production verified. Mobile responsive layout, collapsible transaction panel, fixed actions and PWA shell. DEV24 recovery is available in Git history.
 
@@ -16,3 +16,6 @@ Select the receipt paper format matching the printer driver (58 mm, 80 mm, A4 or
 
 ## Updates and data
 Keep prior approved builds and export backups using available application controls before replacing the HTML. Automatic update behavior and backup/restore are not independently verified. Never commit real customer data, credentials or payment information to this public repository.
+
+## DEV26
+Preserves workspace scroll during modifier changes and rebuilds service worker lifecycle. SVG icon retained; PNG icons not yet included. Browser installation and offline startup require device verification. Do not clear browser storage to update.
