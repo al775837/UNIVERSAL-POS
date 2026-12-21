@@ -1,0 +1,1458 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Universal POS v1.0.4 DEV22 TEST</title><style>
+*{box-sizing:border-box}body{margin:0;background:#e9edf2;color:#252d37;font:14px system-ui}button,input,select,textarea{font:inherit;color:inherit}button{border:1px solid #cbd1d9;background:#f8f9fb;border-radius:6px;box-shadow:0 3px 5px #26364b24,inset 0 1px white;padding:10px;cursor:pointer;font-weight:600;min-height:40px}button:active,.active{background:#424c58;color:white;box-shadow:inset 0 2px 5px #0004}button:hover{filter:brightness(.97)}header{display:flex;align-items:center;gap:8px;padding:10px;flex-wrap:wrap;background:#f7f8fa}header strong{font-size:20px;margin-right:auto}main{display:grid;grid-template-columns:minmax(260px,31%) 1fr;gap:10px;padding:10px;min-height:calc(100dvh - 80px)}section{background:#f7f8fa;border:1px solid #d4dae2;border-radius:9px;padding:12px;min-width:0;box-shadow:0 3px 8px #26364b15}.ticket{display:flex;flex-direction:column;gap:8px}.lines{flex:1;overflow:auto;min-height:100px}.line{padding:10px 0;border-bottom:1px solid #d7dce2}.row{display:flex;align-items:center;gap:7px;flex-wrap:wrap}.between{justify-content:space-between}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(125px,1fr));gap:8px}.group{margin:12px 0}.group h3{font-size:14px;margin:0 0 8px}.tile{position:relative;min-height:76px;display:flex;align-items:center;justify-content:center;text-align:center;flex-direction:column;border:1px solid #cbd1d9;border-radius:6px;background:#f8f9fb;box-shadow:0 3px 5px #26364b24;cursor:pointer;padding:8px 30px}.tile.selected{background:#dce3e9;box-shadow:inset 0 2px 5px #0002}.tile button{position:absolute;box-shadow:none;border:0;background:transparent;padding:4px;min-height:32px}.tile .minus{left:0;top:10px}.tile .plus{right:0;top:10px}.tile .comment{position:static;font-size:11px;min-height:20px;padding:0}.pay{background:#27804d;color:white;font-size:19px}.muted{color:#66717e;font-size:12px}input,select,textarea{border:1px solid #cbd1d9;border-radius:5px;padding:8px;max-width:100%;background:white}dialog{border:1px solid #cbd1d9;border-radius:9px;width:min(620px,95vw);max-height:90vh;overflow:auto;box-shadow:0 10px 40px #0003}dialog::backdrop{background:#0005}label{display:block;margin:8px 0}#receipt{white-space:pre-wrap;font:13px monospace}body.dark{background:#252b33;color:#e9edf2}body.dark section,body.dark header,body.dark dialog{background:#353e49;color:white}body.dark button,body.dark .tile{background:#485361;color:white}body.dark .selected{background:#657385} @media(max-width:650px){main{grid-template-columns:1fr;padding:6px}.ticket{min-height:220px}.lines{max-height:32vh}header{gap:5px;padding:6px}header button{padding:6px;font-size:12px}.grid{grid-template-columns:repeat(2,minmax(0,1fr))}}@media print{body>*{display:none!important}dialog[open]{display:block!important;position:static;border:0;box-shadow:none;width:100%;max-height:none}dialog button,dialog h2,dialog .no-print{display:none!important}#receipt{width:var(--paper,72mm);color:black} }
+.single-work{grid-template-columns:1fr}.single-work #ticket{display:none}.current-line{background:#e0e5eb;border-radius:5px;padding:10px 6px}.workspace-tabs{display:flex;gap:6px;width:100%;overflow:auto}button:disabled{opacity:.45;cursor:not-allowed}.tile{min-height:84px}.tile .comment{margin-top:4px} @media(max-width:650px){.single-work{grid-template-columns:1fr}} header{flex-wrap:nowrap;overflow-x:auto;white-space:nowrap}header strong{flex-shrink:0}header button{flex-shrink:0}main{height:calc(100dvh - 68px);min-height:0}#work{overflow:auto}.ticket{box-shadow:none;border-radius:3px;overflow:hidden}.ticket button{box-shadow:none;border-radius:3px}.ticket .lines{min-height:0}.ticket-line{background:#f7f8fa;position:relative;transition:transform .16s;cursor:pointer;padding:8px 5px;border-radius:0}.ticket-line.current-line{background:#e1e5ea}.swipe-row{position:relative;overflow:hidden}.swipe-delete{position:absolute;right:0;top:0;height:100%;width:84px;background:#b83b3b;color:white;visibility:hidden}.swipe-row.open .swipe-delete{visibility:visible}.swipe-row.open .ticket-line{transform:translateX(-84px)}.line-actions button{min-height:28px;padding:3px 8px;border:0;background:transparent}.total{font-size:20px;padding:6px 0}.group{margin:8px 0}.tile{min-height:70px}.desktop-remove{opacity:0}.ticket-line:hover .desktop-remove,.ticket-line:focus-within .desktop-remove{opacity:1}body.dark .ticket-line{background:#353e49}body.dark .ticket-line.current-line{background:#526070}@media(pointer:coarse){.desktop-remove{display:none}.no-swipe .desktop-remove{display:inline-block;opacity:1}}@media(max-width:650px){main{height:calc(100dvh - 54px);grid-template-rows:minmax(180px,40%) minmax(0,1fr);gap:6px}.single-work{grid-template-rows:minmax(0,1fr)}.ticket{min-height:0;gap:3px;padding:6px}.ticket .lines{max-height:none}.ticket button{min-height:28px;padding:4px}.ticket .pay{font-size:15px}.ticket .total{font-size:16px;padding:0}#work{padding:7px}header strong{font-size:15px}header button{min-height:36px}.tile{min-height:65px}} .product-columns,.modifier-columns{display:flex;align-items:flex-start;gap:8px;overflow-x:auto;padding:8px 3px}.product-column,.modifier-columns>.group{flex:1 0 125px;min-width:125px;max-width:240px}.product-column>button{width:100%}.product-column .grid,.modifier-columns .grid{display:grid;grid-template-columns:1fr;gap:5px}.product-column .tile,.modifier-columns .tile{min-height:48px;padding:5px 22px}.product-column h3{background:#e1e5ea;padding:4px;text-align:center;margin:4px 0}.product-column .group{margin:5px 0}.tile.selected{background:#cbd1d7}.ticket{box-shadow:none}.ticket button{box-shadow:none}body{height:100dvh;overflow:hidden;display:flex;flex-direction:column}header{flex:0 0 auto}main{flex:1;min-height:0;height:auto;overflow:hidden}#work{min-height:0;display:flex;flex-direction:column;gap:6px;overflow:auto}#work:has(.pos-options),#work:has(.settings-shell){overflow:hidden}.categories{flex-wrap:nowrap;overflow-x:auto;flex-shrink:0}.categories button{flex-shrink:0}.pos-options{flex:1;min-height:0;overflow-x:auto;overflow-y:hidden;align-items:start}.pos-options .group{flex:0 0 145px;margin:0}.pos-options .tile{height:43px;min-height:43px;padding:2px 20px;font-size:12px}.pos-options .tile .comment{margin:0;min-height:12px;font-size:9px}.pos-options .tile .minus,.pos-options .tile .plus{top:5px}.pos-options h3{font-size:12px;margin:0 0 4px;background:#e1e5ea;text-align:center;padding:3px}.donebar{flex-shrink:0;justify-content:flex-end}.donebar button{min-width:120px}.menu-grid{display:grid;grid-auto-flow:column;grid-template-rows:repeat(3,60px);grid-auto-columns:150px;gap:8px;overflow-x:auto}.settings-shell{display:flex;gap:12px;flex:1;min-height:0}.settings-shell aside{display:flex;flex-direction:column;gap:4px;overflow:auto;flex:0 0 145px}.settings-shell aside button{min-height:30px;padding:4px;text-align:left}.settings-content{flex:1;min-width:0;overflow:auto}.settings-content label{display:grid;grid-template-columns:minmax(100px,180px) minmax(80px,240px);align-items:center;gap:8px}.settings-content h3{margin-top:0}@media(max-width:650px){.settings-shell aside{flex-basis:100px}.settings-content label{display:block}.settings-content input,.settings-content select{display:block;width:100%}.pos-options .group{flex-basis:125px}.pos-options .tile{height:43px}.menu-grid{grid-template-rows:repeat(2,48px);grid-auto-columns:115px}}
+.menu-grid{display:flex;flex:0 0 auto;flex-wrap:nowrap;overflow-x:auto;overflow-y:hidden;gap:8px;padding:3px 3px 7px;min-height:54px}.menu-grid>button{flex:1 0 112px;max-width:190px;min-height:46px;padding:5px 8px}.menu-ready{flex:1;display:grid;place-items:center;color:#68727d}.ticket{min-height:0}.ticket>.lines{flex:1 1 0;min-height:0;overflow-y:auto;overscroll-behavior:contain}.ticket>:not(.lines){flex-shrink:0}.pos-options{padding-bottom:10px}.pos-options .group{flex:0 0 145px}.pos-options .tile{height:43px;min-height:43px}.donebar button{width:100%}.ticket .line-actions button{box-shadow:none}.tile.selected{box-shadow:inset 0 1px 4px #0002}.ticket .current-line{box-shadow:none}.horizontal-options{display:flex;flex-direction:column;flex-wrap:wrap;align-content:flex-start}.horizontal-options>.group{flex:0 0 auto;max-width:none;width:auto}.horizontal-options .grid{display:flex}.horizontal-options .tile{width:125px}@media(max-width:650px){.menu-grid>button{flex:0 0 105px}.menu-grid{min-height:48px}.pos-options .group{flex-basis:125px}.horizontal-options>.group{flex-basis:auto}.ticket .lines{min-height:0}}
+dialog{background:#f4f5f7;color:#252d37;padding:20px;max-height:94dvh}dialog>h2{text-align:center;margin:0 24px 16px;font-size:18px}.modal-x{position:absolute;right:8px;top:8px;min-height:30px;padding:3px 10px}.receipt-actions{display:grid;grid-template-columns:repeat(3,1fr);gap:7px}.receipt-progress{height:4px;background:#cbd1d9}.receipt-progress i{display:block;height:100%;background:#64748b;transform-origin:left}.pos-options:not(.horizontal-options)>.group{flex:0 0 auto;max-width:none;min-width:125px}.pos-options:not(.horizontal-options) .grid{grid-auto-flow:column;grid-template-rows:repeat(var(--fitrows,5),43px);grid-template-columns:none;grid-auto-columns:145px}.pos-options.horizontal-options{flex-wrap:wrap;flex-direction:row;align-content:flex-start}.horizontal-options .grid{display:grid;grid-template-columns:repeat(var(--fitcols,3),125px)}.notice{text-align:center}.notice h2{margin:8px}.receipt-hidden{display:none}@media(max-height:650px){}@media print{.receipt-hidden{display:block!important}dialog .receipt-ui,dialog .modal-x{display:none!important}}
+.cash-dialog{width:min(360px,calc(100vw - 20px));box-sizing:border-box;padding:14px;background:#f4f5f7;max-height:calc(100dvh - 16px);overflow:auto}
+.cash-dialog>h2{font-size:15px;margin:0 24px 12px;text-align:center}.cash-dialog .modal-x{box-shadow:none;border:0;background:transparent;min-height:24px;padding:0 5px;top:9px;right:9px}
+.cash-center{text-align:center}.cash-due{font-size:12px;color:#626870}.cash-due strong{display:block;font-size:24px;color:inherit;margin:5px 0 10px}.cash-caption{text-align:center;font-size:11px;font-weight:600;margin-bottom:5px}
+.cash-quick,.cash-keys{display:grid;gap:6px;width:100%;grid-auto-flow:row}.cash-quick{grid-template-columns:repeat(6,minmax(0,1fr));margin-bottom:10px}.cash-keys{grid-template-columns:repeat(3,minmax(0,1fr))}.cash-dialog .cash-quick button,.cash-dialog .cash-keys button{width:100%;min-width:0;max-width:none;margin:0;border-radius:4px;background:#fff;color:#222;box-shadow:0 2px 3px #26364b15;padding:0;justify-self:stretch}.cash-dialog .cash-quick button{height:clamp(38px,7vh,54px);font-size:12px;min-height:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;padding:2px;container-type:inline-size}.cash-quick small{display:block;font-size:9px}.cash-quick .quick-amount{display:block;max-width:100%;font-size:min(12px,calc(100cqi / var(--chars) * 1.55));white-space:nowrap;line-height:1.2;font-variant-numeric:tabular-nums}.cash-dialog .cash-keys button{height:auto;aspect-ratio:1.4;min-height:0;font-size:23px}.cash-dialog .cash-quick button.chosen,.cash-dialog .cash-keys button:active{background:#c5cbd2;box-shadow:inset 0 2px 4px #0002}.cash-screen{display:block;background:#e4e7eb;border:1px solid #cbd1d9;border-radius:4px;padding:7px;margin-bottom:10px;font-size:12px;color:#626870}.cash-dialog .cash-display{display:block;width:100%;box-sizing:border-box;border:0;background:transparent;text-align:right;font-size:24px;font-weight:700;padding:0;color:#222;outline:none}.cash-balance{display:flex;justify-content:space-between;align-items:center;border-top:1px solid #d5d9de;margin-top:14px;padding-top:12px;font-size:14px}.cash-balance strong{font-size:18px}.cash-balance.enough strong{color:#28774c}.cash-dialog .no-print{display:grid;grid-template-columns:1fr 2fr;gap:6px}.cash-dialog #confirm{background:#28774c;color:white}.cash-dialog #confirm:disabled{opacity:.45}.cash-dialog .no-print button{min-height:40px;font-size:12px}.cash-dialog .receipt-ui+.no-print{grid-template-columns:1fr}
+
+.cash-dialog .cash-quick button:focus:not(:focus-visible){outline:none}.cash-dialog .cash-quick button.chosen{border-color:#aeb5bd}.cash-dialog .cash-quick button:focus-visible{outline:2px solid #64748b;outline-offset:1px}.cash-heading-icon{position:absolute;left:14px;top:14px;width:16px;height:16px}.cash-value{display:flex;justify-content:flex-end;align-items:center;color:#222;font-size:24px;font-weight:700}.cash-dialog .cash-display{width:100%;min-width:0}.cash-value span{margin-right:1px}.cash-value input{flex:none;max-width:calc(100% - 1em);font-variant-numeric:tabular-nums;letter-spacing:0}.receipt-dialog{width:min(340px,calc(100vw - 20px));padding:15px;background:#f4f5f7;box-sizing:border-box;border-radius:5px;max-height:calc(100dvh - 16px);overflow:auto}.receipt-ui{display:grid;gap:10px;color:#20252a}.receipt-head{text-align:center;display:grid;justify-items:center;gap:8px;border-bottom:1px solid #d5d9de;padding-bottom:15px}.receipt-head h2{margin:0;font-size:16px}.receipt-head small{color:#626870;font-size:12px}.receipt-success{color:#28774c;width:24px;height:24px}.receipt-line{display:flex;justify-content:space-between;align-items:center;font-size:13px}.receipt-change{background:#e4e7eb;border-radius:4px;text-align:center;padding:10px}.receipt-change small{color:#626870;font-size:11px}.receipt-change strong{display:block;color:#28774c;font-size:38px;line-height:1.15}.receipt-dialog .receipt-actions{gap:7px}.receipt-dialog .receipt-actions button{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;min-height:54px;width:100%;background:#fff;border-radius:4px;font-size:11px;box-shadow:0 2px 3px #26364b15}.receipt-actions svg{width:17px;height:17px}.receipt-dialog .receipt-done{width:100%;background:#414952;color:#fff;height:39px;border-radius:4px}.receipt-dialog #receiptCountdown{font-size:11px;color:#626870;margin:0;text-align:center}.receipt-dialog .receipt-progress{height:3px;border-radius:3px;overflow:hidden}.receipt-dialog #receiptContact:empty{display:none}.receipt-dialog .receipt-progress i{background:#64748b}.receipt-dialog #receiptContact input{max-width:100%}@media(max-height:680px){.cash-dialog .cash-keys button{aspect-ratio:auto;height:clamp(35px,8vh,65px)}}
+
+#modal.save-notice-dialog{width:min(536px,calc(100vw - 30px));padding:12px 16px;border:1px solid #d9dce0;border-radius:7px;background:#fafafa;color:#20252b;box-shadow:0 8px 28px #0002;overflow:auto}
+#modal .save-notice{display:flex;flex-direction:column;align-items:center;gap:7px;text-align:center}
+#modal .save-notice svg{color:#217342;flex:none}
+#modal .save-notice h2{font-size:13px;line-height:18px;margin:0;font-weight:650}
+#modal .save-notice p,#modal .save-notice small{font-size:10px;line-height:15px;color:#666;margin:0}
+#modal .save-notice .notice-ok{width:70px;min-height:30px;height:30px;padding:0;border:1px solid #414952;border-radius:4px;background:#414952;color:white;font-size:11px;font-weight:500;box-shadow:none}
+#modal .save-notice .notice-ok:focus-visible{outline:2px solid #64748b;outline-offset:2px}
+body.dark #modal.save-notice-dialog{background:#353e49;color:#fff}body.dark #modal .save-notice p,body.dark #modal .save-notice small{color:#d3d8df}body.dark #modal .save-notice svg{color:#7bd4a0}
+
+/* DEV10 approved cosmetic layer: shared surface states, no transaction logic changes. */
+body{--face:#f8f9fa;--edge:#bdc4cb;--hover-edge:#7b8794;--hover-face:#fff;--pressed:#c3cbd3;--lift:0 3px 3px -1px #0005,0 1px 1px #0002;--hover-lift:0 5px 4px -1px #0006,0 0 0 1px #aeb7c1;--inset:inset 0 3px 5px #0004,inset 0 -1px 1px #fff9}
+body.dark{--face:#485361;--edge:#687583;--hover-edge:#aab6c2;--hover-face:#596777;--pressed:#657385;--hover-lift:0 5px 4px -1px #0009,0 0 0 1px #8795a3}
+body :is(button,.tile){border-radius:4px;border-color:var(--edge);box-shadow:var(--lift);transition:background-color .12s,border-color .12s,box-shadow .12s,transform .12s;filter:none}
+body button:focus-visible,body .tile:focus-visible{outline:2px solid #64748b;outline-offset:2px}
+@media(hover:hover){body :is(button,.tile):not(:disabled):hover{border-color:var(--hover-edge);box-shadow:var(--hover-lift);filter:brightness(1.07);transform:translateY(-1px)}}
+body :is(button,.tile):not(:disabled):active,body :is(button.active,.tile.selected),body .cash-dialog .cash-quick button.chosen{box-shadow:var(--inset);transform:none;filter:none}
+body .tile.selected,body .cash-dialog .cash-quick button.chosen{background:var(--pressed)}
+body .tile button,body .modal-x,body .ticket button{box-shadow:none!important;transform:none!important;filter:none!important}
+body .tile button:hover,body .ticket button:not(.pay):hover{background:#8995a326}
+body .ticket button:active{background:#8995a34a}
+body .ticket .pay:hover{background:#328b5b}body .ticket .pay:active{background:#205e3c}
+body main{grid-template-columns:minmax(245px,24%) minmax(0,1fr)}body main.single-work{grid-template-columns:1fr}
+body .ticket{background:#f1f3f5;border:1px solid #c7ccd2;border-radius:4px;box-shadow:inset 0 0 0 1px #aeb5bd,inset 0 0 5px 2px #0004,inset 0 0 12px 2px #0002;padding:12px}
+body .ticket-line{background:transparent}body .ticket-line.current-line{background:#dce1e6}body.dark .ticket{background:#303842;box-shadow:inset 0 0 0 1px #20262d,inset 0 0 9px 3px #0008}body.dark .ticket-line.current-line{background:#526070}
+body section{border-radius:4px}body .categories,body .menu-grid,body .pos-options{padding-top:5px;padding-bottom:7px}body .settings-shell aside{padding:3px 4px 6px}
+body dialog,body #modal.save-notice-dialog{background:linear-gradient(145deg,#f8f9fa,#e9edf0);border:1px solid #b2bac2;border-radius:6px;box-shadow:inset 0 1px 1px 1px #fff,0 0 0 1px #0002,0 7px 12px -3px #0006,0 2px 4px #0003}
+body.dark dialog,body.dark #modal.save-notice-dialog{background:linear-gradient(145deg,#414b57,#303842);border-color:#687583;box-shadow:inset 0 1px 1px #ffffff30,0 7px 12px -3px #0009}
+body :is(input,select,textarea):not(.cash-display){box-shadow:inset 0 1px 3px #0002;border-color:#bfc6cd;border-radius:4px}
+body .cash-screen,body .receipt-change{box-shadow:inset 0 2px 5px #0002;border:1px solid #bfc6cd;background:#dce1e6}
+body .cash-dialog>h2{border-bottom:1px solid #cbd1d7;padding-bottom:9px}
+body .cash-dialog :is(.cash-quick,.cash-keys) button,body .receipt-dialog .receipt-actions button,body #modal .save-notice .notice-ok{box-shadow:var(--lift)}
+@media(hover:hover){body .cash-dialog :is(.cash-quick,.cash-keys) button:hover,body .receipt-dialog .receipt-actions button:hover,body #modal .save-notice .notice-ok:hover{box-shadow:var(--hover-lift);border-color:var(--hover-edge)}}
+body .cash-dialog :is(.cash-quick,.cash-keys) button:active,body .cash-dialog .cash-quick button.chosen{box-shadow:var(--inset)}
+body .cash-dialog .cash-display{width: min(100%, 9ch)}body .cash-value{gap:0}body .cash-value span{margin:0}
+@media(max-width:650px){body main{grid-template-columns:minmax(0,1fr)}body .ticket{padding:6px}body .cash-dialog{padding:12px}}
+@media(prefers-reduced-motion:reduce){body :is(button,.tile){transition:none;transform:none!important}}
+@media print{body dialog[open]{background:white;box-shadow:none;border:0}}
+
+body .menu-grid button[data-product],body .menu-edit-row button,body .tile[style*="--product-color"]{background:var(--product-color,var(--face));color:var(--product-ink,inherit)}
+body .menu-grid button[data-product].active,body .menu-edit-row button.active,body .tile[style*="--product-color"].selected{background:var(--product-color,var(--pressed));box-shadow:inset 0 3px 6px #0007,inset 0 0 0 2px #0004;filter:brightness(.86)}
+body .menu-edit-row{flex-wrap:wrap;margin-bottom:12px}body .menu-edit-row button{min-width:90px}body .settings-content{min-width:0;overflow:auto}body .mg-option{display:grid;grid-template-columns:repeat(auto-fit,minmax(105px,1fr));gap:6px;align-items:end}body .mg-option label{min-width:0}body .mg-option input{max-width:100%}
+#ticket{box-shadow:inset 3px 4px 9px #0004,inset -3px -3px 8px #0003!important}#nav .nav-action{display:inline-flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;min-width:65px;min-height:48px}#nav .nav-action svg{width:20px;height:20px}.tile[style*="--product-color"], [data-config-item][style*="--product-color"]{background:var(--product-color)!important;color:var(--product-ink)!important}.tile.selected[style*="--product-color"]{filter:brightness(.83)}.item-comment{min-width:130px;flex:1 1 150px;max-width:220px;display:flex;flex-direction:column;gap:6px}.item-comment textarea{width:100%;min-height:85px;box-sizing:border-box;resize:vertical;box-shadow:inset 0 2px 4px #0002}.item-fields{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:8px}.menu-config hr{border:0;border-top:1px solid #c6ccd2;margin:12px 0}.menu-edit-row{flex-wrap:wrap}.menu-config input{max-width:100%}@media(max-width:600px){#nav .nav-action{min-width:36px;min-height:36px}#nav .nav-action span{display:none}.item-comment{max-width:none;min-width:120px}}
+.comment-presets{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,105px),1fr));gap:5px;margin-bottom:8px}.comment-presets button{white-space:normal;overflow-wrap:anywhere}.keyboard-hint{display:block;margin:5px 0;font-size:10px}.preset-row{display:flex;flex-wrap:wrap;align-items:center;gap:5px;margin:6px 0}.preset-row>input{flex:1;min-width:100px}.preset-row label{display:flex;align-items:center;gap:4px}.preset-row input[type=checkbox]{width:auto}.preset-row button{min-width:30px}@media(pointer:coarse){.keyboard-hint{display:none}}
+.qty15.tile{padding:0!important;display:flex;flex-direction:column;min-height:54px;overflow:hidden}.qty15-hit{position:relative;display:grid;grid-template-columns:1fr 1fr;flex:1;min-height:46px;width:100%}.qty15-hit button{margin:0!important;border:0!important;border-radius:0!important;box-shadow:none!important;background:transparent!important;display:flex;align-items:center;justify-content:flex-start;padding:4px!important;min-width:0;font-size:16px;touch-action:manipulation}.qty15-hit button:last-of-type{justify-content:flex-end}.qty15-hit button:hover:not(:disabled){background:#8795a333!important}.qty15-hit button:active:not(:disabled){background:#8795a366!important}.qty15-label{position:absolute;inset:3px 19px;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;pointer-events:none;overflow-wrap:anywhere}.qty15-label b{font-size:11px}.qty15-comment{font-size:10px!important;min-height:20px!important;width:100%;margin:0!important;box-shadow:none!important}
+.qty16-first{min-height:54px;display:flex;flex-direction:column;align-items:center;justify-content:center}.qty15-hit button{color:inherit!important}
+/* DEV17: responsive modifier layout, flat comment rows and in-flow quantity controls. */
+body .pos-options{display:flex;flex-wrap:wrap;align-content:flex-start;align-items:flex-start;overflow:auto;gap:8px}
+body .pos-options:not(.horizontal-options)>.group{flex:var(--group-weight,1) 1 calc(118px * var(--group-weight,1));min-width:118px;max-width:none}
+body .pos-options:not(.horizontal-options) .grid{grid-auto-flow:row;grid-template-rows:none;grid-template-columns:repeat(var(--group-cols,1),minmax(0,1fr));grid-auto-columns:auto;grid-auto-rows:minmax(56px,auto);gap:5px}
+body .pos-options .tile{height:auto;min-height:56px;padding:4px;overflow-wrap:anywhere;min-width:0}
+body .pos-options .tile .comment{position:static;display:flex;align-items:center;justify-content:center;min-height:15px;padding:0 5px;color:inherit}
+body .pos-options .qty15.tile{padding:0!important;min-height:56px}
+body .qty15-hit{display:grid;grid-template-columns:minmax(22px,1fr) minmax(0,3fr) minmax(22px,1fr);min-height:56px;align-items:stretch}
+body .qty15-hit>button{position:static;grid-row:1;justify-content:center!important;padding:0!important;min-height:56px;min-width:0}
+body .qty15-hit>button:first-child{grid-column:1}body .qty15-hit>button:nth-child(2){grid-column:3}
+body .qty15-label{position:static;grid-column:2;grid-row:1;min-width:0;pointer-events:auto;padding:3px 0;gap:2px;line-height:1.15}
+body .qty15-label .qty15-comment{position:static;display:flex;align-items:center;justify-content:center;min-height:14px!important;padding:0!important;color:inherit}
+body .item-comment{flex:1.4 1 180px;min-width:180px;max-width:none}
+body .comment-presets{display:flex;flex-direction:column;gap:4px;margin:0 0 8px}
+body .comment-presets button.preset19{display:block;width:100%;min-height:32px;padding:6px 8px;margin:0;border:1px solid transparent;border-radius:3px;background:#e5e8eb;color:#293139;text-align:left;font-size:12px;font-weight:500;white-space:normal;overflow-wrap:anywhere;box-shadow:none!important;transform:none!important;filter:none!important;transition:none!important}
+body .comment-presets button.preset19[aria-pressed="true"]{background:#414b56;color:#fff}
+body.dark .comment-presets button.preset19{background:#485361;color:#fff}
+body.dark .comment-presets button.preset19[aria-pressed="true"]{background:#dce3e9;color:#252d37}
+body .comment-presets button.preset19:focus-visible{outline:2px solid #74879b;outline-offset:1px}
+body .item-comment .keyboard-hint{font-size:11px;line-height:1.5;white-space:normal}
+body .menu-grid{flex-wrap:wrap;overflow:visible}body .menu-grid>button{flex:1 1 105px;max-width:none;min-width:0}
+@media(max-width:600px){body .pos-options:not(.horizontal-options)>.group{flex-basis:calc(118px * var(--group-weight,1))}body .item-comment{flex-basis:100%;min-width:0}}
+
+/* DEV20: shared flat popup surface; main workspace unchanged. */
+@media screen {
+body dialog#modal,body #modal.save-notice-dialog{background:#f5f6f7;border:1px solid #b9c0c7;box-shadow:0 2px 5px #00000014}
+body.dark dialog#modal,body.dark #modal.save-notice-dialog{background:#353e49;border-color:#687583;box-shadow:0 2px 5px #00000026}
+body dialog#modal :is(button,.tile){box-shadow:none!important;transform:none!important;filter:none!important;border-color:#c5cbd1;transition:background-color .12s,border-color .12s}
+body dialog#modal :is(button,.tile):not(:disabled):hover{background-color:#e2e6ea;border-color:#aab4be}
+body dialog#modal :is(button,.tile):not(:disabled):active,body dialog#modal :is(button.active,button.chosen,.tile.selected){background-color:#c5cbd2;color:#202830;border-color:#aeb5bd}
+body dialog#modal :is(#confirm,.receipt-done,.notice-ok):not(:disabled):hover{background-color:#52616e;color:white}
+body dialog#modal #confirm:not(:disabled):hover{background-color:#246941}
+body dialog#modal :is(input,select,textarea,.cash-screen,.receipt-change,section){box-shadow:none!important}
+body.dark dialog#modal :is(button,.tile):not(:disabled):hover{background-color:#53616e;color:white}
+body.dark dialog#modal :is(button,.tile):not(:disabled):active,body.dark dialog#modal :is(button.active,button.chosen,.tile.selected){background-color:#657382;color:white}
+}
+</style><header id="nav"></header><style id="receiptCSS21">.rc-settings{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px}.rc-settings label{display:block;margin:8px 0}.rc-settings textarea{width:100%}.rc-settings input[type=checkbox]{width:auto}.rc-paper{box-sizing:border-box;max-width:100%;background:white;color:#171717;padding:12px;font:12px/1.45 Arial,sans-serif;overflow-wrap:anywhere;margin:auto;text-align:left}.rc-paper hr{border:0;border-top:1px dashed #999;margin:8px 0}.rc-row{display:flex;justify-content:space-between;gap:8px;margin:4px 0}.rc-row span:first-child{min-width:0;overflow-wrap:anywhere}.rc-row span:last-child{max-width:55%;overflow-wrap:anywhere;text-align:right;flex-shrink:0}.rc-name{text-align:center;font-size:21px;font-weight:900}.rc-center{text-align:center;white-space:pre-wrap}.rc-bold{font-weight:bold}.rc-total{font-size:19px;font-weight:bold}.rc-detail{font-size:10px;padding-left:12px;white-space:pre-wrap}.rc-footer{margin-top:8px}.rc-logo{max-height:140px;object-fit:contain}.rc-code{width:90px;display:block;margin:auto}.rc-bar{width:100%;max-height:55px;display:block;margin:auto}@media(max-width:700px){.rc-settings{grid-template-columns:1fr}}@media print{.rc-paper{max-width:100%;padding:2mm}.rc-logo{filter:grayscale(1) contrast(1.4)}#receipt{width:auto!important;max-width:none!important}}</style><main><section class="ticket" id="ticket"></section><section id="work"></section></main><dialog id="modal"></dialog><script>
+const $=id=>document.getElementById(id), esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c])), money=n=>'$'+(n/100).toFixed(2), uid=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,7);const defaults={name:'Universal POS',tax:8.25,theme:'light',pictures:false,workspace:'single',quickCash:'5,10,20,50,100',paper:'72mm',logo:'',products:[{id:'b',name:'Burrito',category:'Food',price:1399,groups:[{name:'Protein',mode:'repeat',items:[['Steak',0],['Chicken',0],['Carnitas',0]]},{name:'Rice',mode:'repeat',items:[['White Rice',0],['Brown Rice',0],['No Rice',0]]},{name:'Beans',mode:'repeat',items:[['Black Beans',0],['Pinto Beans',0],['No Beans',0]]},{name:'Extras',mode:'repeat',items:[['Extra Cheese',100],['Guacamole',150],['Sour Cream',50],['Extra Steak',350]]},{name:'Remove',mode:'multiple',items:[['No Onions',0],['No Tomatoes',0]]}]},{id:'t',name:'Tacos',category:'Food',price:399,groups:[]},{id:'d',name:'Drink',category:'Drinks',price:350,groups:[]},{id:'r',name:'T-shirt',category:'Retail',price:1999,groups:[{name:'Size',mode:'single',items:[['Small',0],['Medium',0],['Large',0]]}]}],orders:[],audit:[],cash:[],held:[],cart:[],discount:0};function clonePOS(value){return JSON.parse(JSON.stringify(value))}let storageWarning=false;let db;try{db=JSON.parse(localStorage.getItem('universal-pos-v1'))||clonePOS(defaults)}catch{storageWarning=true;db=clonePOS(defaults)}let page='Sales',cat='All',selected=null,opened=['Sales'],splitPage='Sales';db.workspace ||= 'single';db.cart.forEach(l=>{l.mods ||= {};l.groups ||= db.products.find(p=>p.id===l.productId)?.groups||[];Object.values(l.mods).forEach(m=>m.notes ||= [])});selected=db.cart.at(-1)?.id||null;db.quickCash ||= '5,10,20,50,100';function save(){try{localStorage.setItem('universal-pos-v1',JSON.stringify(db));return true}catch(e){storageWarning=true;showStorageWarning();return false}}function showStorageWarning(){if(document.getElementById('storageWarning'))return;const e=document.createElement('div');e.id='storageWarning';e.setAttribute('role','alert');e.style.cssText='position:fixed;bottom:0;left:0;right:0;z-index:9999;background:#fff4d6;color:#442f00;padding:8px;text-align:center;font-size:12px';e.textContent='Persistent storage unavailable. Use a hosted or installed copy before recording real sales.';document.body.appendChild(e)}function audit(action,detail){db.audit.push({time:new Date().toISOString(),action,detail});save()}function totals(){let sub=db.cart.reduce((s,l)=>s+lineTotal(l),0),disc=Math.round(sub*db.discount/100),tax=Math.round((sub-disc)*db.tax/100);return{sub,disc,tax,total:sub-disc+tax}}function lineTotal(l){if(!validLine(l))return 0;let base=l.price;for(let [k,m] of Object.entries(l.mods))if(m.qty&&l.groups[Number(k.split('_')[0])]?.basePrice)base=m.price;return l.qty*(base+Object.entries(l.mods).reduce((s,[k,m])=>s+(l.groups[Number(k.split('_')[0])]?.basePrice?0:m.price*m.qty),0))}function btn(t,fn,cls=''){return `<button class="${cls}" onclick="${fn}">${t}</button>`}function originalRender(){document.body.className=(db.theme==='dark'?'dark':'')+(db.swipe===false?' no-swipe':'');document.documentElement.style.setProperty('--paper',db.paper);$('nav').innerHTML=`<strong>${esc(db.name)} <small class="muted">v1.0.4 DEV22 TEST</small></strong>`+['Sales','Orders','Inventory','Reports','Cash','Settings'].map(p=>btn(navIcon(p)+'<span>'+p+'</span>',`navigate('${p}')`,'nav-action '+(page===p?'active':''))).join('');document.querySelector('main').classList.toggle('single-work',page!=='Sales'&&!(db.workspace==='split'&&splitPage==='Sales'));renderTicket();if(db.workspace==='tabs')$('nav').insertAdjacentHTML('beforeend','<div class="workspace-tabs">'+opened.map(p=>btn(p,`navigate('${p}')`,page===p?'active':'')).join('')+'</div>');let w=$('work');if(page==='Sales'){renderSales(w)}else if(page==='Orders'){w.innerHTML='<h2>Orders</h2>'+db.held.map((o,i)=>`<div class="line">Held order ${esc(o.id)} ${btn('Resume',`resume(${i})`)}</div>`).join('')+db.orders.slice().reverse().map(o=>`<div class="line row between">${esc(o.id)} · ${money(o.total)} · ${esc(o.method)} ${o.refunded?'REFUNDED':''}${btn('Receipt',`receipt('${o.id}')`)}${!o.refunded?btn('Void / refund',`refund('${o.id}')`):''}</div>`).join('')}else if(page==='Inventory'){w.innerHTML='<h2>Product catalog</h2>'+btn('+ Product','editProduct()')+db.products.map(p=>`<div class="line row between">${esc(p.category)} / ${esc(p.name)} ${money(p.price)} ${btn('Edit',`editProduct('${p.id}')`)}</div>`).join('')}else if(page==='Cash'){w.innerHTML='<h2>Cash management</h2>'+btn('Pay in',`cash('Pay in')`)+btn('Pay out',`cash('Pay out')`)+db.cash.map(c=>`<div class="line">${esc(c.time)} · ${esc(c.type)} · ${money(c.amount)} · ${esc(c.reason)}</div>`).join('')}else if(page==='Reports'){w.innerHTML=`<h2>Reports</h2><p>Net recorded sales: ${money(db.orders.filter(o=>!o.refunded).reduce((s,o)=>s+o.total,0))}</p><h3>Audit history</h3>`+db.audit.slice().reverse().map(a=>`<div class="line">${esc(a.time)} · ${esc(a.action)} · ${esc(a.detail)}</div>`).join('')}else{w.innerHTML=`<h2>Settings</h2><label>Business name <input id="bn" value="${esc(db.name)}"></label><label>Tax % <input id="tax" type="number" min="0" max="100" value="${db.tax}"></label><label>Theme <select id="theme"><option>light</option><option ${db.theme==='dark'?'selected':''}>dark</option></select></label><label>Product pictures <select id="pics"><option value="false">Off</option><option value="true" ${db.pictures?'selected':''}>On</option></select></label><label>Receipt width <select id="paper">${['48mm','72mm','190mm'].map(p=>`<option ${p===db.paper?'selected':''}>${p}</option>`).join('')}</select></label>${btn('Save settings','settings()')}<h3>Workspace</h3><label>Mode <select id="workspace">${['single','tabs','split'].map(x=>`<option ${db.workspace===x?'selected':''}>${x}</option>`).join('')}</select></label><label>Quick cash amounts ($, comma separated) <input id="quickCash" value="${esc(db.quickCash)}"></label>${btn('Save settings','settings()')}<h3>Transaction controls</h3><label>Swipe removal <select id="swipe"><option value="true">On</option><option value="false" ${db.swipe===false?'selected':''}>Off</option></select></label><label>Require removal reason <select id="requireReason"><option value="true">On</option><option value="false" ${db.requireReason===false?'selected':''}>Off</option></select></label>${btn('Save settings','settings()')}<h3>Layout and authorization</h3><label>Modifier layout <select id="layout">${['products','columns','horizontal'].map(x=>`<option ${db.layout===x?'selected':''}>${x}</option>`).join('')}</select></label><label>Local manager code <input id="managerCode" type="password" value="${esc(db.managerCode||'')}"></label><label>Cashier label <input id="employee" value="${esc(db.employee||'')}"></label><label>Update manifest URL <input id="updateUrl" value="${esc(db.updateUrl||'')}"></label>${btn('Save settings','settings()')}${btn('Check for Updates','checkUpdates()')}<h3>Storage</h3>${btn('Backup JSON','backup()')}<label>Restore backup <input type="file" accept=".json" onchange="restore(this)"></label><p class="muted">Local browser storage. Export backups regularly.</p>`}}function renderTicket(){let t=totals(),ticket=$('ticket'),scroll=ticket.querySelector('.lines')?.scrollTop||0;ticket.innerHTML=`<div class="row between"><b>Current transaction</b>${btn('Hold','hold()')}</div><div class="lines">${db.cart.map(l=>`<div class="swipe-row" data-line="${esc(l.id)}"><button class="swipe-delete" onclick="removeLine('${l.id}')">Remove</button><div class="line ticket-line ${selected===l.id?'current-line':''}" onclick="selectLine('${l.id}')"><div class="row between"><b>${l.qty} × ${esc(lineLabel(l))}</b><b>${money(lineTotal(l))}</b></div>${Object.entries(l.mods||{}).filter(([k,m])=>m.qty&&!l.groups[+k.split('_')[0]]?.basePrice).map(([k,m])=>`<div class="muted">↳ ${m.qty} × ${esc(m.name)} ${m.price?money(m.price*m.qty):''} ${esc((m.notes||[]).filter(Boolean).join('; '))}</div>`).join('')}<div class="muted">${esc(l.note)}</div><div class="row line-actions" onclick="event.stopPropagation()">${btn('−',`quantity('${l.id}',-1)`)}${btn('+',`quantity('${l.id}',1)`)}${btn('Remove',`removeLine('${l.id}')`,'desktop-remove')}</div></div></div>`).join('')||'No items added'}</div><div class="row between">Subtotal <b>${money(t.sub)}</b></div><div class="row between">Discount <b>−${money(t.disc)}</b></div><div class="row between">Tax <b>${money(t.tax)}</b></div><div class="row between total"><b>Total</b><b>${money(t.total)}</b></div><div class="row">${btn('Discount','discount()')}${btn('Remove ticket','removeTicket()')}</div>${btn('Pay '+money(t.total),'payment()','pay')}`;ticket.querySelector('.lines').scrollTop=scroll;bindSwipe()}
+function lineLabel(l){let base=Object.entries(l.mods||{}).find(([k,m])=>m.qty&&l.groups[+k.split('_')[0]]?.basePrice);return (base?base[1].name+' ':'')+l.name}
+function selectLine(id){if(draftItem&&!doneItem())return;selected=id;page='Sales';render()}
+function bindSwipe(){document.querySelectorAll('.swipe-row').forEach(row=>{let x,y;row.addEventListener('touchstart',e=>{x=e.touches[0].clientX;y=e.touches[0].clientY},{passive:true});row.addEventListener('touchend',e=>{if(db.swipe===false)return;let dx=e.changedTouches[0].clientX-x,dy=e.changedTouches[0].clientY-y;if(Math.abs(dx)<45||Math.abs(dx)<Math.abs(dy))return;document.querySelectorAll('.swipe-row.open').forEach(r=>r.classList.remove('open'));if(dx<0)row.classList.add('open')},{passive:true})})}
+const commentIcon17=`<svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 4h16v12H9l-5 4z"/></svg>`;
+function originalTile(p,l,g,gi,i){let [n,price]=g.items[i],k=gi+'_'+i,q=l?.mods[k]?.qty||0;return `<div class="tile ${q?'selected':''}" onclick="choose('${p.id}',${gi},${i})">${q&&g.mode==='repeat'?`<button class="minus" onclick="event.stopPropagation();mod('${l.id}',${gi},${i},-1)">−</button><button class="plus" onclick="event.stopPropagation();mod('${l.id}',${gi},${i},1)">+</button>`:''}<b>${esc(n)}</b><small>${q&&g.mode==='repeat'?'×'+q+' ':''}${price?money(price):''}</small>${q?`<button class="comment" onclick="event.stopPropagation();note('${l.id}','${k}')" aria-label="Modifier comment" title="Modifier comment">${commentIcon17}</button>`:''}</div>`}
+function choose(id,g,i){let l=activeLine();if(l&&l.productId===id)mod(l.id,g,i,1)}
+function renderSales(w){let l=activeLine(),ps=db.products.filter(p=>visibleProduct(p)&&(cat==='All'||p.category.toLowerCase()===cat.toLowerCase()));let cats=[...new Map([...menuNames(),...db.products.filter(visibleProduct).map(p=>p.category)].filter(c=>c.toLowerCase()!=='retail'||['Retail','Custom'].includes(db.businessType)).map(c=>[c.toLowerCase(),c])).values()];let head=p=>`<button class="${l?.productId===p.id?'active':''}" data-product="${esc(p.id)}" style="${productStyle(p)}">${db.pictures&&p.image?`<img src="${esc(p.image)}" style="max-height:36px">`:''}${esc(p.name)}${db.headerPrices===true?'<br>'+money(p.price):''}</button>`;let groups=l?l.groups.map((g,gi)=>({g,gi})):[];let columns=groups.map(({g,gi})=>`<div class="group" style="--group-weight:${Math.max(1,Math.ceil(g.items.filter((_,i)=>!hiddenOption(l,g,i)).length/8))}"><h3>${esc(g.name)}</h3><div class="grid" style="--group-cols:${Math.max(1,Math.ceil(g.items.filter((_,i)=>!hiddenOption(l,g,i)).length/8))}">${g.items.map((_,i)=>i).filter(i=>!hiddenOption(l,g,i)).map(i=>optionTile(l,l,g,gi,i)).join('')}</div></div>`).join('');w.innerHTML=`<div class="row categories">${['All',...cats].map(c=>`<button data-cat="${esc(c)}" class="${cat===c?'active':''}">${esc(c)}</button>`).join('')}${btn('+ Item','quickEntry16()')}</div><div class="menu-grid">${ps.map(head).join('')}</div>${l?`<div class="row between"><b>${esc(l.name)}</b></div><div class="modifier-columns pos-options ${db.layout==='horizontal'?'horizontal-options':''}">${columns}${commentPanel(l)}</div><div class="row donebar">${btn('DONE','doneItem()','active')}</div>`:`<div class="menu-ready">Select a main product</div>`}`;fitOptions();w.querySelectorAll('[data-cat]').forEach(b=>b.onclick=()=>{cat=b.dataset.cat;renderSales(w)});w.querySelectorAll('[data-product]').forEach(b=>b.onclick=()=>{if(activeLine()){if(!doneItem())return;}add(b.dataset.product)})}
+function visibleProduct(p){return db.businessType==='Retail'||db.businessType==='Custom'||p.category.toLowerCase()!=='retail'}
+function hasBase(l){return Object.entries(l.mods).some(([k,m])=>m.qty&&l.groups[+k.split('_')[0]]?.basePrice)}
+function legacyDoneItem(){let l=db.cart.find(x=>x.id===selected);if(l&&l.groups.some((g,i)=>(g.basePrice||g.required)&&!Object.entries(l.mods).some(([k,m])=>k.startsWith(i+'_')&&m.qty)))return alert('Complete required selections first.');selected=null;save();render();return true}
+function hiddenOption(l,g,i){return /extra ingredients|extra toppings/i.test(g.name)&&(g.rules?.[g.items[i][0]]||db.optionRules?.[g.items[i][0]])?.extras===false}
+function blocked(l,g,i){if(!l||/^no /i.test(g.items[i][0]))return false;let n=g.items[i][0].toLowerCase().replace(/^extra /,'');return Object.values(l.mods).some(m=>m.qty&&m.name.toLowerCase()==='no '+n)}
+function legacyAdd(id){let p=db.products.find(x=>x.id===id),l={...clonePOS(p),productId:p.id,id:uid(),qty:1,mods:{},note:''};db.cart.push(l);selected=l.id;audit('Add item',l.name);render()}
+function quantity(id,d){let l=db.cart.find(x=>x.id===id);if(l.qty+d<1)return removeLine(id);l.qty+=d;audit('Quantity',l.name+' '+d);render()}function originalMod(id,g,i,d){let l=activeLine()?.id===id?activeLine():db.cart.find(x=>x.id===id),group=l.groups[g],k=g+'_'+i,[name,price]=group.items[i],m=l.mods[k]||{name,price,qty:0,notes:[]};if(d>0&&group.mode==='single')Object.keys(l.mods).filter(x=>x.startsWith(g+'_')&&x!==k).forEach(x=>{audit('Modifier removed',l.mods[x].name);delete l.mods[x]});let next=Math.max(0,m.qty+d);if(group.mode!=='repeat')next=Math.min(1,next);if(group.max&&d>0&&Object.entries(l.mods).filter(([x])=>x.startsWith(g+'_')&&x!==k).reduce((s,[x,v])=>s+v.qty,0)+next>group.max)return; m.qty=next;m.notes=Array.from({length:next},(_,j)=>m.notes[j]||'');l.mods[k]=m;if(draftItem===l&&validLine(l)){db.cart.push(l);draftItem=null;audit('Add item',l.name)}audit('Modifier quantity',name+' '+next);render()}function note(id,k){let l=activeLine()?.id===id?activeLine():db.cart.find(x=>x.id===id),m=k?l.mods[k]:null;openModal('Comments',m?Array.from({length:m.qty},(_,i)=>`<label>Portion ${i+1}<textarea id="n${i}">${esc(m.notes[i]||'')}</textarea></label>`).join(''):`<textarea id="n0">${esc(l.note)}</textarea>`,()=>{if(m)m.notes=Array.from({length:m.qty},(_,i)=>$('n'+i).value);else l.note=$('n0').value;audit('Comment edited',m?.name||l.name);render()})}function removeLine(id){let l=db.cart.find(x=>x.id===id);if(!l)return;audit('Remove item',JSON.stringify({ticket:db.ticketId,item:l,employee:db.employee||'Local cashier'}));db.cart=db.cart.filter(x=>x.id!==id);if(selected===id)selected=db.cart.at(-1)?.id||null;save();render()}
+function voidOrder(){if(!db.cart.length)return;if(!db.managerCode)return alert('Configure a manager code in Settings first.');openModal('Manager authorization','<label>Manager code<input id="managerAuth" type="password" inputmode="numeric"></label><label>Void reason<textarea id="voidReason"></textarea></label><p id="voidError"></p>',()=>{if($('managerAuth').value!==db.managerCode||!$('voidReason').value.trim()){$('voidError').textContent='Valid manager code and reason required';return false}audit('Void order',JSON.stringify({ticket:db.ticketId,items:db.cart,reason:$('voidReason').value,employee:db.employee||'Local cashier',manager:'Local manager'}));db.cart=[];db.discount=0;selected=null;db.ticketId=uid();save();render()})}
+function discount(){let v=prompt('Discount percentage',db.discount);if(v===null)return;let n=Number(v);if(!Number.isFinite(n)||n<0||n>100)return;db.discount=n;audit('Discount',String(n));render()}function hold(){if(!doneItem()||!db.cart.length)return;db.held.push({id:uid(),cart:db.cart,discount:db.discount});db.cart=[];db.discount=0;selected=null;audit('Hold','Order held');render()}function resume(i){if(db.cart.length)return alert('Hold current order first');let o=db.held.splice(i,1)[0];db.cart=o.cart;db.discount=o.discount;page='Sales';audit('Resume',o.id);render()}function openModal(title,html,fn){let m=$('modal');m.className='';m.innerHTML=`<button class="modal-x" aria-label="Close" onclick="$('modal').close()">×</button><h2>${esc(title)}</h2>${html}<div class="row no-print" style="margin-top:12px">${btn('Close',"$('modal').close()")}${fn?'<button id="confirm">Save</button>':''}</div>`;if(fn)$('confirm').onclick=()=>{if(fn()!==false){m.close();if(title==='Product setup')notify('Product saved');else if(title==='Manager authorization')notify('Operation completed');}};if(/^(Card payment|Record external payment|Manager authorization)$/i.test(title)&&db.cart.length){let b=m.querySelector('.no-print button');b.textContent='RETURN';b.onclick=payment}if(!m.open)m.showModal()}function navigate(p){page=p;if(!opened.includes(p))opened.push(p);render()}function payment(){if(!validatePayment()||!db.cart.length)return;openModal('Payment '+money(totals().total),`<div class="grid">${btn('Cash','cashPayment()')}${btn('Card','cardPayment()')}${btn('Other external','externalPayment()')}${btn('Void order','voidOrder()')}</div>`)}function finishPayment(method,a,detail=''){if(!validatePayment())return false;let t=totals();if(!db.cart.length||!Number.isSafeInteger(a)||a<t.total)return false;let o={id:db.ticketId,time:new Date().toISOString(),cart:db.cart,cashier:db.employee,...t,method,received:a,change:a-t.total,detail};db.orders.push(o);db.cart=[];db.discount=0;selected=null;db.ticketId=uid();audit('Payment recorded',o.id);render();setTimeout(()=>paymentReceipt(o.id),0);return true}function cashSet(n){$('received').value=(n/100).toFixed(2);cashUpdate()}function cashKey(k){let e=$('received');if(k==='Clear')e.value='';else if(k==='⌫')e.value=e.value.slice(0,-1);else if(/^\d*(\.\d{0,2})?$/.test(e.value+k))e.value+=k;cashUpdate()}function cardPayment(){openModal('Card payment',`<h2>Due ${money(totals().total)}</h2><div class="grid">${['Tap / contactless','Insert chip','Swipe','Manual entry','External terminal'].map(x=>btn(x,`cardMethod('${x}')`)).join('')}</div><p id="cardStatus">Choose a method. Live processing requires a connected payment provider.</p>`)}function cardMethod(m){if(m==='External terminal')return externalPayment();$('cardStatus').textContent=m+': unavailable until a certified payment provider is connected. Do not enter card data into this POS.'}function externalPayment(){openModal('Record external payment',`<p>Only confirm after payment has been approved on a separate terminal.</p><label>Authorization reference (optional)<input id="ref"></label><label><input type="checkbox" id="approved"> Payment approved externally</label>`,()=>{if(!$('approved').checked)return false;return finishPayment('External card (record only)',totals().total,$('ref').value)});$('confirm').textContent='Record payment'}function refund(id){let o=db.orders.find(x=>x.id===id);if(!o||o.refunded)return;if(!db.managerCode)return openModal('Manager authorization','Configure a manager code in Settings first.');openModal('Manager authorization',`<p>Reverse recorded transaction ${esc(id)}. External payments must be reversed with the payment provider separately.</p><label>Manager code<input id="managerAuth" type="password"></label><label>Reason<textarea id="voidReason"></textarea></label><p id="voidError"></p>`,()=>{if($('managerAuth').value!==db.managerCode||!$('voidReason').value.trim()){$('voidError').textContent='Valid manager code and reason required';return false}o.refunded=true;o.reversal={time:new Date().toISOString(),reason:$('voidReason').value,employee:db.employee||'Local cashier',manager:'Local manager'};audit('Closed transaction reversal',JSON.stringify({id,items:o.cart,total:o.total,...o.reversal}));render()})}function sendReceipt(sms){let to=prompt(sms?'Phone number':'Email address');if(to)location.href=(sms?'sms:':'mailto:')+encodeURIComponent(to)+(sms?'?body=':'?subject=Receipt&body=')+encodeURIComponent($('receipt').textContent)}function cash(type){let a=prompt('Amount ($)');if(a===null||!Number.isFinite(+a)||+a<=0)return;let r=prompt('Reason');if(!r)return;db.cash.push({type,amount:Math.round(+a*100),reason:r,time:new Date().toISOString()});audit(type,r);render()}function legacyEditProduct(id){let p=db.products.find(x=>x.id===id)||{id:uid(),name:'',category:'',price:0,groups:[],color:'',image:''};openModal('Product setup',`<label>Name <input id="pn" value="${esc(p.name)}"></label><label>Category <input id="pc" value="${esc(p.category)}"></label><label>Price ($) <input id="pp" type="number" step=".01" value="${p.price/100}"></label><label>Color <input id="pcolor" type="color" value="${esc(p.color||'#f8f9fb')}"></label><label>Image URL <input id="pi" value="${esc(p.image||'')}"></label><label>Modifier groups (JSON: name, mode, optional max, items as [label, cents])<textarea id="pg" rows="10" style="width:100%">${esc(JSON.stringify(p.groups,null,2))}</textarea></label>`,()=>{try{let groups=JSON.parse($('pg').value),price=Math.round(Number($('pp').value)*100);if(!Array.isArray(groups)||!groups.every(g=>typeof g.name==='string'&&['single','multiple','repeat'].includes(g.mode)&&Array.isArray(g.items)&&g.items.every(i=>Array.isArray(i)&&typeof i[0]==='string'&&Number.isInteger(i[1])&&i[1]>=0))||!$('pn').value.trim()||!Number.isFinite(price)||price<0)throw Error();Object.assign(p,{name:$('pn').value,category:$('pc').value||'General',price,color:$('pcolor').value,image:$('pi').value,groups});if(!id)db.products.push(p);audit('Product saved',p.name);render()}catch{alert('Invalid product or modifier configuration');return false}})}function settings(){let tax=Number($('tax').value);if(!Number.isFinite(tax)||tax<0||tax>100)return;Object.assign(db,{name:$('bn').value,tax,theme:$('theme').value,pictures:$('pics').value==='true',paper:$('paper').value,workspace:$('workspace').value,quickCash:$('quickCash').value,swipe:$('swipe').value==='true',requireReason:$('requireReason').value==='true'});Object.assign(db,{layout:$('layout').value,managerCode:$('managerCode').value,employee:$('employee').value,updateUrl:$('updateUrl').value});audit('Settings saved','Business settings');render()}function backup(){let a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify(db,null,2)],{type:'application/json'}));a.download='POS_BACKUP_'+new Date().toISOString().slice(0,10)+'.json';a.click();URL.revokeObjectURL(a.href);notify('Backup exported')}async function restore(input){try{let d=JSON.parse(await input.files[0].text());if(!['products','orders','audit','cash','held','cart'].every(k=>Array.isArray(d[k])))throw Error();if(!confirm('Replace local data with this backup?'))return;db={...clonePOS(defaults),...d};selected=null;save();render();notify('Data restored')}catch{alert('Invalid backup')}}async function checkUpdates(){if(!db.updateUrl)return alert('No published update manifest configured.');try{let r=await fetch(db.updateUrl,{cache:'no-store'});if(!r.ok)throw Error();let m=await r.json();openModal('Updates',`<p>Installed: 1.0.4 · Available: ${esc(m.version)}</p>${/^https:\/\//.test(m.url)?`<a href="${esc(m.url)}" target="_blank" rel="noopener">Download published build</a>`:''}`)}catch{alert('Update server unavailable')}}
+ db.ticketId ||= uid();db.layout ||= 'products';
+ if(!db.catalog103){let names=['Chicken','Steak','Carnitas','Pork','Shrimp','Birria','Veggie'];for(let [id,name,price] of [['b','Burrito',1299],['t','Tacos',399],['bow','Bowls',1299],['q','Quesadillas',1199]]){let p=db.products.find(x=>x.id===id);if(p&&id==='b'&&JSON.stringify(p.groups)!==JSON.stringify(defaults.products[0].groups))continue;if(p&&id==='t'&&p.groups.length)continue;let groups=[{name:'Main protein',mode:'single',basePrice:true,items:names.map((n,i)=>[n,price+[0,100,0,0,200,150,-100][i]])},{name:'Ingredients',mode:'multiple',items:['Rice','Black Beans','Pinto Beans','Peppers','Zucchini','Tomatoes','Corn','SC','Cheese','Lettuce'].map(n=>[n,0])},{name:'Salsa',mode:'multiple',items:['Mild','Hot','Extra Hot'].map(n=>[n,0])},{name:'Extra protein',mode:'repeat',items:names.map((n,i)=>[n,[300,350,300,300,450,400,200][i]])},{name:'Extra ingredients',mode:'repeat',items:['Rice','Cheese','SC','Guacamole'].map(n=>[n,100])},{name:'Remove ingredients',mode:'multiple',items:['Rice','Black Beans','Pinto Beans','Peppers','Zucchini','Tomatoes','Corn','SC','Cheese','Lettuce'].map(n=>['No '+n,0])}];if(p)p.groups=groups;else db.products.push({id,name,price,category:'Food',groups})}db.catalog103=true;save()}
+function optionTile(p,l,g,gi,i){let [n,price]=g.items[i],rule=g.rules?.[n]||db.optionRules?.[n]||{},mode=g.basePrice?'single':rule.repeat===false?'multiple':rule.multiple===false?'single':g.mode,k=gi+'_'+i,q=l.mods[k]?.qty||0,style=modifierStyle16(l,g,i,q);if(blocked(l,g,i))return `<button disabled class="tile">${esc(n)}</button>`;if(mode!=='repeat')return originalTile({id:l.productId},l,{...g,mode},gi,i).replace('class="tile ',`style="${style}" class="tile `);if(!q)return `<button class="tile qty16-first" style="${style}" onclick="mod('${l.id}',${gi},${i},1)"><b>${esc(n)}</b><small>${money(price)}</small></button>`;return `<div class="tile qty15 ${q?'selected':''}" style="${style}"><div class="qty15-hit"><button style="color:inherit" aria-label="Decrease ${esc(n)}" ${q?'':'disabled'} onclick="mod('${l.id}',${gi},${i},-1)">−</button><button style="color:inherit" aria-label="Increase ${esc(n)}" onclick="mod('${l.id}',${gi},${i},1)">+</button><div class="qty15-label"><b>${esc(n)}</b><small>×${q} ${money(price)}</small><button class="qty15-comment" aria-label="Modifier comment" title="Modifier comment" onclick="note('${l.id}','${k}')">${commentIcon17}</button></div></div></div>`}
+function mod(id,g,i,d){let l=activeLine()?.id===id?activeLine():db.cart.find(x=>x.id===id),group=l.groups[g],n=group.items[i][0],k=g+'_'+i;if(blocked(l,group,i))return;let rule=group.rules?.[n]||db.optionRules?.[n]||{},old=group.mode;if(!group.basePrice){if(rule.repeat===false)group.mode='multiple';if(rule.multiple===false)group.mode='single';if(group.mode==='multiple'&&l.mods[k]?.qty&&d>0)d=-1}if(/^no /i.test(n)&&d>0&&!l.mods[k]?.qty){let target=n.slice(3).toLowerCase();for(let [key,m] of Object.entries(l.mods))if(m.qty&&m.name.toLowerCase().replace(/^extra /,'')===target){audit('Exclusive removal',JSON.stringify({ticket:db.ticketId,item:id,modifier:m}));delete l.mods[key]}}originalMod(id,g,i,d);group.mode=old;save()}
+
+let settingsSection='Business';const settingsSections=['Business','Appearance','Menu, items & modifiers','Workspace','Tickets','Payments','Promotions','Receipts','Printers','Employees','Permissions','Storage','Updates'];
+function render(){originalRender();if(page==='Settings')renderSettings()}
+function field(label,key,type='text'){return `<label>${label}<input data-setting="${key}" type="${type}" value="${esc(db[key]??'')}"></label>`}
+function pick(label,key,values){return `<label>${label}<select data-setting="${key}">${values.map(v=>`<option ${String(db[key])===v?'selected':''}>${esc(v)}</option>`).join('')}</select></label>`}
+function renderSettings(){let content='';switch(settingsSection){case 'Business':content=field('Business name','name')+pick('Business type','businessType',['Fast food','Restaurant','Retail','Supermarket','Coffee shop','Services','Custom'])+field('Tax %','tax','number');break;case 'Appearance':content=pick('Save confirmations','saveConfirm',['true','false'])+pick('Main header prices','headerPrices',['false','true'])+pick('Theme','theme',['light','dark'])+pick('Product pictures','pictures',['false','true']);break;case 'Menu, items & modifiers':content=menuEditor();break;case 'Modifiers':content=`<label>Option<select id="ruleName" onchange="showRule()">${[...new Set(db.products.flatMap(p=>p.groups.flatMap(g=>g.items.map(i=>i[0]))))].map(n=>`<option>${esc(n)}</option>`).join('')}</select></label><div id="ruleFields"></div>`;break;case 'Workspace':content=pick('Layout','layout',['progressive','products','columns','horizontal'])+pick('Workspace mode','workspace',['single','tabs','split']);break;case 'Tickets':content=pick('Swipe removal','swipe',['true','false']);break;case 'Payments':content='<p>Quick Cash automatically suggests five rounded amounts above the total.</p>'+pick('Receipt auto exit','receiptAuto',['true','false'])+field('Exit seconds','receiptDelay','number');break;case 'Receipts':content=receiptSettings21();break;case 'Printers':content=pick('Receipt width','paper',['58mm','80mm','A4','Letter','48mm','72mm','190mm']);break;case 'Employees':content=field('Cashier label','employee');break;case 'Permissions':content=field('Local manager code','managerCode','password');break;case 'Storage':content=btn('Backup JSON','backup()')+'<label>Restore backup<input type="file" accept=".json" onchange="restore(this)"></label>';break;case 'Updates':content=field('Update manifest URL','updateUrl')+btn('Check for Updates','checkUpdates()');break;default:content='<p>Not implemented in this development stage.</p>'} $('work').innerHTML=`<div class="row between"><h2>Settings</h2>${btn('Save settings','saveSection()','active')}</div><div class="settings-shell"><aside>${settingsSections.map(n=>btn(n,`switchSetting('${n}')`,n===settingsSection?'active':'')).join('')}</aside><div class="settings-content"><h3>${settingsSection}</h3>${content}</div></div>`;if(settingsSection==='Modifiers')showRule();if(settingsSection==='Receipts')updateReceipt21()}
+function switchSetting(n){settingsSection=n;renderSettings()}
+function showRule(){let r=db.optionRules?.[$('ruleName').value]||{};$('ruleFields').innerHTML=['multiple','repeat','extras'].map(k=>`<label>${k}<select data-rule="${k}"><option value="true" ${r[k]!==false?'selected':''}>On</option><option value="false" ${r[k]===false?'selected':''}>Off</option></select></label>`).join('')}
+function saveSection(){if(settingsSection==='Receipts'){updateReceipt21();let old=db.receiptConfig,oldPaper=db.paper;db.receiptConfig={...receiptDraft21};db.paper=$('rcPaper').value;if(!save()){db.receiptConfig=old;db.paper=oldPaper;return}render();notify('Settings saved');return}if(settingsSection==='Menu, items & modifiers')return saveMenuItem();for(let e of document.querySelectorAll('[data-setting]')){let k=e.dataset.setting,v=e.value;if(k==='tax'){v=Number(v);if(!Number.isFinite(v)||v<0||v>100)return alert('Invalid tax')}if(['pictures','swipe','headerPrices'].includes(k))v=v==='true';db[k]=v}if(settingsSection==='Modifiers'){db.optionRules||={};db.optionRules[$('ruleName').value]=Object.fromEntries([...document.querySelectorAll('[data-rule]')].map(e=>[e.dataset.rule,e.value==='true']))}save();render();notify('Settings saved')}
+let draftItem=null;
+db.headerPrices ??= false;
+function activeLine(){return draftItem||db.cart.find(x=>x.id===selected)}
+function validLine(l){return !l.groups.some((g,i)=>(g.basePrice||g.required)&&!Object.entries(l.mods).some(([k,m])=>k.startsWith(i+'_')&&m.qty))}
+function validationMessage(l){openModal('Required selections', '<p>Complete the required options for '+esc(l.name)+' before continuing.</p>')}
+function doneItem(){let l=activeLine();if(l)applyComment();if(draftItem){if(Object.values(l.mods).some(m=>m.qty)&&!validLine(l)){validationMessage(l);return false}draftItem=null;}else if(l&&!validLine(l)){validationMessage(l);return false}selected=null;save();render();return true}
+function add(id){let p=db.products.find(x=>x.id===id);if(!p)return;let l={...clonePOS(p),productId:p.id,id:uid(),qty:1,mods:{},note:''};selected=l.id;if(validLine(l)){db.cart.push(l);audit('Add item',l.name)}else draftItem=l;render()}
+function validatePayment(){let l=db.cart.find(x=>!validLine(x));if(l){selected=l.id;draftItem=null;page='Sales';render();validationMessage(l);return false}if(draftItem&&!doneItem())return false;return true}
+
+db.receiptAuto ??= 'true';db.receiptDelay ??= 5;db.saveConfirm ??= 'true';
+function fitOptions(){let el=document.querySelector('.pos-options');if(!el)return;let rows=Math.max(1,Math.floor((el.clientHeight-45)/48));el.style.setProperty('--fitrows',rows);el.style.setProperty('--fitcols',Math.max(1,Math.floor((el.clientWidth-20)/130)));}
+window.addEventListener('resize',fitOptions);
+let noticeTimer,receiptTimer;
+function notify(title){
+ if(String(db.saveConfirm)==='false')return;
+ clearTimeout(noticeTimer);
+ const m=$('modal'); if(m.open)m.close();
+ m.className='save-notice-dialog';
+ const message=title==='Settings saved'?'Your changes have been saved successfully.':title==='Product saved'?'Your product has been saved successfully.':'Completed successfully.';
+ m.innerHTML=`<div class="save-notice"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="m8 12 3 3 5-6"/></svg><h2>${esc(title)}</h2><p>${esc(message)}</p><button type="button" class="notice-ok">OK</button><small>Automatically dismisses after 3 seconds.</small></div>`;
+ m.querySelector('.notice-ok').onclick=()=>{clearTimeout(noticeTimer);m.close()};
+ m.tabIndex=-1;m.showModal();m.focus({preventScroll:true}); const notice=m.firstElementChild;
+ noticeTimer=setTimeout(()=>{if(m.open&&m.firstElementChild===notice)m.close()},3000);
+}
+function quickMoney(n){return n%100===0?'$'+String(n/100):money(n)}
+function smartQuickCash(cents){const steps=[100,500,1000,2000,5000,10000,20000,50000,100000];const candidates=[...new Set(steps.map(step=>Math.ceil(cents/step)*step))].filter(n=>n>cents).sort((a,b)=>a-b);for(let n=Math.floor(cents/100)*100+100;candidates.length<5;n+=100){if(!candidates.includes(n))candidates.push(n)}return candidates.sort((a,b)=>a-b).slice(0,5)}
+function cashPayment(){let t=totals(), quick=smartQuickCash(t.total);openModal('CASH PAYMENT',`<div class="cash-center cash-due">Amount due<strong>${money(t.total)}</strong></div><div class="cash-caption">QUICK CASH</div><div class="cash-quick">${[t.total,...quick].map((x,i)=>`<button data-cash="${x}" onclick="cashSet(${x})">${i===0?'<small>EXACT</small>':''}<span class="quick-amount" style="--chars:${(i===0?money(x):quickMoney(x)).length}">${i===0?money(x):quickMoney(x)}</span></button>`).join('')}</div><label class="cash-screen">Cash received<div class="cash-value"><span>$</span><input class="cash-display" id="received" inputmode="decimal" placeholder="0.00" value="" oninput="cashUpdate()"></div></label><div class="cash-keys">${['7','8','9','4','5','6','1','2','3','.','0','⌫'].map(k=>btn(k,`cashKey('${k}')`)).join('')}</div><div id="change" class="cash-balance"></div>`,()=>{finishPayment('Cash',Math.round(Number($('received').value)*100));return false});$('modal').className='cash-dialog';$('modal').insertAdjacentHTML('afterbegin', '<svg class="cash-heading-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="6" width="18" height="12" rx="2"/><circle cx="12" cy="12" r="3"/></svg>');$('modal').querySelector('.no-print button').textContent='RETURN';$('modal').querySelector('.no-print button').onclick=payment;$('confirm').textContent='COMPLETE PAYMENT';cashUpdate()}
+function cashUpdate(){$('received').style.width=($('received').value||'0.00').length+'ch';let a=Math.round(Number($('received').value)*100),d=totals().total,ok=Number.isSafeInteger(a)&&a>=d;$('change').classList.toggle('enough',ok);$('change').innerHTML=`<span>${ok?'Change due':'Remaining'}</span><strong>${money(Number.isSafeInteger(a)?Math.abs(a-d):d)}</strong>`;$('confirm').disabled=!ok;document.querySelectorAll('[data-cash]').forEach(b=>b.classList.toggle('chosen',Number(b.dataset.cash)===a&&$('received').value!==''))}
+function receiptIcon(name){const paths={Print:'<path d="M6 9V3h12v6M6 17H4a2 2 0 0 1-2-2v-4a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v4a2 2 0 0 1-2 2h-2"/><path d="M6 14h12v7H6z"/>',Email:'<rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 6 9 7 9-7"/>',SMS:'<path d="M21 11a9 9 0 0 1-9 9H3l2-5a9 9 0 1 1 16-4Z"/>',PNG:'<rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8" cy="8" r="2"/><path d="m3 18 6-6 4 4 3-3 5 5"/>',JPG:'<rect x="3" y="3" width="18" height="18" rx="2"/><path d="m3 18 6-6 4 4 3-3 5 5"/>',PDF:'<path d="M6 3h8l4 4v14H6zM14 3v5h4M9 12h6M9 16h6"/>'};return `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${paths[name]}</svg>`}
+function paymentReceipt(id){receipt(id);let m=$('modal'),o=db.orders.find(x=>x.id===id),r=$('receipt');r.className='receipt-hidden';m.querySelectorAll(':scope > h2,:scope > .modal-x,:scope > .no-print').forEach(e=>e.remove());let ui=document.createElement('div');ui.className='receipt-ui no-print';let number=String(db.orders.indexOf(o)+1).padStart(6,'0');let actions=[['Print','pauseReceipt();printReceipt22()'],['Email','receiptContact(false)'],['SMS','receiptContact(true)'],['PNG',"pauseReceipt();receiptImage('png')"],['JPG',"pauseReceipt();receiptImage('jpeg')"],['PDF','pauseReceipt();printReceipt22()']];ui.innerHTML=`<div class="receipt-head"><svg class="receipt-success" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="m7 12 3 3 7-7"/></svg><h2>PAYMENT COMPLETED</h2><small>Transaction #${number}</small></div><div class="receipt-line"><span>Amount due</span><b>${money(o.total)}</b></div><div class="receipt-line"><span>${o.method==='Cash'?'Cash received':'Amount received'}</span><b>${money(o.received)}</b></div><div class="receipt-change"><small>CHANGE DUE</small><strong>${money(o.change)}</strong></div><div class="receipt-actions">${actions.map(([label,action])=>`<button onclick="${action}">${receiptIcon(label)}<span>${label}</span></button>`).join('')}</div><div id="receiptContact"></div><button class="receipt-done" onclick="$('modal').close()">DONE</button><p id="receiptCountdown"></p><div class="receipt-progress"><i></i></div>`;m.append(ui);m.className='receipt-dialog';clearTimeout(receiptTimer);if(String(db.receiptAuto)!=='false'){let seconds=Math.max(1,Math.min(60,Number(db.receiptDelay)||5));$('receiptCountdown').textContent='Automatically closes after '+seconds+' seconds';ui.querySelector('i').animate([{transform:'scaleX(1)'},{transform:'scaleX(0)'}],{duration:seconds*1000,fill:'forwards'});receiptTimer=setTimeout(()=>{if(m.open&&$('receiptCountdown'))m.close()},seconds*1000)}else{ui.querySelector('.receipt-progress').hidden=true;$('receiptCountdown').hidden=true}m.onclose=()=>{clearTimeout(receiptTimer);m.onclose=null};}
+function pauseReceipt(){clearTimeout(receiptTimer);let e=$('receiptCountdown');if(e)e.textContent='Automatic exit paused';document.querySelector('.receipt-progress i')?.getAnimations().forEach(a=>a.pause())}
+function receiptContact(sms){pauseReceipt();$('receiptContact').innerHTML=`<label>${sms?'Phone':'Email'}<input id="receiptTo" type="${sms?'tel':'email'}"></label>${btn('Open '+(sms?'SMS':'email')+' app',`deliverReceipt(${sms})`)}`}
+function deliverReceipt(sms){let e=$('receiptTo');if(!e.value.trim()||!e.checkValidity())return;location.href=(sms?'sms:':'mailto:')+encodeURIComponent(e.value)+(sms?'?body=':'?subject=Receipt&body=')+encodeURIComponent($('receipt').textContent)}
+
+
+let menuChoice='',itemChoice='';
+function menuNames(){return [...new Set([...(db.menus||[]),...db.products.map(p=>p.category)])]}
+function productStyle(p){let c=p.color||({b:'#256b43',t:'#458b59',d:'#6a9d70',bow:'#82b88a',q:'#c3dfbd'}[p.id]);if(!/^#[0-9a-f]{6}$/i.test(c||''))return '';let a=c.slice(1).match(/../g).map(x=>parseInt(x,16));return `--product-color:${c};--product-ink:${a[0]*.299+a[1]*.587+a[2]*.114<145?'white':'#20352a'}`}
+function menuEditor(){let menus=menuNames();if(!menus.includes(menuChoice))menuChoice=menus[0]||'';let items=db.products.filter(p=>p.category===menuChoice),p=items.find(p=>p.id===itemChoice)||items[0];itemChoice=p?.id||'';return `<section class="menu-config"><div class="row between"><b>Menus</b>${btn('+ New menu','newMenu()')}</div><div class="row menu-edit-row">${menus.map((n,i)=>btn(esc(n),`chooseMenu(${i})`,n===menuChoice?'active':'')).join('')}</div><hr><div class="row between"><b>Items — ${esc(menuChoice)}</b>${btn('+ New item','newMenuItem()')}</div><div class="row menu-edit-row">${items.map((x,i)=>`<button data-config-item style="${productStyle(x)}" class="${x.id===itemChoice?'active':''}" onclick="chooseMenuItem(${i})">${esc(x.name)}</button>`).join('')}</div>${p?`<hr><h3>${esc(p.name)} — Configuration</h3><div class="item-fields"><label>Item name<input id="miName" value="${esc(p.name)}"></label><label>Price ($)<input id="miPrice" type="number" min="0" step=".01" value="${p.price/100}"></label><label>Button color<input id="miColor" type="color" value="${esc(p.color||({b:'#256b43',t:'#458b59',d:'#6a9d70',bow:'#82b88a',q:'#c3dfbd'}[p.id])||'#f8f9fb')}"></label><label>Light color override<input id="miLight" placeholder="Automatic or #rrggbb" value="${esc(p.lightColor||'')}"></label><label>Image URL<input id="miImage" value="${esc(p.image||'')}"></label></div>${presetSettings(p)}<hr><div class="row between"><b>Modifiers</b>${btn('+ New modifier','editMenuGroup(-1)')}</div>${p.groups.map((g,i)=>`<div class="row between line">${esc(g.name)} ${btn('Edit',`editMenuGroup(${i})`)}</div>`).join('')}`:''}</section>`}
+
+function chooseMenu(i){if(!saveMenuItem(true))return;menuChoice=menuNames()[i];itemChoice='';renderSettings()}
+function chooseMenuItem(i){if(!saveMenuItem(true))return;itemChoice=db.products.filter(p=>p.category===menuChoice)[i].id;renderSettings()}
+function newMenu(){if(!saveMenuItem(true))return;openModal('New menu','<label>Menu name<input id="newMenuName"></label>',()=>{let n=$('newMenuName').value.trim();if(!n||menuNames().some(x=>x.toLowerCase()===n.toLowerCase()))return false;db.menus=[...menuNames(),n];menuChoice=n;itemChoice='';if(save()){renderSettings();setTimeout(()=>notify('Settings saved'),0)}})}
+function newMenuItem(){if(!menuChoice||!saveMenuItem(true))return;openModal('New item','<label>Item name<input id="newItemName"></label>',()=>{let n=$('newItemName').value.trim();if(!n)return false;let p={id:uid(),name:n,category:menuChoice,price:0,groups:[]};db.products.push(p);itemChoice=p.id;if(save()){renderSettings();setTimeout(()=>notify('Product saved'),0)}})}
+function saveMenuItem(quiet=false){let p=db.products.find(x=>x.id===itemChoice);if(!p||!$('miName'))return true;let n=$('miName').value.trim(),v=Math.round(Number($('miPrice').value)*100);if(!n||!Number.isSafeInteger(v)||v<0){notify('Invalid item settings');return false}let lc=$('miLight').value.trim();if(lc&&!/^#[0-9a-f]{6}$/i.test(lc)){notify('Invalid light color');return false}p.lightColor=lc;Object.assign(p,{name:n,price:v,color:$('miColor').value,image:$('miImage').value,commentPresets:readPresets()});if(!save())return false;if(!quiet){render();notify('Settings saved')}return true}
+function editMenuGroup(i){if(!saveMenuItem(true))return;let p=db.products.find(x=>x.id===itemChoice),g=clonePOS(p.groups[i]||{name:'',mode:'multiple',items:[]});openModal('Modifier settings',`<label>Group name<input id="mgName" value="${esc(g.name)}"></label><label>Selection<select id="mgMode">${['single','multiple','repeat'].map(n=>`<option ${n===g.mode?'selected':''}>${n}</option>`).join('')}</select></label><label>Required<select id="mgReq"><option value="false">No</option><option value="true" ${g.required?'selected':''}>Yes</option></select></label><label>Base price group<select id="mgBase"><option value="false">No</option><option value="true" ${g.basePrice?'selected':''}>Yes</option></select></label><label>Maximum selections<input id="mgMax" type="number" min="0" value="${g.max||0}"></label><div id="mgRows"></div>${btn('+ Add option','appendMenuOption()')}`,()=>{let name=$('mgName').value.trim(),rows=[...document.querySelectorAll('.mg-option')],items=[],rules={},colors=[];for(let r of rows){let n=r.querySelector('.mg-label').value.trim(),v=Math.round(Number(r.querySelector('.mg-price').value)*100);if(!n||!Number.isSafeInteger(v)||v<0)return false;items.push([n,v]);rules[n]={multiple:r.querySelector('.mg-multiple').checked,repeat:r.querySelector('.mg-repeat').checked,extras:r.querySelector('.mg-extras').checked};colors.push(r.querySelector('.mg-color').value)}if(!name||!items.length)return false;let basePrice=$('mgBase').value==='true';Object.assign(g,{name,items,rules,colors,basePrice,mode:basePrice?'single':$('mgMode').value,required:$('mgReq').value==='true',max:Number($('mgMax').value)||undefined});if(i<0)p.groups.push(g);else p.groups[i]=g;if(save()){renderSettings();setTimeout(()=>notify('Settings saved'),0)}});g.items.forEach(([n,v],j)=>appendMenuOption(n,v,g.rules?.[n]||db.optionRules?.[n]||{},g.colors?.[j]))}
+function appendMenuOption(n='',v=0,r={},c='#f8f9fb'){ $('mgRows').insertAdjacentHTML('beforeend',`<div class="mg-option line"><label>Option<input class="mg-label" value="${esc(n)}"></label><label>Price ($)<input class="mg-price" type="number" min="0" step=".01" value="${v/100}"></label><label>Color<input class="mg-color" type="color" value="${esc(c)}"></label><label>Multiple<input class="mg-multiple" type="checkbox" ${r.multiple!==false?'checked':''}></label><label>Repeat<input class="mg-repeat" type="checkbox" ${r.repeat!==false?'checked':''}></label><label>Extras<input class="mg-extras" type="checkbox" ${r.extras!==false?'checked':''}></label><button onclick="this.parentElement.remove()">Remove option</button></div>`)}
+
+
+function navIcon(n){let paths={Sales:'<path d="M3 3h2l2 12h12l2-9H6"/><circle cx="9" cy="20" r="1"/><circle cx="18" cy="20" r="1"/>',Orders:'<rect x="5" y="4" width="14" height="17" rx="2"/><path d="M9 4V2h6v2M9 10h6M9 14h6M9 18h6"/>',Inventory:'<path d="m3 7 9-4 9 4v10l-9 4-9-4zM3 7l9 5 9-5M12 12v9"/>',Reports:'<path d="M4 3v17h17M8 16v-5M13 16V6M18 16V9"/>',Cash:'<rect x="3" y="5" width="18" height="14" rx="2"/><circle cx="12" cy="12" r="3"/>',Settings:'<circle cx="12" cy="12" r="4"/><path d="M12 2v4M12 18v4M2 12h4M18 12h4M5 5l3 3M16 16l3 3M5 19l3-3M16 8l3-3"/>'};return `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${paths[n]}</svg>`}
+function updateItemComment(v){let l=activeLine();if(!l)return;l.note=v;save();renderTicket()}
+function quickItemComment(){let e=document.querySelector('.item-comment textarea');if(e){e.value='Cut burrito in half';updateItemComment(e.value)}}
+function removeTicket(){if(!db.cart.length&&!draftItem)return;openModal('Remove ticket','<p>Remove the entire unpaid ticket?</p>',()=>{audit('Remove ticket',JSON.stringify({ticket:db.ticketId,items:db.cart,draft:draftItem,total:totals().total,employee:db.employee||'Local cashier'}));db.cart=[];draftItem=null;selected=null;db.discount=0;db.ticketId=uid();save();render()});$('confirm').textContent='Remove ticket'}
+function editProduct(id){let p=db.products.find(x=>x.id===id);settingsSection='Menu, items & modifiers';menuChoice=p?.category|| (cat==='All'?'Food':cat);itemChoice=p?.id||'';navigate('Settings');if(!id)newMenuItem()}
+function migrateMenu13(){for(let p of db.products){if(p.category.toLowerCase()==='drinks')p.category='Food';if(p.id==='d'&&p.name==='Drink')p.name='Drinks'}if(db.menus)db.menus=[...new Set(db.menus.map(n=>n.toLowerCase()==='drinks'?'Food':n))]}
+
+function presetsFor(p){return p?.commentPresets ?? (p?.id==='b'?['Cut burrito in half','Wrap separately','Sauce on the side','Extra napkins'].map(text=>({text,enabled:true})):[])}
+function commentPanel(l){let p=db.products.find(p=>p.id===l.productId), chosen=l.commentChoices||[];return `<div class="item-comment"><h3>Item comments</h3><div class="comment-presets">${presetsFor(p).filter(x=>x.enabled!==false).map(x=>`<button type="button" class="preset19" aria-pressed="${chosen.includes(x.text)}" data-comment="${esc(x.text)}" onclick="toggleComment(this)">${esc(x.text)}</button>`).join('')}</div><label>Custom comment<textarea aria-label="Custom comment" placeholder="Special instructions…">${esc(l.customComment??l.note??'')}</textarea></label><small>Applies to the entire item.</small><small class="keyboard-hint">Enter: Apply · Shift + Enter: New line · Esc: Cancel</small><div class="row">${btn('Apply','applyComment()')}${btn('Clear comments','clearComments()')}</div></div>`}
+function applyComment(){let l=activeLine(),e=document.querySelector('.item-comment textarea');if(!l||!e)return;l.customComment=e.value;l.commentChoices=[...document.querySelectorAll('.comment-presets [aria-pressed="true"]')].map(b=>b.dataset.comment);l.note=[...l.commentChoices,l.customComment.trim()].filter(Boolean).join(' · ');save();renderTicket()}
+function toggleComment(b){let on=b.getAttribute('aria-pressed')!=='true';b.setAttribute('aria-pressed',String(on));b.classList.toggle('active',on);applyComment()}
+function clearComments(){let e=document.querySelector('.item-comment textarea');if(!e)return;e.value='';document.querySelectorAll('.comment-presets .preset19').forEach(b=>{b.classList.remove('active');b.setAttribute('aria-pressed','false')});applyComment()}
+function presetSettings(p){return `<hr><div class="row between"><b>Item comments</b>${btn('+ New comment','addPresetRow()')}</div><div id="presetRows">${presetsFor(p).map(presetRow).join('')}</div>`}
+function presetRow(x={text:'',enabled:true}){return `<div class="preset-row"><input aria-label="Predefined comment" value="${esc(x.text)}" placeholder="Comment"><label><input type="checkbox" ${x.enabled!==false?'checked':''}> Enabled</label><button aria-label="Move up" onclick="movePreset(this,-1)">↑</button><button aria-label="Move down" onclick="movePreset(this,1)">↓</button><button aria-label="Delete comment" onclick="this.parentElement.remove()">×</button></div>`}
+function addPresetRow(){ $('presetRows').insertAdjacentHTML('beforeend',presetRow());$('presetRows').lastElementChild.querySelector('input').focus()}
+function movePreset(b,d){let r=b.parentElement,n=d<0?r.previousElementSibling:r.nextElementSibling;if(n)r.parentElement.insertBefore(d<0?r:n,d<0?n:r)}
+function readPresets(){return [...document.querySelectorAll('#presetRows .preset-row')].map(r=>({text:r.querySelector('input').value.trim(),enabled:r.querySelector('[type=checkbox]').checked})).filter(x=>x.text)}
+document.addEventListener('keydown',e=>{if(e.isComposing||e.defaultPrevented||e.repeat)return;let m=$('modal'),t=e.target;if(e.key==='Escape'){if(m.open){e.preventDefault();let r=[...m.querySelectorAll('button')].find(b=>b.textContent.trim()==='RETURN');if(r)r.click();else m.close();return}if(t.matches('.item-comment textarea')){e.preventDefault();let l=activeLine();t.value=l?.customComment??l?.note??'';t.blur()}return}if(e.key!=='Enter'||e.shiftKey||e.ctrlKey||e.altKey||e.metaKey)return;if(t.matches('button,a,select,input[type=checkbox],input[type=file],input[type=color]'))return;if(m.open){let b=m.querySelector('#confirm,.notice-ok');if(b&&!b.disabled){e.preventDefault();b.click()}return}if(t.matches('.item-comment textarea')){e.preventDefault();applyComment();t.blur();return}if(t.matches('textarea'))return;if(page==='Settings'){e.preventDefault();saveSection()}else if(page==='Sales'&&activeLine()){e.preventDefault();doneItem()}});
+
+migrateMenu13();
+function migrate15(){if(db.catalog15)return;for(let p of db.products){if(!['b','t','bow','q'].includes(p.id))continue;let groups=p.groups,top=groups.find(g=>/^(toppings|ingredients)$/i.test(g.name));if(!top){top={name:'Toppings',mode:'multiple',items:[]};groups.push(top)}top.name='Toppings';for(let g of groups.filter(g=>/^salsas?$/i.test(g.name))){for(let [i,item] of g.items.entries()){if(top.items.some(x=>x[0]===item[0]))continue;let j=top.items.length;top.items.push(item);if(g.rules?.[item[0]])(top.rules||={})[item[0]]=g.rules[item[0]];if(g.colors?.[i]) (top.colors||=[])[j]=g.colors[i]}}p.groups=groups.filter(g=>! /^(salsas?|extra ingredients|extra toppings|no ingredients|remove ingredients)$/i.test(g.name));if(!p.groups.some(g=>/^extra sides$/i.test(g.name)))p.groups.push({name:'Extra sides',mode:'repeat',items:[['Guacamole',250],['Nacho cheese',200]]});}let d=db.products.find(p=>p.id==='d');if(d&&!d.groups.length){d.groups=[{name:'Drinks',mode:'single',basePrice:true,required:true,items:[['Coca-Cola',250],['Diet Coke',250],['Sprite',250],['Jarritos',300],['Bottled water',200],['Horchata',350]]}]}db.catalog15=true;save()}
+function modifierStyle16(l,g,i,q){let p=db.products.find(x=>x.id===l.productId)||l, c=g.colors?.[i]||p.color||({b:'#256b43',t:'#458b59',d:'#6a9d70',bow:'#82b88a',q:'#c3dfbd'}[p.id])||'#53616c';if(!/^#[0-9a-f]{6}$/i.test(c))c='#53616c';if(!q&&hasBase(l)){c=(!g.colors?.[i]&&p.lightColor)||'#'+c.slice(1).match(/../g).map(x=>Math.round(parseInt(x,16)*.15+255*.85).toString(16).padStart(2,'0')).join('')}return productStyle({color:c})}
+function quickEntry16(){openModal('Quick entry',`<label>Type<select id="qeType" onchange="$('qeFields').hidden=this.value==='menu'"><option value="item">New item</option><option value="menu">New menu</option></select></label><label>Name<input id="qeName"></label><div id="qeFields"><label>Menu<select id="qeMenu">${menuNames().map(n=>`<option>${esc(n)}</option>`).join('')}</select></label><label>Base price ($)<input id="qePrice" type="number" min="0" step=".01" value="0"></label></div><small>Advanced configuration is available in Settings.</small>`,()=>{let n=$('qeName').value.trim();if(!n)return false;if($('qeType').value==='menu'){if(menuNames().some(x=>x.toLowerCase()===n.toLowerCase()))return false;db.menus=[...menuNames(),n]}else{let v=Math.round(Number($('qePrice').value)*100);if(!Number.isSafeInteger(v)||v<0)return false;db.products.push({id:uid(),name:n,category:$('qeMenu').value,price:v,groups:[]})}audit('Quick entry',n);render();return true})}
+
+const QR21=(()=>{const m={"./QR8bitByte":function(module,exports,require){
+var QRMode = require('./QRMode');
+
+function QR8bitByte(data) {
+	this.mode = QRMode.MODE_8BIT_BYTE;
+	this.data = data;
+}
+
+QR8bitByte.prototype = {
+
+	getLength : function() {
+		return this.data.length;
+	},
+	
+	write : function(buffer) {
+		for (var i = 0; i < this.data.length; i++) {
+			// not JIS ...
+			buffer.put(this.data.charCodeAt(i), 8);
+		}
+	}
+};
+
+module.exports = QR8bitByte;
+
+},"./QRBitBuffer":function(module,exports,require){
+function QRBitBuffer() {
+	this.buffer = [];
+	this.length = 0;
+}
+
+QRBitBuffer.prototype = {
+
+	get : function(index) {
+		var bufIndex = Math.floor(index / 8);
+		return ( (this.buffer[bufIndex] >>> (7 - index % 8) ) & 1) == 1;
+	},
+	
+	put : function(num, length) {
+		for (var i = 0; i < length; i++) {
+			this.putBit( ( (num >>> (length - i - 1) ) & 1) == 1);
+		}
+	},
+	
+	getLengthInBits : function() {
+		return this.length;
+	},
+	
+	putBit : function(bit) {
+	
+		var bufIndex = Math.floor(this.length / 8);
+		if (this.buffer.length <= bufIndex) {
+			this.buffer.push(0);
+		}
+	
+		if (bit) {
+			this.buffer[bufIndex] |= (0x80 >>> (this.length % 8) );
+		}
+	
+		this.length++;
+	}
+};
+
+module.exports = QRBitBuffer;
+
+},"./QRErrorCorrectLevel":function(module,exports,require){
+module.exports = {
+	L : 1,
+	M : 0,
+	Q : 3,
+	H : 2
+};
+
+
+},"./QRMaskPattern":function(module,exports,require){
+module.exports = {
+	PATTERN000 : 0,
+	PATTERN001 : 1,
+	PATTERN010 : 2,
+	PATTERN011 : 3,
+	PATTERN100 : 4,
+	PATTERN101 : 5,
+	PATTERN110 : 6,
+	PATTERN111 : 7
+};
+
+},"./QRMath":function(module,exports,require){
+var QRMath = {
+
+	glog : function(n) {
+	
+		if (n < 1) {
+			throw new Error("glog(" + n + ")");
+		}
+		
+		return QRMath.LOG_TABLE[n];
+	},
+	
+	gexp : function(n) {
+	
+		while (n < 0) {
+			n += 255;
+		}
+	
+		while (n >= 256) {
+			n -= 255;
+		}
+	
+		return QRMath.EXP_TABLE[n];
+	},
+	
+	EXP_TABLE : new Array(256),
+	
+	LOG_TABLE : new Array(256)
+
+};
+	
+for (var i = 0; i < 8; i++) {
+	QRMath.EXP_TABLE[i] = 1 << i;
+}
+for (var i = 8; i < 256; i++) {
+	QRMath.EXP_TABLE[i] = QRMath.EXP_TABLE[i - 4]
+		^ QRMath.EXP_TABLE[i - 5]
+		^ QRMath.EXP_TABLE[i - 6]
+		^ QRMath.EXP_TABLE[i - 8];
+}
+for (var i = 0; i < 255; i++) {
+	QRMath.LOG_TABLE[QRMath.EXP_TABLE[i] ] = i;
+}
+
+module.exports = QRMath;
+
+},"./QRMode":function(module,exports,require){
+module.exports = {
+    MODE_NUMBER :       1 << 0,
+    MODE_ALPHA_NUM :    1 << 1,
+    MODE_8BIT_BYTE :    1 << 2,
+    MODE_KANJI :        1 << 3
+};
+
+},"./QRPolynomial":function(module,exports,require){
+var QRMath = require('./QRMath');
+
+function QRPolynomial(num, shift) {
+	if (num.length === undefined) {
+		throw new Error(num.length + "/" + shift);
+	}
+
+	var offset = 0;
+
+	while (offset < num.length && num[offset] === 0) {
+		offset++;
+	}
+
+	this.num = new Array(num.length - offset + shift);
+	for (var i = 0; i < num.length - offset; i++) {
+		this.num[i] = num[i + offset];
+	}
+}
+
+QRPolynomial.prototype = {
+
+	get : function(index) {
+		return this.num[index];
+	},
+	
+	getLength : function() {
+		return this.num.length;
+	},
+	
+	multiply : function(e) {
+	
+		var num = new Array(this.getLength() + e.getLength() - 1);
+	
+		for (var i = 0; i < this.getLength(); i++) {
+			for (var j = 0; j < e.getLength(); j++) {
+				num[i + j] ^= QRMath.gexp(QRMath.glog(this.get(i) ) + QRMath.glog(e.get(j) ) );
+			}
+		}
+	
+		return new QRPolynomial(num, 0);
+	},
+	
+	mod : function(e) {
+	
+		if (this.getLength() - e.getLength() < 0) {
+			return this;
+		}
+	
+		var ratio = QRMath.glog(this.get(0) ) - QRMath.glog(e.get(0) );
+	
+		var num = new Array(this.getLength() );
+		
+		for (var i = 0; i < this.getLength(); i++) {
+			num[i] = this.get(i);
+		}
+		
+		for (var x = 0; x < e.getLength(); x++) {
+			num[x] ^= QRMath.gexp(QRMath.glog(e.get(x) ) + ratio);
+		}
+	
+		// recursive call
+		return new QRPolynomial(num, 0).mod(e);
+	}
+};
+
+module.exports = QRPolynomial;
+
+},"./QRRSBlock":function(module,exports,require){
+var QRErrorCorrectLevel = require('./QRErrorCorrectLevel');
+
+function QRRSBlock(totalCount, dataCount) {
+	this.totalCount = totalCount;
+	this.dataCount  = dataCount;
+}
+
+QRRSBlock.RS_BLOCK_TABLE = [
+
+	// L
+	// M
+	// Q
+	// H
+
+	// 1
+	[1, 26, 19],
+	[1, 26, 16],
+	[1, 26, 13],
+	[1, 26, 9],
+	
+	// 2
+	[1, 44, 34],
+	[1, 44, 28],
+	[1, 44, 22],
+	[1, 44, 16],
+
+	// 3
+	[1, 70, 55],
+	[1, 70, 44],
+	[2, 35, 17],
+	[2, 35, 13],
+
+	// 4		
+	[1, 100, 80],
+	[2, 50, 32],
+	[2, 50, 24],
+	[4, 25, 9],
+	
+	// 5
+	[1, 134, 108],
+	[2, 67, 43],
+	[2, 33, 15, 2, 34, 16],
+	[2, 33, 11, 2, 34, 12],
+	
+	// 6
+	[2, 86, 68],
+	[4, 43, 27],
+	[4, 43, 19],
+	[4, 43, 15],
+	
+	// 7		
+	[2, 98, 78],
+	[4, 49, 31],
+	[2, 32, 14, 4, 33, 15],
+	[4, 39, 13, 1, 40, 14],
+	
+	// 8
+	[2, 121, 97],
+	[2, 60, 38, 2, 61, 39],
+	[4, 40, 18, 2, 41, 19],
+	[4, 40, 14, 2, 41, 15],
+	
+	// 9
+	[2, 146, 116],
+	[3, 58, 36, 2, 59, 37],
+	[4, 36, 16, 4, 37, 17],
+	[4, 36, 12, 4, 37, 13],
+	
+	// 10		
+	[2, 86, 68, 2, 87, 69],
+	[4, 69, 43, 1, 70, 44],
+	[6, 43, 19, 2, 44, 20],
+	[6, 43, 15, 2, 44, 16],
+
+	// 11
+	[4, 101, 81],
+	[1, 80, 50, 4, 81, 51],
+	[4, 50, 22, 4, 51, 23],
+	[3, 36, 12, 8, 37, 13],
+
+	// 12
+	[2, 116, 92, 2, 117, 93],
+	[6, 58, 36, 2, 59, 37],
+	[4, 46, 20, 6, 47, 21],
+	[7, 42, 14, 4, 43, 15],
+
+	// 13
+	[4, 133, 107],
+	[8, 59, 37, 1, 60, 38],
+	[8, 44, 20, 4, 45, 21],
+	[12, 33, 11, 4, 34, 12],
+
+	// 14
+	[3, 145, 115, 1, 146, 116],
+	[4, 64, 40, 5, 65, 41],
+	[11, 36, 16, 5, 37, 17],
+	[11, 36, 12, 5, 37, 13],
+
+	// 15
+	[5, 109, 87, 1, 110, 88],
+	[5, 65, 41, 5, 66, 42],
+	[5, 54, 24, 7, 55, 25],
+	[11, 36, 12],
+
+	// 16
+	[5, 122, 98, 1, 123, 99],
+	[7, 73, 45, 3, 74, 46],
+	[15, 43, 19, 2, 44, 20],
+	[3, 45, 15, 13, 46, 16],
+
+	// 17
+	[1, 135, 107, 5, 136, 108],
+	[10, 74, 46, 1, 75, 47],
+	[1, 50, 22, 15, 51, 23],
+	[2, 42, 14, 17, 43, 15],
+
+	// 18
+	[5, 150, 120, 1, 151, 121],
+	[9, 69, 43, 4, 70, 44],
+	[17, 50, 22, 1, 51, 23],
+	[2, 42, 14, 19, 43, 15],
+
+	// 19
+	[3, 141, 113, 4, 142, 114],
+	[3, 70, 44, 11, 71, 45],
+	[17, 47, 21, 4, 48, 22],
+	[9, 39, 13, 16, 40, 14],
+
+	// 20
+	[3, 135, 107, 5, 136, 108],
+	[3, 67, 41, 13, 68, 42],
+	[15, 54, 24, 5, 55, 25],
+	[15, 43, 15, 10, 44, 16],
+
+	// 21
+	[4, 144, 116, 4, 145, 117],
+	[17, 68, 42],
+	[17, 50, 22, 6, 51, 23],
+	[19, 46, 16, 6, 47, 17],
+
+	// 22
+	[2, 139, 111, 7, 140, 112],
+	[17, 74, 46],
+	[7, 54, 24, 16, 55, 25],
+	[34, 37, 13],
+
+	// 23
+	[4, 151, 121, 5, 152, 122],
+	[4, 75, 47, 14, 76, 48],
+	[11, 54, 24, 14, 55, 25],
+	[16, 45, 15, 14, 46, 16],
+
+	// 24
+	[6, 147, 117, 4, 148, 118],
+	[6, 73, 45, 14, 74, 46],
+	[11, 54, 24, 16, 55, 25],
+	[30, 46, 16, 2, 47, 17],
+
+	// 25
+	[8, 132, 106, 4, 133, 107],
+	[8, 75, 47, 13, 76, 48],
+	[7, 54, 24, 22, 55, 25],
+	[22, 45, 15, 13, 46, 16],
+
+	// 26
+	[10, 142, 114, 2, 143, 115],
+	[19, 74, 46, 4, 75, 47],
+	[28, 50, 22, 6, 51, 23],
+	[33, 46, 16, 4, 47, 17],
+
+	// 27
+	[8, 152, 122, 4, 153, 123],
+	[22, 73, 45, 3, 74, 46],
+	[8, 53, 23, 26, 54, 24],
+	[12, 45, 15, 28, 46, 16],
+
+	// 28
+	[3, 147, 117, 10, 148, 118],
+	[3, 73, 45, 23, 74, 46],
+	[4, 54, 24, 31, 55, 25],
+	[11, 45, 15, 31, 46, 16],
+
+	// 29
+	[7, 146, 116, 7, 147, 117],
+	[21, 73, 45, 7, 74, 46],
+	[1, 53, 23, 37, 54, 24],
+	[19, 45, 15, 26, 46, 16],
+
+	// 30
+	[5, 145, 115, 10, 146, 116],
+	[19, 75, 47, 10, 76, 48],
+	[15, 54, 24, 25, 55, 25],
+	[23, 45, 15, 25, 46, 16],
+
+	// 31
+	[13, 145, 115, 3, 146, 116],
+	[2, 74, 46, 29, 75, 47],
+	[42, 54, 24, 1, 55, 25],
+	[23, 45, 15, 28, 46, 16],
+
+	// 32
+	[17, 145, 115],
+	[10, 74, 46, 23, 75, 47],
+	[10, 54, 24, 35, 55, 25],
+	[19, 45, 15, 35, 46, 16],
+
+	// 33
+	[17, 145, 115, 1, 146, 116],
+	[14, 74, 46, 21, 75, 47],
+	[29, 54, 24, 19, 55, 25],
+	[11, 45, 15, 46, 46, 16],
+
+	// 34
+	[13, 145, 115, 6, 146, 116],
+	[14, 74, 46, 23, 75, 47],
+	[44, 54, 24, 7, 55, 25],
+	[59, 46, 16, 1, 47, 17],
+
+	// 35
+	[12, 151, 121, 7, 152, 122],
+	[12, 75, 47, 26, 76, 48],
+	[39, 54, 24, 14, 55, 25],
+	[22, 45, 15, 41, 46, 16],
+
+	// 36
+	[6, 151, 121, 14, 152, 122],
+	[6, 75, 47, 34, 76, 48],
+	[46, 54, 24, 10, 55, 25],
+	[2, 45, 15, 64, 46, 16],
+
+	// 37
+	[17, 152, 122, 4, 153, 123],
+	[29, 74, 46, 14, 75, 47],
+	[49, 54, 24, 10, 55, 25],
+	[24, 45, 15, 46, 46, 16],
+
+	// 38
+	[4, 152, 122, 18, 153, 123],
+	[13, 74, 46, 32, 75, 47],
+	[48, 54, 24, 14, 55, 25],
+	[42, 45, 15, 32, 46, 16],
+
+	// 39
+	[20, 147, 117, 4, 148, 118],
+	[40, 75, 47, 7, 76, 48],
+	[43, 54, 24, 22, 55, 25],
+	[10, 45, 15, 67, 46, 16],
+
+	// 40
+	[19, 148, 118, 6, 149, 119],
+	[18, 75, 47, 31, 76, 48],
+	[34, 54, 24, 34, 55, 25],
+	[20, 45, 15, 61, 46, 16]
+];
+
+QRRSBlock.getRSBlocks = function(typeNumber, errorCorrectLevel) {
+	
+	var rsBlock = QRRSBlock.getRsBlockTable(typeNumber, errorCorrectLevel);
+	
+	if (rsBlock === undefined) {
+		throw new Error("bad rs block @ typeNumber:" + typeNumber + "/errorCorrectLevel:" + errorCorrectLevel);
+	}
+
+	var length = rsBlock.length / 3;
+	
+	var list = [];
+	
+	for (var i = 0; i < length; i++) {
+
+		var count = rsBlock[i * 3 + 0];
+		var totalCount = rsBlock[i * 3 + 1];
+		var dataCount  = rsBlock[i * 3 + 2];
+
+		for (var j = 0; j < count; j++) {
+			list.push(new QRRSBlock(totalCount, dataCount) );	
+		}
+	}
+	
+	return list;
+};
+
+QRRSBlock.getRsBlockTable = function(typeNumber, errorCorrectLevel) {
+
+	switch(errorCorrectLevel) {
+	case QRErrorCorrectLevel.L :
+		return QRRSBlock.RS_BLOCK_TABLE[(typeNumber - 1) * 4 + 0];
+	case QRErrorCorrectLevel.M :
+		return QRRSBlock.RS_BLOCK_TABLE[(typeNumber - 1) * 4 + 1];
+	case QRErrorCorrectLevel.Q :
+		return QRRSBlock.RS_BLOCK_TABLE[(typeNumber - 1) * 4 + 2];
+	case QRErrorCorrectLevel.H :
+		return QRRSBlock.RS_BLOCK_TABLE[(typeNumber - 1) * 4 + 3];
+	default :
+		return undefined;
+	}
+};
+
+module.exports = QRRSBlock;
+
+},"./QRUtil":function(module,exports,require){
+var QRMode = require('./QRMode');
+var QRPolynomial = require('./QRPolynomial');
+var QRMath = require('./QRMath');
+var QRMaskPattern = require('./QRMaskPattern');
+
+var QRUtil = {
+
+    PATTERN_POSITION_TABLE : [
+        [],
+        [6, 18],
+        [6, 22],
+        [6, 26],
+        [6, 30],
+        [6, 34],
+        [6, 22, 38],
+        [6, 24, 42],
+        [6, 26, 46],
+        [6, 28, 50],
+        [6, 30, 54],        
+        [6, 32, 58],
+        [6, 34, 62],
+        [6, 26, 46, 66],
+        [6, 26, 48, 70],
+        [6, 26, 50, 74],
+        [6, 30, 54, 78],
+        [6, 30, 56, 82],
+        [6, 30, 58, 86],
+        [6, 34, 62, 90],
+        [6, 28, 50, 72, 94],
+        [6, 26, 50, 74, 98],
+        [6, 30, 54, 78, 102],
+        [6, 28, 54, 80, 106],
+        [6, 32, 58, 84, 110],
+        [6, 30, 58, 86, 114],
+        [6, 34, 62, 90, 118],
+        [6, 26, 50, 74, 98, 122],
+        [6, 30, 54, 78, 102, 126],
+        [6, 26, 52, 78, 104, 130],
+        [6, 30, 56, 82, 108, 134],
+        [6, 34, 60, 86, 112, 138],
+        [6, 30, 58, 86, 114, 142],
+        [6, 34, 62, 90, 118, 146],
+        [6, 30, 54, 78, 102, 126, 150],
+        [6, 24, 50, 76, 102, 128, 154],
+        [6, 28, 54, 80, 106, 132, 158],
+        [6, 32, 58, 84, 110, 136, 162],
+        [6, 26, 54, 82, 110, 138, 166],
+        [6, 30, 58, 86, 114, 142, 170]
+    ],
+
+    G15 : (1 << 10) | (1 << 8) | (1 << 5) | (1 << 4) | (1 << 2) | (1 << 1) | (1 << 0),
+    G18 : (1 << 12) | (1 << 11) | (1 << 10) | (1 << 9) | (1 << 8) | (1 << 5) | (1 << 2) | (1 << 0),
+    G15_MASK : (1 << 14) | (1 << 12) | (1 << 10)    | (1 << 4) | (1 << 1),
+
+    getBCHTypeInfo : function(data) {
+        var d = data << 10;
+        while (QRUtil.getBCHDigit(d) - QRUtil.getBCHDigit(QRUtil.G15) >= 0) {
+            d ^= (QRUtil.G15 << (QRUtil.getBCHDigit(d) - QRUtil.getBCHDigit(QRUtil.G15) ) );    
+        }
+        return ( (data << 10) | d) ^ QRUtil.G15_MASK;
+    },
+
+    getBCHTypeNumber : function(data) {
+        var d = data << 12;
+        while (QRUtil.getBCHDigit(d) - QRUtil.getBCHDigit(QRUtil.G18) >= 0) {
+            d ^= (QRUtil.G18 << (QRUtil.getBCHDigit(d) - QRUtil.getBCHDigit(QRUtil.G18) ) );    
+        }
+        return (data << 12) | d;
+    },
+
+    getBCHDigit : function(data) {
+
+        var digit = 0;
+
+        while (data !== 0) {
+            digit++;
+            data >>>= 1;
+        }
+
+        return digit;
+    },
+
+    getPatternPosition : function(typeNumber) {
+        return QRUtil.PATTERN_POSITION_TABLE[typeNumber - 1];
+    },
+
+    getMask : function(maskPattern, i, j) {
+        
+        switch (maskPattern) {
+            
+        case QRMaskPattern.PATTERN000 : return (i + j) % 2 === 0;
+        case QRMaskPattern.PATTERN001 : return i % 2 === 0;
+        case QRMaskPattern.PATTERN010 : return j % 3 === 0;
+        case QRMaskPattern.PATTERN011 : return (i + j) % 3 === 0;
+        case QRMaskPattern.PATTERN100 : return (Math.floor(i / 2) + Math.floor(j / 3) ) % 2 === 0;
+        case QRMaskPattern.PATTERN101 : return (i * j) % 2 + (i * j) % 3 === 0;
+        case QRMaskPattern.PATTERN110 : return ( (i * j) % 2 + (i * j) % 3) % 2 === 0;
+        case QRMaskPattern.PATTERN111 : return ( (i * j) % 3 + (i + j) % 2) % 2 === 0;
+
+        default :
+            throw new Error("bad maskPattern:" + maskPattern);
+        }
+    },
+
+    getErrorCorrectPolynomial : function(errorCorrectLength) {
+
+        var a = new QRPolynomial([1], 0);
+
+        for (var i = 0; i < errorCorrectLength; i++) {
+            a = a.multiply(new QRPolynomial([1, QRMath.gexp(i)], 0) );
+        }
+
+        return a;
+    },
+
+    getLengthInBits : function(mode, type) {
+
+        if (1 <= type && type < 10) {
+
+            // 1 - 9
+
+            switch(mode) {
+            case QRMode.MODE_NUMBER     : return 10;
+            case QRMode.MODE_ALPHA_NUM  : return 9;
+            case QRMode.MODE_8BIT_BYTE  : return 8;
+            case QRMode.MODE_KANJI      : return 8;
+            default :
+                throw new Error("mode:" + mode);
+            }
+
+        } else if (type < 27) {
+
+            // 10 - 26
+
+            switch(mode) {
+            case QRMode.MODE_NUMBER     : return 12;
+            case QRMode.MODE_ALPHA_NUM  : return 11;
+            case QRMode.MODE_8BIT_BYTE  : return 16;
+            case QRMode.MODE_KANJI      : return 10;
+            default :
+                throw new Error("mode:" + mode);
+            }
+
+        } else if (type < 41) {
+
+            // 27 - 40
+
+            switch(mode) {
+            case QRMode.MODE_NUMBER     : return 14;
+            case QRMode.MODE_ALPHA_NUM  : return 13;
+            case QRMode.MODE_8BIT_BYTE  : return 16;
+            case QRMode.MODE_KANJI      : return 12;
+            default :
+                throw new Error("mode:" + mode);
+            }
+
+        } else {
+            throw new Error("type:" + type);
+        }
+    },
+
+    getLostPoint : function(qrCode) {
+        
+        var moduleCount = qrCode.getModuleCount();
+        var lostPoint = 0;
+        var row = 0; 
+        var col = 0;
+
+        
+        // LEVEL1
+        
+        for (row = 0; row < moduleCount; row++) {
+
+            for (col = 0; col < moduleCount; col++) {
+
+                var sameCount = 0;
+                var dark = qrCode.isDark(row, col);
+
+                for (var r = -1; r <= 1; r++) {
+
+                    if (row + r < 0 || moduleCount <= row + r) {
+                        continue;
+                    }
+
+                    for (var c = -1; c <= 1; c++) {
+
+                        if (col + c < 0 || moduleCount <= col + c) {
+                            continue;
+                        }
+
+                        if (r === 0 && c === 0) {
+                            continue;
+                        }
+
+                        if (dark === qrCode.isDark(row + r, col + c) ) {
+                            sameCount++;
+                        }
+                    }
+                }
+
+                if (sameCount > 5) {
+                    lostPoint += (3 + sameCount - 5);
+                }
+            }
+        }
+
+        // LEVEL2
+
+        for (row = 0; row < moduleCount - 1; row++) {
+            for (col = 0; col < moduleCount - 1; col++) {
+                var count = 0;
+                if (qrCode.isDark(row,     col    ) ) count++;
+                if (qrCode.isDark(row + 1, col    ) ) count++;
+                if (qrCode.isDark(row,     col + 1) ) count++;
+                if (qrCode.isDark(row + 1, col + 1) ) count++;
+                if (count === 0 || count === 4) {
+                    lostPoint += 3;
+                }
+            }
+        }
+
+        // LEVEL3
+
+        for (row = 0; row < moduleCount; row++) {
+            for (col = 0; col < moduleCount - 6; col++) {
+                if (qrCode.isDark(row, col) && 
+                        !qrCode.isDark(row, col + 1) && 
+                         qrCode.isDark(row, col + 2) && 
+                         qrCode.isDark(row, col + 3) && 
+                         qrCode.isDark(row, col + 4) && 
+                        !qrCode.isDark(row, col + 5) && 
+                         qrCode.isDark(row, col + 6) ) {
+                    lostPoint += 40;
+                }
+            }
+        }
+
+        for (col = 0; col < moduleCount; col++) {
+            for (row = 0; row < moduleCount - 6; row++) {
+                if (qrCode.isDark(row, col) &&
+                        !qrCode.isDark(row + 1, col) &&
+                         qrCode.isDark(row + 2, col) &&
+                         qrCode.isDark(row + 3, col) &&
+                         qrCode.isDark(row + 4, col) &&
+                        !qrCode.isDark(row + 5, col) &&
+                         qrCode.isDark(row + 6, col) ) {
+                    lostPoint += 40;
+                }
+            }
+        }
+
+        // LEVEL4
+        
+        var darkCount = 0;
+
+        for (col = 0; col < moduleCount; col++) {
+            for (row = 0; row < moduleCount; row++) {
+                if (qrCode.isDark(row, col) ) {
+                    darkCount++;
+                }
+            }
+        }
+        
+        var ratio = Math.abs(100 * darkCount / moduleCount / moduleCount - 50) / 5;
+        lostPoint += ratio * 10;
+
+        return lostPoint;       
+    }
+
+};
+
+module.exports = QRUtil;
+
+},"./index":function(module,exports,require){
+//---------------------------------------------------------------------
+// QRCode for JavaScript
+//
+// Copyright (c) 2009 Kazuhiko Arase
+//
+// URL: http://www.d-project.com/
+//
+// Licensed under the MIT license:
+//   http://www.opensource.org/licenses/mit-license.php
+//
+// The word "QR Code" is registered trademark of 
+// DENSO WAVE INCORPORATED
+//   http://www.denso-wave.com/qrcode/faqpatent-e.html
+//
+//---------------------------------------------------------------------
+// Modified to work in node for this project (and some refactoring)
+//---------------------------------------------------------------------
+
+var QR8bitByte = require('./QR8bitByte');
+var QRUtil = require('./QRUtil');
+var QRPolynomial = require('./QRPolynomial');
+var QRRSBlock = require('./QRRSBlock');
+var QRBitBuffer = require('./QRBitBuffer');
+
+function QRCode(typeNumber, errorCorrectLevel) {
+	this.typeNumber = typeNumber;
+	this.errorCorrectLevel = errorCorrectLevel;
+	this.modules = null;
+	this.moduleCount = 0;
+	this.dataCache = null;
+	this.dataList = [];
+}
+
+QRCode.prototype = {
+	
+	addData : function(data) {
+		var newData = new QR8bitByte(data);
+		this.dataList.push(newData);
+		this.dataCache = null;
+	},
+	
+	isDark : function(row, col) {
+		if (row < 0 || this.moduleCount <= row || col < 0 || this.moduleCount <= col) {
+			throw new Error(row + "," + col);
+		}
+		return this.modules[row][col];
+	},
+
+	getModuleCount : function() {
+		return this.moduleCount;
+	},
+	
+	make : function() {
+		// Calculate automatically typeNumber if provided is < 1
+		if (this.typeNumber < 1 ){
+			var typeNumber = 1;
+			for (typeNumber = 1; typeNumber < 40; typeNumber++) {
+				var rsBlocks = QRRSBlock.getRSBlocks(typeNumber, this.errorCorrectLevel);
+
+				var buffer = new QRBitBuffer();
+				var totalDataCount = 0;
+				for (var i = 0; i < rsBlocks.length; i++) {
+					totalDataCount += rsBlocks[i].dataCount;
+				}
+
+				for (var x = 0; x < this.dataList.length; x++) {
+					var data = this.dataList[x];
+					buffer.put(data.mode, 4);
+					buffer.put(data.getLength(), QRUtil.getLengthInBits(data.mode, typeNumber) );
+					data.write(buffer);
+				}
+				if (buffer.getLengthInBits() <= totalDataCount * 8)
+					break;
+			}
+			this.typeNumber = typeNumber;
+		}
+		this.makeImpl(false, this.getBestMaskPattern() );
+	},
+	
+	makeImpl : function(test, maskPattern) {
+		
+		this.moduleCount = this.typeNumber * 4 + 17;
+		this.modules = new Array(this.moduleCount);
+		
+		for (var row = 0; row < this.moduleCount; row++) {
+			
+			this.modules[row] = new Array(this.moduleCount);
+			
+			for (var col = 0; col < this.moduleCount; col++) {
+				this.modules[row][col] = null;//(col + row) % 3;
+			}
+		}
+	
+		this.setupPositionProbePattern(0, 0);
+		this.setupPositionProbePattern(this.moduleCount - 7, 0);
+		this.setupPositionProbePattern(0, this.moduleCount - 7);
+		this.setupPositionAdjustPattern();
+		this.setupTimingPattern();
+		this.setupTypeInfo(test, maskPattern);
+		
+		if (this.typeNumber >= 7) {
+			this.setupTypeNumber(test);
+		}
+	
+		if (this.dataCache === null) {
+			this.dataCache = QRCode.createData(this.typeNumber, this.errorCorrectLevel, this.dataList);
+		}
+	
+		this.mapData(this.dataCache, maskPattern);
+	},
+
+	setupPositionProbePattern : function(row, col)  {
+		
+		for (var r = -1; r <= 7; r++) {
+			
+			if (row + r <= -1 || this.moduleCount <= row + r) continue;
+			
+			for (var c = -1; c <= 7; c++) {
+				
+				if (col + c <= -1 || this.moduleCount <= col + c) continue;
+				
+				if ( (0 <= r && r <= 6 && (c === 0 || c === 6) ) || 
+                     (0 <= c && c <= 6 && (r === 0 || r === 6) ) || 
+                     (2 <= r && r <= 4 && 2 <= c && c <= 4) ) {
+					this.modules[row + r][col + c] = true;
+				} else {
+					this.modules[row + r][col + c] = false;
+				}
+			}		
+		}		
+	},
+	
+	getBestMaskPattern : function() {
+	
+		var minLostPoint = 0;
+		var pattern = 0;
+	
+		for (var i = 0; i < 8; i++) {
+			
+			this.makeImpl(true, i);
+	
+			var lostPoint = QRUtil.getLostPoint(this);
+	
+			if (i === 0 || minLostPoint >  lostPoint) {
+				minLostPoint = lostPoint;
+				pattern = i;
+			}
+		}
+	
+		return pattern;
+	},
+	
+	createMovieClip : function(target_mc, instance_name, depth) {
+	
+		var qr_mc = target_mc.createEmptyMovieClip(instance_name, depth);
+		var cs = 1;
+	
+		this.make();
+
+		for (var row = 0; row < this.modules.length; row++) {
+			
+			var y = row * cs;
+			
+			for (var col = 0; col < this.modules[row].length; col++) {
+	
+				var x = col * cs;
+				var dark = this.modules[row][col];
+			
+				if (dark) {
+					qr_mc.beginFill(0, 100);
+					qr_mc.moveTo(x, y);
+					qr_mc.lineTo(x + cs, y);
+					qr_mc.lineTo(x + cs, y + cs);
+					qr_mc.lineTo(x, y + cs);
+					qr_mc.endFill();
+				}
+			}
+		}
+		
+		return qr_mc;
+	},
+
+	setupTimingPattern : function() {
+		
+		for (var r = 8; r < this.moduleCount - 8; r++) {
+			if (this.modules[r][6] !== null) {
+				continue;
+			}
+			this.modules[r][6] = (r % 2 === 0);
+		}
+	
+		for (var c = 8; c < this.moduleCount - 8; c++) {
+			if (this.modules[6][c] !== null) {
+				continue;
+			}
+			this.modules[6][c] = (c % 2 === 0);
+		}
+	},
+	
+	setupPositionAdjustPattern : function() {
+	
+		var pos = QRUtil.getPatternPosition(this.typeNumber);
+		
+		for (var i = 0; i < pos.length; i++) {
+		
+			for (var j = 0; j < pos.length; j++) {
+			
+				var row = pos[i];
+				var col = pos[j];
+				
+				if (this.modules[row][col] !== null) {
+					continue;
+				}
+				
+				for (var r = -2; r <= 2; r++) {
+				
+					for (var c = -2; c <= 2; c++) {
+					
+						if (Math.abs(r) === 2 || 
+                            Math.abs(c) === 2 ||
+                            (r === 0 && c === 0) ) {
+							this.modules[row + r][col + c] = true;
+						} else {
+							this.modules[row + r][col + c] = false;
+						}
+					}
+				}
+			}
+		}
+	},
+	
+	setupTypeNumber : function(test) {
+	
+		var bits = QRUtil.getBCHTypeNumber(this.typeNumber);
+        var mod;
+	
+		for (var i = 0; i < 18; i++) {
+			mod = (!test && ( (bits >> i) & 1) === 1);
+			this.modules[Math.floor(i / 3)][i % 3 + this.moduleCount - 8 - 3] = mod;
+		}
+	
+		for (var x = 0; x < 18; x++) {
+			mod = (!test && ( (bits >> x) & 1) === 1);
+			this.modules[x % 3 + this.moduleCount - 8 - 3][Math.floor(x / 3)] = mod;
+		}
+	},
+	
+	setupTypeInfo : function(test, maskPattern) {
+	
+		var data = (this.errorCorrectLevel << 3) | maskPattern;
+		var bits = QRUtil.getBCHTypeInfo(data);
+        var mod;
+	
+		// vertical		
+		for (var v = 0; v < 15; v++) {
+	
+			mod = (!test && ( (bits >> v) & 1) === 1);
+	
+			if (v < 6) {
+				this.modules[v][8] = mod;
+			} else if (v < 8) {
+				this.modules[v + 1][8] = mod;
+			} else {
+				this.modules[this.moduleCount - 15 + v][8] = mod;
+			}
+		}
+	
+		// horizontal
+		for (var h = 0; h < 15; h++) {
+	
+			mod = (!test && ( (bits >> h) & 1) === 1);
+			
+			if (h < 8) {
+				this.modules[8][this.moduleCount - h - 1] = mod;
+			} else if (h < 9) {
+				this.modules[8][15 - h - 1 + 1] = mod;
+			} else {
+				this.modules[8][15 - h - 1] = mod;
+			}
+		}
+	
+		// fixed module
+		this.modules[this.moduleCount - 8][8] = (!test);
+	
+	},
+	
+	mapData : function(data, maskPattern) {
+		
+		var inc = -1;
+		var row = this.moduleCount - 1;
+		var bitIndex = 7;
+		var byteIndex = 0;
+		
+		for (var col = this.moduleCount - 1; col > 0; col -= 2) {
+	
+			if (col === 6) col--;
+	
+			while (true) {
+	
+				for (var c = 0; c < 2; c++) {
+					
+					if (this.modules[row][col - c] === null) {
+						
+						var dark = false;
+	
+						if (byteIndex < data.length) {
+							dark = ( ( (data[byteIndex] >>> bitIndex) & 1) === 1);
+						}
+	
+						var mask = QRUtil.getMask(maskPattern, row, col - c);
+	
+						if (mask) {
+							dark = !dark;
+						}
+						
+						this.modules[row][col - c] = dark;
+						bitIndex--;
+	
+						if (bitIndex === -1) {
+							byteIndex++;
+							bitIndex = 7;
+						}
+					}
+				}
+								
+				row += inc;
+	
+				if (row < 0 || this.moduleCount <= row) {
+					row -= inc;
+					inc = -inc;
+					break;
+				}
+			}
+		}
+		
+	}
+
+};
+
+QRCode.PAD0 = 0xEC;
+QRCode.PAD1 = 0x11;
+
+QRCode.createData = function(typeNumber, errorCorrectLevel, dataList) {
+	
+	var rsBlocks = QRRSBlock.getRSBlocks(typeNumber, errorCorrectLevel);
+	
+	var buffer = new QRBitBuffer();
+	
+	for (var i = 0; i < dataList.length; i++) {
+		var data = dataList[i];
+		buffer.put(data.mode, 4);
+		buffer.put(data.getLength(), QRUtil.getLengthInBits(data.mode, typeNumber) );
+		data.write(buffer);
+	}
+
+	// calc num max data.
+	var totalDataCount = 0;
+	for (var x = 0; x < rsBlocks.length; x++) {
+		totalDataCount += rsBlocks[x].dataCount;
+	}
+
+	if (buffer.getLengthInBits() > totalDataCount * 8) {
+		throw new Error("code length overflow. (" + 
+            buffer.getLengthInBits() + 
+            ">" +  
+            totalDataCount * 8 + 
+            ")");
+	}
+
+	// end code
+	if (buffer.getLengthInBits() + 4 <= totalDataCount * 8) {
+		buffer.put(0, 4);
+	}
+
+	// padding
+	while (buffer.getLengthInBits() % 8 !== 0) {
+		buffer.putBit(false);
+	}
+
+	// padding
+	while (true) {
+		
+		if (buffer.getLengthInBits() >= totalDataCount * 8) {
+			break;
+		}
+		buffer.put(QRCode.PAD0, 8);
+		
+		if (buffer.getLengthInBits() >= totalDataCount * 8) {
+			break;
+		}
+		buffer.put(QRCode.PAD1, 8);
+	}
+
+	return QRCode.createBytes(buffer, rsBlocks);
+};
+
+QRCode.createBytes = function(buffer, rsBlocks) {
+
+	var offset = 0;
+	
+	var maxDcCount = 0;
+	var maxEcCount = 0;
+	
+	var dcdata = new Array(rsBlocks.length);
+	var ecdata = new Array(rsBlocks.length);
+	
+	for (var r = 0; r < rsBlocks.length; r++) {
+
+		var dcCount = rsBlocks[r].dataCount;
+		var ecCount = rsBlocks[r].totalCount - dcCount;
+
+		maxDcCount = Math.max(maxDcCount, dcCount);
+		maxEcCount = Math.max(maxEcCount, ecCount);
+		
+		dcdata[r] = new Array(dcCount);
+		
+		for (var i = 0; i < dcdata[r].length; i++) {
+			dcdata[r][i] = 0xff & buffer.buffer[i + offset];
+		}
+		offset += dcCount;
+		
+		var rsPoly = QRUtil.getErrorCorrectPolynomial(ecCount);
+		var rawPoly = new QRPolynomial(dcdata[r], rsPoly.getLength() - 1);
+
+		var modPoly = rawPoly.mod(rsPoly);
+		ecdata[r] = new Array(rsPoly.getLength() - 1);
+		for (var x = 0; x < ecdata[r].length; x++) {
+            var modIndex = x + modPoly.getLength() - ecdata[r].length;
+			ecdata[r][x] = (modIndex >= 0)? modPoly.get(modIndex) : 0;
+		}
+
+	}
+	
+	var totalCodeCount = 0;
+	for (var y = 0; y < rsBlocks.length; y++) {
+		totalCodeCount += rsBlocks[y].totalCount;
+	}
+
+	var data = new Array(totalCodeCount);
+	var index = 0;
+
+	for (var z = 0; z < maxDcCount; z++) {
+		for (var s = 0; s < rsBlocks.length; s++) {
+			if (z < dcdata[s].length) {
+				data[index++] = dcdata[s][z];
+			}
+		}
+	}
+
+	for (var xx = 0; xx < maxEcCount; xx++) {
+		for (var t = 0; t < rsBlocks.length; t++) {
+			if (xx < ecdata[t].length) {
+				data[index++] = ecdata[t][xx];
+			}
+		}
+	}
+
+	return data;
+
+};
+
+module.exports = QRCode;
+
+}},cache={};function req(n){if(cache[n])return cache[n].exports;let x=cache[n]={exports:{}};m[n](x,x.exports,req);return x.exports}return req("./index")})();
+const receiptDefaults21={logo:'',logoSize:65,align:'center',name:true,address:'',phone:'',website:'',cashier:true,modifiers:true,comments:true,footer:'THANK YOU FOR YOUR BUSINESS!',policy:'',social:'',loyalty:'',extra:'',branding:false,code:'none',codeValue:'',footerOrder:'footer,website,social,policy,loyalty,extra,code,branding'};
+let receiptDraft21=null;
+function rc21(){return {...receiptDefaults21,...db.receiptConfig}}
+function receiptSettings21(){receiptDraft21=rc21();let c=receiptDraft21;return `<div class="rc-settings"><div id="rcForm" oninput="updateReceipt21()"><label>Paper width<select id="rcPaper">${['58mm','80mm','A4','Letter','48mm','72mm','190mm'].map(v=>`<option ${db.paper===v?'selected':''}>${v}</option>`).join('')}</select></label><label>Upload logo (PNG, JPG, WebP, SVG)<input type="file" accept="image/png,image/jpeg,image/webp,image/svg+xml" onchange="uploadReceipt21(this)"></label>${btn('Remove logo','receiptDraft21.logo=\'\';updateReceipt21()')}<label>Logo size<input data-rc="logoSize" type="range" min="25" max="100" value="${c.logoSize}"></label><label>Logo alignment<select data-rc="align">${['left','center','right'].map(v=>`<option ${c.align===v?'selected':''}>${v}</option>`).join('')}</select></label>${['name','cashier','modifiers','comments','branding'].map(k=>`<label><input type="checkbox" data-rc="${k}" ${c[k]?'checked':''}> Show ${k==='name'?'business name':k}</label>`).join('')}${['address','phone','website','footer','policy','social','loyalty','extra','codeValue'].map(k=>`<label>${({footer:'Thank-you / promotion',policy:'Return policy',social:'Social media / feedback',loyalty:'Loyalty information',extra:'Additional text',codeValue:'Barcode / QR content'})[k]||k}<textarea data-rc="${k}" rows="2">${esc(c[k])}</textarea></label>`).join('')}<label>Code type<select data-rc="code">${['none','QR','Barcode'].map(v=>`<option ${c.code===v?'selected':''}>${v}</option>`).join('')}</select></label><label>Footer order (comma-separated)<input data-rc="footerOrder" value="${esc(c.footerOrder)}"></label></div><div><h3>Live receipt preview</h3><div id="rcPreview"></div></div></div>`}
+function updateReceipt21(){if(!receiptDraft21||!$('rcPreview'))return;for(let e of document.querySelectorAll('[data-rc]'))receiptDraft21[e.dataset.rc]=e.type==='checkbox'?e.checked:e.value;let o={id:'PREVIEW',time:new Date().toISOString(),cart:[{qty:2,name:'Sample product',price:1000,groups:[],mods:{},note:''}],sub:2000,disc:0,tax:165,total:2165,received:2500,change:335,method:'Cash'};$('rcPreview').innerHTML=receiptMarkup21(o,receiptDraft21,$('rcPaper').value)}
+async function uploadReceipt21(e){let f=e.files[0];if(!f)return;if(f.size>4000000)return alert('Choose an image under 4 MB.');try{let url=URL.createObjectURL(f),im=new Image();try{im.src=url;await im.decode();let c=document.createElement('canvas'),s=Math.min(1,600/im.width,600/im.height);c.width=Math.max(1,Math.round(im.width*s));c.height=Math.max(1,Math.round(im.height*s));c.getContext('2d').drawImage(im,0,0,c.width,c.height);receiptDraft21.logo=c.toDataURL('image/png');updateReceipt21()}finally{URL.revokeObjectURL(url)}}catch(e){alert('Unable to read logo.')}}
+function receiptCode21(c,o){let v=c.codeValue||o.id;if(c.code==='QR'){try{let q=new QR21(-1,1);q.addData(v);q.make();let n=q.getModuleCount(),p='';for(let y=0;y<n;y++)for(let x=0;x<n;x++)if(q.isDark(y,x))p+=`M${x+4} ${y+4}h1v1h-1z`;return `<svg class="rc-code" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${n+8} ${n+8}"><path fill="black" d="${p}"/></svg>`}catch(e){return '<small>QR content too long</small>'}}if(c.code==='Barcode'){let chars='0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZ-. $/+%';let patterns=['nnnwwnwnn','wnnwnnnnw','nnwwnnnnw','wnwwnnnnn','nnnwwnnnw','wnnwwnnnn','nnwwwnnnn','nnnwnnwnw','wnnwnnwnn','nnwwnnwnn','wnnnnwnnw','nnwnnwnnw','wnwnnwnnn','nnnnwwnnw','wnnnwwnnn','nnwnwwnnn','nnnnnwwnw','wnnnnwwnn','nnwnnwwnn','nnnnwwwnn','wnnnnnnww','nnwnnnnww','wnwnnnnwn','nnnnwnnww','wnnnwnnwn','nnwnwnnwn','nnnnnnwww','wnnnnnwwn','nnwnnnwwn','nnnnwnwwn','wwnnnnnnw','nwwnnnnnw','wwwnnnnnn','nwnnwnnnw','wwnnwnnnn','nwwnwnnnn','nwnnnnwnw','wwnnnnwnn','nwwnnnwnn','nwnwnwnnn','nwnwnnnwn','nwnnnwnwn','nnnwnwnwn'];v=v.toUpperCase();if(v.length>40||[...v].some(x=>!chars.includes(x)))return '<small>Barcode requires 1–40 Code 39 characters</small>';let x=10,p='';for(let ch of '*'+v+'*'){let pat=ch==='*'?'nwnnwnwnn':patterns[chars.indexOf(ch)];[...pat].forEach((w,i)=>{let a=w==='w'?3:1;if(i%2===0)p+=`<rect x="${x}" y="0" width="${a}" height="45"/>`;x+=a});x++}return `<svg class="rc-bar" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${x+10} 45">${p}</svg><small>${esc(v)}</small>`}return ''}
+function printReceipt22(){const receipt=$('receipt')?.querySelector('.rc-paper');if(!receipt)return;const paper=db.paper;const format=({A4:'A4',Letter:'letter'})[paper];const roll=({'58mm':58,'48mm':58,'80mm':80,'72mm':80,'190mm':210})[paper]||80;const frame=document.createElement('iframe');frame.style.cssText='position:fixed;left:-10000px;top:0;width:'+ (format?210:roll)+'mm;height:100vh;border:0';document.body.append(frame);const doc=frame.contentDocument;const css=$('receiptCSS21').textContent;doc.open();doc.write('<!doctype html><html><head><meta charset="utf-8"><title>Receipt</title><style>'+css+' html,body{margin:0;padding:0;background:white;width:100%;height:auto;overflow:visible} .rc-paper{width:100%!important;max-width:'+receipt.style.width+'!important;margin:0 auto;padding:2mm;box-sizing:border-box;overflow:visible} .rc-row{break-inside:avoid} .rc-logo{max-width:100%} @page{size:'+(format||roll+'mm 297mm')+';margin:0} </style></head><body>'+receipt.outerHTML+'</body></html>');doc.close();const win=frame.contentWindow;const cleanup=()=>frame.remove();win.addEventListener('afterprint',cleanup,{once:true});Promise.all([...doc.images].map(i=>i.decode().catch(()=>{}))).then(()=>{if(!format){const h=Math.max(30,Math.ceil(doc.querySelector('.rc-paper').getBoundingClientRect().height*25.4/96)+2);const st=doc.createElement('style');st.textContent='@page{size:'+roll+'mm '+h+'mm;margin:0}';doc.head.append(st)}win.focus();win.print()}).catch(()=>{cleanup();alert('Unable to open receipt print preview.')});}
+function receiptMarkup21(o,c=rc21(),paper=db.paper){let row=(a,b,cl='')=>`<div class="rc-row ${cl}"><span>${esc(a)}</span><span>${esc(b)}</span></div>`,logo=/^data:image\/png;base64,[A-Za-z0-9+/=]+$/.test(c.logo)?`<div style="text-align:${['left','center','right'].includes(c.align)?c.align:'center'}"><img class="rc-logo" style="width:${Math.max(25,Math.min(100,Number(c.logoSize)||65))}%" src="${c.logo}"></div>`:'',width=({A4:'190mm',Letter:'190mm','80mm':'72mm','58mm':'48mm'})[paper]||paper;if(!/^\d+mm$/.test(width))width='72mm';let foot={...c,code:receiptCode21(c,o),branding:c.branding?'Powered by UNIVERSAL POS':''};return `<div class="rc-paper" style="width:${width}">${logo}${c.name?`<div class="rc-name">${esc(db.name)}</div>`:''}<div class="rc-center">${[c.address,c.phone].filter(Boolean).map(esc).join('<br>')}</div><hr>${row('RECEIPT','#'+(db.orders.includes(o)?String(db.orders.indexOf(o)+1).padStart(6,'0'):o.id),'rc-bold')}${row(new Date(o.time).toLocaleDateString(),new Date(o.time).toLocaleTimeString())}${c.cashier&& (o.cashier||db.employee)?row('Cashier',o.cashier||db.employee):''}${o.refunded?'<b>REFUNDED</b>':''}<hr>${row('QTY  DESCRIPTION','AMOUNT','rc-bold')}<hr>${o.cart.map(l=>row(l.qty+' × '+l.name,money(lineTotal(l)))+(c.modifiers?Object.entries(l.mods||{}).filter(([k,m])=>m.qty).map(([k,m])=>row('  '+m.qty+' × '+m.name,l.groups?.[Number(k.split('_')[0])]?.basePrice||!m.price?'':money(m.price*m.qty*l.qty),'rc-detail')+(c.comments?(m.notes||[]).filter(Boolean).map(n=>`<div class="rc-detail">${esc(n)}</div>`).join(''):'')).join(''):'')+(c.comments&&l.note?`<div class="rc-detail">${esc(l.note)}</div>`:'')).join('')}<hr>${row('Subtotal',money(o.sub))}${o.disc?row('Discount','−'+money(o.disc)):''}${row('Tax',money(o.tax))}<hr>${row('TOTAL',money(o.total),'rc-total')}<hr>${row('Payment method',o.method)}${row('Amount received',money(o.received))}${row('Change',money(o.change),'rc-bold')}<hr>${[...new Set([...String(c.footerOrder).split(',').map(s=>s.trim()),...receiptDefaults21.footerOrder.split(',')])].filter(k=>receiptDefaults21.footerOrder.split(',').includes(k)&&foot[k]).map(k=>`<div class="rc-center rc-footer">${k==='code'?foot[k]:esc(foot[k])}</div>`).join('')}</div>`}
+function receipt(id){let o=db.orders.find(x=>x.id===id);if(!o)return;openModal('Receipt',`<div id="receipt">${receiptMarkup21(o)}</div><div class="row no-print">${btn('Print / PDF','printReceipt22()')}${btn('PNG',"receiptImage('png')")}${btn('JPG',"receiptImage('jpeg')")}${btn('Email','sendReceipt(false)')}${btn('SMS','sendReceipt(true)')}${!o.refunded?btn('Void / refund',`refund('${id}')`):''}</div>`)}
+async function receiptImage(type){let r=$('receipt')?.querySelector('.rc-paper');if(!r)return;let clone=r.cloneNode(true);clone.style.width=r.style.width;let css=document.getElementById('receiptCSS21').textContent;let wrapper=document.createElement('div');wrapper.style.cssText='position:fixed;left:-10000px;top:0;';wrapper.append(clone);document.body.append(wrapper);try{await Promise.all([...clone.querySelectorAll('img')].map(i=>i.decode()));let w=Math.ceil(clone.getBoundingClientRect().width),h=Math.ceil(clone.getBoundingClientRect().height);let xml=new XMLSerializer().serializeToString(clone);let svg=`<svg xmlns="http://www.w3.org/2000/svg" width="${w}" height="${h}"><foreignObject width="100%" height="100%"><div xmlns="http://www.w3.org/1999/xhtml"><style>${css}</style>${xml}</div></foreignObject></svg>`;let im=new Image();im.src='data:image/svg+xml;charset=utf-8,'+encodeURIComponent(svg);await im.decode();let c=document.createElement('canvas');c.width=w*2;c.height=h*2;let x=c.getContext('2d');x.fillStyle='white';x.fillRect(0,0,c.width,c.height);x.drawImage(im,0,0,c.width,c.height);let a=document.createElement('a');a.href=c.toDataURL('image/'+type);a.download='receipt.'+(type==='jpeg'?'jpg':type);a.click()}catch(e){alert('Image export unavailable in this browser. Use Print / PDF.')}finally{wrapper.remove()}}
+
+migrate15();
+db.businessType||='Fast food';db.layout=db.layout==='products'?'progressive':db.layout||'progressive';for(let p of db.products)for(let g of p.groups)if(g.name==='Ingredients')g.name='Toppings';for(let l of db.cart)for(let g of l.groups)if(g.name==='Ingredients')g.name='Toppings';render();if(storageWarning)showStorageWarning();
+</script></html>
