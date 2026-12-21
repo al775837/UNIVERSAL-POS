@@ -20,5 +20,7 @@ Keep prior approved builds and export backups using available application contro
 ## DEV26
 Preserves workspace scroll during modifier changes and rebuilds service worker lifecycle. SVG icon retained; PNG icons not yet included. Browser installation and offline startup require device verification. Do not clear browser storage to update.
 
-## DEV27 TEST
+## DEV28 TEST
 Replaced DEV25 mobile layout rules with compact reference-based layout. DEV26 installation and scroll logic retained. Mobile visual comparison, offline and desktop regression testing pending.
+
+DEV28 TEST: mobile viewport grid reserves payment row; compact ticket and revised navigation icons. Visual and functional retesting not performed at user request.
