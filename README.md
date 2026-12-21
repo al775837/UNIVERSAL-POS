@@ -1,6 +1,6 @@
-# UNIVERSAL POS — v1.0.4 DEV22 TEST
+# UNIVERSAL POS — v1.0.4 DEV25 TEST
 
-Test release; not production verified. Receipt print layout correction.
+Test release; not production verified. Mobile responsive layout, collapsible transaction panel, fixed actions and PWA shell. DEV24 recovery is available in Git history.
 
 ## Local installation
 Download index.html and open in a modern browser on Windows, macOS or Linux. On Android or iOS use a compatible browser; local HTML support varies. Keep a copy of the file. Browser storage is origin-specific; back up records before changing browser, file location or hosting origin. Do not clear site data.
@@ -9,7 +9,7 @@ Download index.html and open in a modern browser on Windows, macOS or Linux. On 
 Enable GitHub Pages in Settings > Pages, Deploy from a branch, main, / (root). Open the URL shown by GitHub. Other static hosts can serve index.html over HTTPS.
 
 ## Mobile and offline
-A dedicated installable PWA and service worker are not included in this release. Local HTML offline operation and responsive behavior have not been independently verified. Hosted offline startup is not guaranteed. Email and SMS delivery require appropriate connectivity and device apps.
+A PWA manifest, SVG icon and service worker are included. Open the hosted HTTPS application and use the browser installation menu if available. On iOS use Safari Share > Add to Home Screen. On desktop use a compatible browser installation option. Installation eligibility and offline startup have not been device-tested. Local HTML offline operation and responsive behavior have not been independently verified. Hosted offline startup is not guaranteed. Email and SMS delivery require appropriate connectivity and device apps.
 
 ## Printing
 Select the receipt paper format matching the printer driver (58 mm, 80 mm, A4 or Letter). Inspect preview before printing. Physical printer, barcode and export testing remain pending.
