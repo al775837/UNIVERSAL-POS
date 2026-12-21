@@ -1,6 +1,6 @@
 {
-  "build": 25,
-  "version": "v1.0.4 DEV25 TEST",
+  "build": 26,
+  "version": "v1.0.4 DEV26 TEST",
   "url": "https://al775837.github.io/UNIVERSAL-POS/",
-  "notes": "Mobile responsive layout, collapsible ticket, fixed actions, PWA shell and offline caching."
+  "notes": "Preserve modifier workspace scroll and rebuild service worker lifecycle."
 }
