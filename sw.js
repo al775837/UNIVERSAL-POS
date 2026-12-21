@@ -1,4 +1,4 @@
-const CACHE='universal-pos-shell-28';
+const CACHE='universal-pos-shell-29';
 const SHELL=['./','./index.html','./manifest.webmanifest','./icon.svg'];
 self.addEventListener('install',event=>{event.waitUntil(caches.open(CACHE).then(cache=>cache.addAll(SHELL)));});
 self.addEventListener('activate',event=>{event.waitUntil((async()=>{for(const key of await caches.keys()){if(key.startsWith('universal-pos-shell-')&&key!==CACHE)await caches.delete(key);}await self.clients.claim();})());});
