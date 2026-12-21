@@ -1,6 +1,6 @@
 {
-  "build": 24,
-  "version": "v1.0.4 DEV24 TEST",
+  "build": 25,
+  "version": "v1.0.4 DEV25 TEST",
   "url": "https://al775837.github.io/UNIVERSAL-POS/",
-  "notes": "Automatic GitHub update detection and installation flow; DEV23 modifier colors retained."
+  "notes": "Mobile responsive layout, collapsible ticket, fixed actions, PWA shell and offline caching."
 }
