@@ -1,6 +1,6 @@
 {
-  "build": 26,
-  "version": "v1.0.4 DEV26 TEST",
+  "build": 27,
+  "version": "v1.0.4 DEV27 TEST",
   "url": "https://al775837.github.io/UNIVERSAL-POS/",
-  "notes": "Preserve modifier workspace scroll and rebuild service worker lifecycle."
+  "notes": "Rebuilt compact mobile presentation; preserves DEV26 scroll and installation."
 }
