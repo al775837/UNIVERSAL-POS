@@ -1,6 +1,6 @@
 {
-  "build": 30,
-  "version": "v1.0.4 DEV30 TEST",
+  "build": 31,
+  "version": "v1.0.4 DEV31 TEST",
   "url": "https://al775837.github.io/UNIVERSAL-POS/",
-  "notes": "Frozen mobile ordering controls, horizontally paged modifiers, automatic toppings advance, instant cash checkout."
+  "notes": "Full-width mobile settings, readable toggles, receipt logo/header/footer editor and preview."
 }
