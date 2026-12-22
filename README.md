@@ -1,6 +1,10 @@
-# UNIVERSAL POS — v1.0.4 DEV31 TEST
+# UNIVERSAL POS — v1.0.4 DEV32 TEST
 
 ## This release
+DEV32 adds compact, readable Reports > Audit history. Structured historical records now show the activity, local date/time, quantity, recorded total when present, employee, manager, reason, selected modifiers and notes in expandable details. Original audit records are unchanged and retained in JSON backups. Payment entries with a matching order can open the paid receipt.
+
+In Sales, use the receipt icon beside Current transaction to view a receipt preview of the current unpaid ticket. The preview uses the saved receipt branding, current items, tax, discounts and total, and is marked UNPAID. Unfinished items not yet added to the ticket are excluded. Viewing it does not record a sale, clear the cart, issue a receipt number or change existing records. The existing payment receipt and checkout remain unchanged.
+
 DEV31 continues from the approved DEV30. The ordering workspace, frozen mobile panels, horizontal modifier paging, cash checkout, local storage key and existing catalog/records remain unchanged.
 
 Settings now uses a full-width section selector on mobile, retaining the sidebar on desktop. Boolean choices use accessible On/Off switches with clear labels. Menu and modifier fields have consistent spacing; selection modes use readable names, and the maximum value of 0 means unlimited.
@@ -19,7 +23,7 @@ Extract the PWA ZIP. Serve its contents, including index.html, manifest.webmanif
 - Local development on desktop: extract files, run `python3 -m http.server 8080` in that folder and open `http://localhost:8080/`. Localhost is a secure-context exception; phones accessing a LAN IP generally require HTTPS for service workers.
 
 ## Offline and data
-Core data is stored locally in the browser under the original `universal-pos-v1` key. The PWA service worker caches the application shell after a successful online launch. DEV31 uses a newly versioned shell cache; it does not clear local storage. Email/SMS delivery, updates and externally hosted product pictures can require connectivity. No live card processor is included; external payments must be independently approved and then recorded in POS. Do not enter card details into POS.
+Core data is stored locally in the browser under the original `universal-pos-v1` key. The PWA service worker caches the application shell after a successful online launch. DEV32 uses a newly versioned shell cache; it does not clear local storage. Email/SMS delivery, updates and externally hosted product pictures can require connectivity. No live card processor is included; external payments must be independently approved and then recorded in POS. Do not enter card details into POS.
 
 Before updating or switching origins, use Settings > Storage to export a backup. Keep it in a safe location. Restore using the app's storage controls when necessary. Browser profiles and different URLs/file origins have separate storage. Do not clear site data to update. On the existing hosted app, use Settings > Updates to check for a new published build.
 
@@ -27,4 +31,4 @@ Before updating or switching origins, use Settings > Storage to export a backup.
 Select the receipt paper size matching the printer driver. Inspect the print preview. Printing, QR/barcodes and physical printer behavior depend on the device and drivers.
 
 ## Verification and status
-TEST, not approved or stable. JavaScript syntax, ZIP integrity and isolated settings/receipt tests passed (switch state/storage types, existing configurations, custom header/logo/footer rendering, preview, save and footer order). No real customer transaction was recorded. Browser/device layout, actual file upload and print, installed PWA offline startup and live Pages deployment remain unverified. DEV30 is the approved recovery version, retained in Git history and the full package.
+TEST, not approved or stable. JavaScript syntax, ZIP integrity, isolated settings and receipt tests, and the new report/unpaid-preview tests passed. The tests cover structured historical audits, readable timestamps, paid receipt links, non-mutating preview and unchanged paid receipt rendering. Actual mobile visual appearance, printing and installed PWA offline startup remain unverified. No actual transactions were recorded. DEV30 is the last explicitly approved baseline; DEV31 is the immediate recovery version, retained in Git history and the full package.
