@@ -1,6 +1,6 @@
 {
-  "build": 31,
-  "version": "v1.0.4 DEV31 TEST",
+  "build": 32,
+  "version": "v1.0.4 DEV32 TEST",
   "url": "https://al775837.github.io/UNIVERSAL-POS/",
-  "notes": "Full-width mobile settings, readable toggles, receipt logo/header/footer editor and preview."
+  "notes": "Readable audit history and current unpaid receipt preview; retains DEV31 settings and DEV30 approved checkout."
 }
