@@ -1,4 +1,7 @@
-# UNIVERSAL POS — v1.0.4 DEV34 TEST
+# UNIVERSAL POS — v1.0.4 DEV35 TEST
+
+## PWA identity repair
+This TEST release assigns the permanent app identifier `/UNIVERSAL-POS/` to separate it from other GitHub Pages applications on the same origin. Existing start URL, scope and data storage key are unchanged. Update with the existing app's update control or close all its windows and reopen the hosted page online. Install from a normal browser tab at the original hosted URL, then confirm the new shortcut and existing records. Export backups of each app before removing any obsolete shortcut. Do not clear site data or select any uninstall option that deletes site data. Installed app identity migration is device-dependent; an old shortcut may need to be removed separately after both apps are verified. Actual installed browser migration has not been tested.
 
 ## This release
 DEV34 preserves each selected product as its own ticket line, including incomplete required options and all modifiers. Select any existing ticket line to edit it; tapping a main product adds a new line. Pending items remain saved and are excluded from the payable total until completed. Payment validates every line. Hold preserves the whole ticket. Desktop PWA installation now includes PNG icons at 192 and 512 pixels, plus Settings > Storage & updates > Install app. The existing URL and storage key are unchanged.
