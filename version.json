@@ -1,6 +1,6 @@
 {
-  "build": 33,
-  "version": "v1.0.4 DEV33 TEST",
+  "build": 34,
+  "version": "v1.0.4 DEV34 TEST",
   "url": "https://al775837.github.io/UNIVERSAL-POS/",
-  "notes": "Seven grouped settings sections and dedicated catalog/item editor, preserving approved DEV32."
+  "notes": "Desktop install support and persistent individual order items and modifiers."
 }
