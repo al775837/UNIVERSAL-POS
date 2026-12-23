@@ -1,6 +1,6 @@
 {
-  "build": 38,
-  "version": "v1.0.4 DEV38 TEST",
+  "build": 39,
+  "version": "v1.0.4 DEV39 TEST",
   "url": "https://al775837.github.io/UNIVERSAL-POS/",
-  "notes": "Compact item and modifier tables, Add/Edit/Alphabetize, inline selection rules and minimum selection validation."
+  "notes": "Universal item editing: direct modifier tabs, live quantities, keypad, repeat and cancel."
 }
