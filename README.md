@@ -1,4 +1,7 @@
-# UNIVERSAL POS — v1.0.4 DEV44 TEST
+# UNIVERSAL POS — v1.0.4 DEV45 TEST
+
+## DEV45 — mobile sales workspace
+Mobile portrait Sales now has a distinct check panel with No sale, receipt preview, Pay, scrollable lines and compact totals. The order options menu contains Hold and Remove check. The lower panel shows menu categories and searchable item buttons when browsing; when editing, it shows item quantity, Items, Repeat, Cancel and Done, modifier tabs and horizontally paged options. Items returns to browsing without deleting an unfinished order line; checkout still validates required selections. Send & stay and Send & hold use the existing local kitchen queue when enabled. Landscape and desktop retain their existing layout. No real processor or network printer was added. Installed offline behavior remains unverified.
 
 ## DEV44 — swipe to delete
 In Settings > Menu, items & modifiers, swipe an item left to reveal Delete, then confirm. Swipe right or tap outside to close the action. Desktop: hover a row or focus its Delete button with Tab (or press Delete on the focused item). A deleted item is removed from the active catalog, including Sales and Inventory; the menu itself and existing orders remain unchanged. The full deleted product is retained in the local backup data under deletedProducts44, with an audit entry. There is no restore-item UI; export a backup before changes. The existing data key, PWA identity and offline caching are unchanged. Physical phone and installed PWA behavior are unverified.

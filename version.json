@@ -1,6 +1,6 @@
 {
-  "build": 44,
-  "version": "v1.0.4 DEV44 TEST",
+  "build": 45,
+  "version": "v1.0.4 DEV45 TEST",
   "url": "https://al775837.github.io/UNIVERSAL-POS/",
-  "notes": "Swipe-left item deletion with confirmation, saved audit record and retained order snapshots."
+  "notes": "Separate mobile order and item editor panels, compact check totals, search, quantity and modifier controls, kitchen actions."
 }
