@@ -1,6 +1,6 @@
 {
-  "build": 43,
-  "version": "v1.0.4 DEV43 TEST",
+  "build": 44,
+  "version": "v1.0.4 DEV44 TEST",
   "url": "https://al775837.github.io/UNIVERSAL-POS/",
-  "notes": "Operational catalog: edit every menu item by stable ID, menu rename and reassignment, direct modifier editing and copying."
+  "notes": "Swipe-left item deletion with confirmation, saved audit record and retained order snapshots."
 }
