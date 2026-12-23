@@ -1,6 +1,6 @@
 {
-  "build": 42,
-  "version": "v1.0.4 DEV42 TEST",
+  "build": 43,
+  "version": "v1.0.4 DEV43 TEST",
   "url": "https://al775837.github.io/UNIVERSAL-POS/",
-  "notes": "Rebuilt mobile ordering grid and compact structured order configuration."
+  "notes": "Operational catalog: edit every menu item by stable ID, menu rename and reassignment, direct modifier editing and copying."
 }

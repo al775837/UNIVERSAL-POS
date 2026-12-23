@@ -1,4 +1,7 @@
-# UNIVERSAL POS — v1.0.4 DEV42 TEST
+# UNIVERSAL POS — v1.0.4 DEV43 TEST
+
+## DEV43 — catalog management
+Settings > Menu, items & modifiers starts at All menus, including Food, Catering, Retail and custom menus. Tap anywhere on an item row to open the editor. Item details and pricing include menu assignment, name, button title and price. Separate expandable groups give access to modifier configuration, colors/images, kitchen station and comments. Available for sale hides or restores the item on the ordering menu without deleting history. Save item applies changes to the catalog used by future sales; existing transaction/held order snapshots are retained. Manage menus creates and renames menus, updating product assignments without modifying historical sales. New item asks for its menu and starting price. Modifier rows open the existing rule/option editor directly, with compact option fields; Copy group duplicates options and rules from another product independently; Remove group removes it from future sales after confirmation. All settings fields remain mounted while collapsed. TEST: targeted logic and source checks; physical device and offline startup not verified.
 
 ## DEV42 — order workspace and structured settings
 Mobile uses the whole available product area while browsing; it scrolls vertically as needed and the empty placeholder is removed when products exist. When editing, the product selector becomes a single horizontally scrollable strip with natural row sizing. Product titles wrap and are not restricted to fixed-height tiles. The modifier workspace, current ticket, DONE and PAY remain in their established positions. Desktop keeps its existing product layout.
