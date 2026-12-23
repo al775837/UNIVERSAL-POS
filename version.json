@@ -1,6 +1,6 @@
 {
-  "build": 35,
-  "version": "v1.0.4 DEV35 TEST",
+  "build": 36,
+  "version": "v1.0.4 DEV36 TEST",
   "url": "https://al775837.github.io/UNIVERSAL-POS/",
-  "notes": "Separate permanent PWA identity; preserves DEV34 ordering, data and hosting URL."
+  "notes": "Order details, configurable ticket actions, checks, service charges, promotions and kitchen print workflow."
 }
