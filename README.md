@@ -1,4 +1,7 @@
-# UNIVERSAL POS — v1.0.4 DEV39 TEST
+# UNIVERSAL POS — v1.0.4 DEV40 TEST
+
+## DEV40 — responsive product buttons
+All menu filters now use content-sized mobile product rows. Long names wrap and grow vertically; short names retain the approved minimum height. The menu remains three columns, with internal scrolling if needed, and the portrait and landscape caps reserve space for modifiers and checkout. Product images fit within the button width. Existing menus, catalog data, orders, pricing, PWA identity and desktop behavior are retained. Targeted source and package checks only; physical mobile rendering and installed offline launch are unverified.
 
 ## DEV39 — universal item interactions
 Every product uses direct modifier-group tabs with selected counts and minimum/maximum guidance, in addition to existing mobile swipe navigation. Protein auto-advance, repeatable modifier +/- and immediate ticket updates remain intact. The quantity control has minus/plus and a whole-number keypad (1–999); the current item quantity is applied when Done is pressed. Repeat creates one additional copy with the same modifiers and comments. Cancel removes a newly added item or restores an existing item's pre-edit snapshot, without changing other items; switching products preserves the preceding line. Existing DONE and PAY stay in their approved locations. Desktop retains its selected layout; the new One group at a time layout can be selected in Appearance & workspace. Actual mobile/desktop rendering, real device input and installed offline startup remain unverified.

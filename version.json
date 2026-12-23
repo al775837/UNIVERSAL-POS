@@ -1,6 +1,6 @@
 {
-  "build": 39,
-  "version": "v1.0.4 DEV39 TEST",
+  "build": 40,
+  "version": "v1.0.4 DEV40 TEST",
   "url": "https://al775837.github.io/UNIVERSAL-POS/",
-  "notes": "Universal item editing: direct modifier tabs, live quantities, keypad, repeat and cancel."
+  "notes": "Mobile product buttons grow with wrapped names instead of clipping; menu scrolling retains room for modifiers and checkout."
 }
