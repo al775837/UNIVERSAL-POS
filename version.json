@@ -1,6 +1,6 @@
 {
-  "build": 37,
-  "version": "v1.0.4 DEV37 TEST",
+  "build": 38,
+  "version": "v1.0.4 DEV38 TEST",
   "url": "https://al775837.github.io/UNIVERSAL-POS/",
-  "notes": "Hold or right-click a product for full shared quick item settings without adding it to the ticket."
+  "notes": "Compact item and modifier tables, Add/Edit/Alphabetize, inline selection rules and minimum selection validation."
 }
