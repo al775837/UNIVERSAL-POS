@@ -1,6 +1,6 @@
 {
-  "build": 40,
-  "version": "v1.0.4 DEV40 TEST",
+  "build": 41,
+  "version": "v1.0.4 DEV41 TEST",
   "url": "https://al775837.github.io/UNIVERSAL-POS/",
-  "notes": "Mobile product buttons grow with wrapped names instead of clipping; menu scrolling retains room for modifiers and checkout."
+  "notes": "Order center, station-based local kitchen workflow, mixed-tender and tips, cash reconciliation, sales reporting."
 }

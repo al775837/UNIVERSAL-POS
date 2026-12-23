@@ -1,5 +1,13 @@
-# UNIVERSAL POS — v1.0.4 DEV40 TEST
+# UNIVERSAL POS — v1.0.4 DEV41 TEST
 
+## DEV41 — restaurant operations workflow
+- Orders: browse Open, Kitchen and Paid checks; search by ID, table, customer or product; continue or resume existing checks and view receipts.
+- Kitchen: configure stations and automatic submission on payment in Settings > Order options & actions; assign the preparation station in each item editor (including long-press quick settings). Existing items without a route use Kitchen; select No kitchen preparation for non-prepared products. Send & stay / Send & hold stores local station tickets; Orders > Kitchen progresses New → Preparing → Ready → Completed and prints station-specific tickets. Changed checks require an explicit complete revision, superseding earlier station tickets; cancellation is visible. Splitting after send changes billing only and flags both checks to verify preparation; automatic kitchen submission is suppressed for those checks until manually revised. Queue is local to this device; no network printer, remote KDS or automatic scheduled dispatch.
+- Mixed tender: Payment > Split tender & tips; add tip, allocate check total exactly across cash and externally approved amounts, confirm only after external approval. This records a single transaction atomically with multiple tender entries; no separate partial payment ledger, external card processing, or physical cash change in mixed tender. Normal Exact and Quick Cash are unchanged. Receipts show tip and tender breakdown. Refunds remain full local reversals only; external payment refunds must be processed separately.
+- Cash: open a local drawer session with opening float, record pay-ins/outs, reconcile expected versus counted cash, and retain closing history. Recorded cash reversals use reversal date. No physical drawer control.
+- Reports: Today / This week / This month / All time; before-tax sales, sales tax, discounts, service charges, tips, collected payments, tender totals, reversals and audit history. Sales summary attributes reversals to original transaction date. No accounting export or cross-terminal synchronization.
+- TEST: targeted logic, source, package checks; browser rendering, hardware, payment-provider integration and installed offline startup remain unverified. Export backup before using in live business.
+ 
 ## DEV40 — responsive product buttons
 All menu filters now use content-sized mobile product rows. Long names wrap and grow vertically; short names retain the approved minimum height. The menu remains three columns, with internal scrolling if needed, and the portrait and landscape caps reserve space for modifiers and checkout. Product images fit within the button width. Existing menus, catalog data, orders, pricing, PWA identity and desktop behavior are retained. Targeted source and package checks only; physical mobile rendering and installed offline launch are unverified.
 
