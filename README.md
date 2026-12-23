@@ -1,4 +1,8 @@
-# UNIVERSAL POS — v1.0.4 DEV41 TEST
+# UNIVERSAL POS — v1.0.4 DEV42 TEST
+
+## DEV42 — order workspace and structured settings
+Mobile uses the whole available product area while browsing; it scrolls vertically as needed and the empty placeholder is removed when products exist. When editing, the product selector becomes a single horizontally scrollable strip with natural row sizing. Product titles wrap and are not restricted to fixed-height tiles. The modifier workspace, current ticket, DONE and PAY remain in their established positions. Desktop keeps its existing product layout.
+Settings > Order options & actions now offers five collapsible groups (Dining & tables, Servers & guests, Charges & promotions, Kitchen workflow, Order controls). Add, edit or remove named rows, enter percentages in separate inputs, choose default dining from the list, and use toggles for controls. Only one group expands at a time; values remain mounted until Save settings. Existing configuration keys, station assignments, data and DEV41 operational features are retained. TEST: source and logic checks, archive validation; installed mobile rendering and offline operation not verified.
 
 ## DEV41 — restaurant operations workflow
 - Orders: browse Open, Kitchen and Paid checks; search by ID, table, customer or product; continue or resume existing checks and view receipts.

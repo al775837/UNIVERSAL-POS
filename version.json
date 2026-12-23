@@ -1,6 +1,6 @@
 {
-  "build": 41,
-  "version": "v1.0.4 DEV41 TEST",
+  "build": 42,
+  "version": "v1.0.4 DEV42 TEST",
   "url": "https://al775837.github.io/UNIVERSAL-POS/",
-  "notes": "Order center, station-based local kitchen workflow, mixed-tender and tips, cash reconciliation, sales reporting."
+  "notes": "Rebuilt mobile ordering grid and compact structured order configuration."
 }
