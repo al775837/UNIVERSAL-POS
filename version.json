@@ -1,6 +1,6 @@
 {
-  "build": 36,
-  "version": "v1.0.4 DEV36 TEST",
+  "build": 37,
+  "version": "v1.0.4 DEV37 TEST",
   "url": "https://al775837.github.io/UNIVERSAL-POS/",
-  "notes": "Order details, configurable ticket actions, checks, service charges, promotions and kitchen print workflow."
+  "notes": "Hold or right-click a product for full shared quick item settings without adding it to the ticket."
 }
