@@ -1,6 +1,6 @@
 {
-  "build": 47,
-  "version": "v1.0.4 DEV47 TEST",
+  "build": 48,
+  "version": "v1.0.4 DEV48 TEST",
   "url": "https://al775837.github.io/UNIVERSAL-POS/",
-  "notes": "Uncommitted item drafts stay outside the transaction until required selections are complete; quick item deletion."
+  "notes": "Quick Entry and Settings share one transactional catalog; reset hidden filters after quick creation; item duplication and deletion in Settings."
 }

@@ -1,4 +1,7 @@
-# UNIVERSAL POS — v1.0.4 DEV47 TEST
+# UNIVERSAL POS — v1.0.4 DEV48 TEST
+
+## DEV48 — shared Quick Entry catalog
+All items and menus created through + Item, Quick Item Settings or Settings use the same saved catalog. Quick Entry defaults to the active menu where possible; after creation, Settings opens Menu, items & modifiers with All menus and a cleared search. New menus appear in Manage menus. Edit item details, modifiers, pricing, colors, preparation and comments using the existing item editor. The item editor also offers Duplicate item (copies configuration into a new independent item, using its new name on the button) and Delete item (confirmation; historical transactions preserved). Existing saved items are not copied or migrated. Open items entered via Order options remain one-off ticket entries, not catalog products.
 
 ## DEV47 — item selection and quick deletion
 Tap an item that requires a selection (for example protein or beverage). Its editor opens, but it is not written to the transaction or audit until all required selections are made. Switching items, browsing items, changing menu or leaving Sales discards an uncommitted selection without affecting completed lines. Quantity, optional modifiers and comments selected before the required option are retained if the draft completes. Items without required selections add immediately. Payment and kitchen send use only committed lines. Previously saved pending transactions are not silently removed; use the existing ticket remove control. Hold or right-click a main item (if quick settings are enabled), select Delete item, and confirm. The catalog item is archived and removed from future sales; existing orders are retained.
@@ -91,4 +94,11 @@ DEV47 TEST — targeted verification
 Node JavaScript syntax: PASS.
 Targeted logic tests (test47.cjs): PASS — draft isolation, required selections, modifier and quantity retention, switching, cancel, menu return, payment validation, no-required items, failed-save rollback/retry, quick deletion and history preservation.
 Browser rendering, physical desktop/tablet/mobile and actual offline PWA installation/use: unverified (Chromium executable unavailable). No full regression suite repeated.
+
+
+### DEV48 verification
+DEV48 TEST — targeted verification
+JavaScript syntax: PASS.
+Targeted catalog logic (test48.cjs): PASS — Quick Entry item/menu, active menu selection, stale filter reset, Settings and quick-dialog item creation, persistent serialization, invalid input, failed-save rollback, independent duplicate, deletion with history preservation.
+Browser rendering, installed desktop/tablet/mobile behavior, live Pages deployment and offline PWA: unverified. Chromium executable is unavailable. No full regression suite repeated.
 
