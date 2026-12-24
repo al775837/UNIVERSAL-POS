@@ -1,4 +1,7 @@
-# UNIVERSAL POS — v1.0.4 DEV48 TEST
+# UNIVERSAL POS — v1.0.4 DEV49 TEST
+
+## DEV49 — active item and modifier groups
+The current product has one pressed outline; other product buttons retain their catalog colors without selection styling. Clicking a modifier, group tab or item comment activates its matching tab and group heading. Mobile swiping and automatic advance after a main protein selection use the same group state. DONE and Items return to browsing without requiring an unfinished draft to be completed. Switching products or menus keeps committed lines and discards incomplete uncommitted drafts. Prior saved pending lines are not silently removed; required selections still apply before recording payment. A failed local save of a complete draft is not silently discarded.
 
 ## DEV48 — shared Quick Entry catalog
 All items and menus created through + Item, Quick Item Settings or Settings use the same saved catalog. Quick Entry defaults to the active menu where possible; after creation, Settings opens Menu, items & modifiers with All menus and a cleared search. New menus appear in Manage menus. Edit item details, modifiers, pricing, colors, preparation and comments using the existing item editor. The item editor also offers Duplicate item (copies configuration into a new independent item, using its new name on the button) and Delete item (confirmation; historical transactions preserved). Existing saved items are not copied or migrated. Open items entered via Order options remain one-off ticket entries, not catalog products.
@@ -101,4 +104,11 @@ DEV48 TEST — targeted verification
 JavaScript syntax: PASS.
 Targeted catalog logic (test48.cjs): PASS — Quick Entry item/menu, active menu selection, stale filter reset, Settings and quick-dialog item creation, persistent serialization, invalid input, failed-save rollback, independent duplicate, deletion with history preservation.
 Browser rendering, installed desktop/tablet/mobile behavior, live Pages deployment and offline PWA: unverified. Chromium executable is unavailable. No full regression suite repeated.
+
+
+### DEV49 verification
+DEV49 TEST — targeted verification
+JavaScript and service worker syntax: PASS.
+Targeted logic (test49.cjs): PASS — exclusive group tab/header state, direct modifier selection, mobile page retention, comment group, DONE on incomplete draft, product switching, completed line preservation, legacy pending payment guard, mobile auto-advance callback and active product markup.
+Browser rendering, physical desktop/tablet/mobile, deployed GitHub Pages and offline PWA: unverified. Chromium executable unavailable. No full regression suite repeated.
 
