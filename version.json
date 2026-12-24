@@ -1,6 +1,6 @@
 {
-  "build": 46,
-  "version": "v1.0.4 DEV46 TEST",
+  "build": 47,
+  "version": "v1.0.4 DEV47 TEST",
   "url": "https://al775837.github.io/UNIVERSAL-POS/",
-  "notes": "Column-first modifier layout on mobile and desktop; configured order in ticket, receipts and kitchen, standard toppings order."
+  "notes": "Uncommitted item drafts stay outside the transaction until required selections are complete; quick item deletion."
 }

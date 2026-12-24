@@ -1,4 +1,7 @@
-# UNIVERSAL POS — v1.0.4 DEV46 TEST
+# UNIVERSAL POS — v1.0.4 DEV47 TEST
+
+## DEV47 — item selection and quick deletion
+Tap an item that requires a selection (for example protein or beverage). Its editor opens, but it is not written to the transaction or audit until all required selections are made. Switching items, browsing items, changing menu or leaving Sales discards an uncommitted selection without affecting completed lines. Quantity, optional modifiers and comments selected before the required option are retained if the draft completes. Items without required selections add immediately. Payment and kitchen send use only committed lines. Previously saved pending transactions are not silently removed; use the existing ticket remove control. Hold or right-click a main item (if quick settings are enabled), select Delete item, and confirm. The catalog item is archived and removed from future sales; existing orders are retained.
 
 ## DEV46 — modifier ordering
 Modifier buttons fill vertically before the next column on desktop and mobile. Current tickets, receipt previews/prints and kitchen checks list selections by group and the configured option order, not tap order. Standard toppings: Rice, Black Beans, Pinto Beans, Peppers & Onions, Zucchini, Tomatoes, Corn, Sour Cream, Cheese, Lettuce, Mild, Hot, Super Hot, Broken Chips. Existing Peppers, SC and Extra Hot aliases are updated where no duplicate exists. Missing options on the standard Burrito, Tacos, Bowls and Quesadillas are added at $0; existing prices, rules, colors and custom options are preserved. Custom topping groups are sorted without adding missing options; other groups keep their existing configured sequence. Existing transaction snapshots are not rewritten. Existing legacy tickets display already-selected toppings in the standard order with their original stored names.
@@ -82,3 +85,10 @@ Select the receipt paper size matching the printer driver. Inspect the print pre
 
 ## Verification and status
 DEV34 TEST, not stable. See the included targeted test results. Real desktop installation, physical printing, device layouts and installed PWA offline startup require device verification. DEV32 remains the last explicitly approved recovery baseline; DEV33 is retained as the immediate preceding checkpoint.
+
+### DEV47 verification
+DEV47 TEST — targeted verification
+Node JavaScript syntax: PASS.
+Targeted logic tests (test47.cjs): PASS — draft isolation, required selections, modifier and quantity retention, switching, cancel, menu return, payment validation, no-required items, failed-save rollback/retry, quick deletion and history preservation.
+Browser rendering, physical desktop/tablet/mobile and actual offline PWA installation/use: unverified (Chromium executable unavailable). No full regression suite repeated.
+
