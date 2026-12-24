@@ -1,4 +1,7 @@
-# UNIVERSAL POS — v1.0.4 DEV45 TEST
+# UNIVERSAL POS — v1.0.4 DEV46 TEST
+
+## DEV46 — modifier ordering
+Modifier buttons fill vertically before the next column on desktop and mobile. Current tickets, receipt previews/prints and kitchen checks list selections by group and the configured option order, not tap order. Standard toppings: Rice, Black Beans, Pinto Beans, Peppers & Onions, Zucchini, Tomatoes, Corn, Sour Cream, Cheese, Lettuce, Mild, Hot, Super Hot, Broken Chips. Existing Peppers, SC and Extra Hot aliases are updated where no duplicate exists. Missing options on the standard Burrito, Tacos, Bowls and Quesadillas are added at $0; existing prices, rules, colors and custom options are preserved. Custom topping groups are sorted without adding missing options; other groups keep their existing configured sequence. Existing transaction snapshots are not rewritten. Existing legacy tickets display already-selected toppings in the standard order with their original stored names.
 
 ## DEV45 — mobile sales workspace
 Mobile portrait Sales now has a distinct check panel with No sale, receipt preview, Pay, scrollable lines and compact totals. The order options menu contains Hold and Remove check. The lower panel shows menu categories and searchable item buttons when browsing; when editing, it shows item quantity, Items, Repeat, Cancel and Done, modifier tabs and horizontally paged options. Items returns to browsing without deleting an unfinished order line; checkout still validates required selections. Send & stay and Send & hold use the existing local kitchen queue when enabled. Landscape and desktop retain their existing layout. No real processor or network printer was added. Installed offline behavior remains unverified.

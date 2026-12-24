@@ -1,6 +1,6 @@
 {
-  "build": 45,
-  "version": "v1.0.4 DEV45 TEST",
+  "build": 46,
+  "version": "v1.0.4 DEV46 TEST",
   "url": "https://al775837.github.io/UNIVERSAL-POS/",
-  "notes": "Separate mobile order and item editor panels, compact check totals, search, quantity and modifier controls, kitchen actions."
+  "notes": "Column-first modifier layout on mobile and desktop; configured order in ticket, receipts and kitchen, standard toppings order."
 }
