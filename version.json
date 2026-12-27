@@ -1,6 +1,6 @@
 {
-  "build": 49,
-  "version": "v1.0.4 DEV49 TEST",
+  "build": 50,
+  "version": "v1.0.4 DEV50 TEST",
   "url": "https://al775837.github.io/UNIVERSAL-POS/",
-  "notes": "Single active product and modifier group; direct modifier selection activates tab and header; DONE leaves unfinished drafts without blocking navigation."
+  "notes": "Compact phone portrait hamburger navigation, two-row horizontally swipeable products and modifier pages, expanded current check, theme-color synchronization."
 }

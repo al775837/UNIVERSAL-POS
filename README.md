@@ -1,4 +1,17 @@
-# UNIVERSAL POS — v1.0.4 DEV49 TEST
+# UNIVERSAL POS — v1.0.4 DEV50 TEST
+
+
+## DEV50 — portrait phone layout (TEST, 2026-12-26)
+- Approved baseline: v1.0.4 DEV49 TEST; original recovery copy included in full package.
+- One three-line navigation icon opens the original Sales, Orders, Inventory, Reports, Cash and Settings actions in a modal. Close by tapping outside, pressing Escape or choosing a destination. No action is duplicated.
+- Product browsing uses exactly two vertically ordered rows and as many horizontal columns as needed. Swipe sideways; scrollbars are hidden. Each modifier page has two rows with 3 columns (4 on wider portrait phones); extra options continue on additional sideways swipe pages. Existing previous/next arrows, modifier tabs and automatic advance after protein selection remain in place.
+- Transaction panel flexes into the space released by the compact catalog. Checkout, DONE and bottom kitchen actions retain their existing actions. Cart lines scroll independently. Comment form may scroll internally; it is not an item grid.
+- Compact change applies to portrait phone viewports up to 700 CSS px. Desktop, larger tablet and landscape layout rules are retained.
+- App-owned header has a centered empty divider, hamburger, merchant/app title and DEV50 version. Native camera cutout, system clock, battery and indicators are OS-owned: regular PWAs cannot insert text into the actual native status bar, force the hardware cutout's appearance, or guarantee the bottom OS navigation bar color. Theme-color metadata follows selected theme; actual system appearance depends on Android/iOS/browser/install mode. No fake clock or camera is inserted.
+- No storage schema/key changes. Existing DEV49 data remains at the same origin/browser profile. Export a JSON backup first. For offline use install the DEV50 PWA on the same original origin only after approval; a different origin/standalone file has separate browser storage. Restore a saved backup manually if moving between origins.
+- GitHub Pages update endpoint and PWA identity preserved. This TEST is being published to GitHub Pages for device review. Version check needs a network connection; payment-provider, external terminal and physical printer features still have existing external dependencies.
+- Verification: JS syntax, preserved DEV49 business logic tests, DEV50 navigation/paging simulation and service-worker offline-cache simulation. The browser executable is unavailable and the remote browser cannot reach the local server; visual layout, device gestures, Samsung/Chrome/Safari, full device PWA offline reload and the entire interactive workflow are NOT independently verified. Must pass on-device testing before declaring this build stable.
+- For installation, hosting, updates, backup and restore instructions on Android, iOS, macOS, Windows and Linux see the sections below. 
 
 ## DEV49 — active item and modifier groups
 The current product has one pressed outline; other product buttons retain their catalog colors without selection styling. Clicking a modifier, group tab or item comment activates its matching tab and group heading. Mobile swiping and automatic advance after a main protein selection use the same group state. DONE and Items return to browsing without requiring an unfinished draft to be completed. Switching products or menus keeps committed lines and discards incomplete uncommitted drafts. Prior saved pending lines are not silently removed; required selections still apply before recording payment. A failed local save of a complete draft is not silently discarded.
