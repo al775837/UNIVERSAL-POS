@@ -1,6 +1,6 @@
 {
-  "build": 50,
-  "version": "v1.0.4 DEV50 TEST",
+  "build": 51,
+  "version": "v1.0.5 DEV51 TEST",
   "url": "https://al775837.github.io/UNIVERSAL-POS/",
-  "notes": "Compact phone portrait hamburger navigation, two-row horizontally swipeable products and modifier pages, expanded current check, theme-color synchronization."
+  "notes": "Experimental integrated mobile header, safe standard fallback, theme and text preferences, safe-area protection."
 }
