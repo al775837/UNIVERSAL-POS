@@ -1,5 +1,12 @@
-# UNIVERSAL POS — v1.0.4 DEV50 TEST
+# UNIVERSAL POS — v1.0.5 DEV52 TEST
 
+
+## DEV52 — receipt item description
+- Based on the current published DEV51 application, preserving standard header defaults, optional settings, installation identity, data and layout.
+- Receipts now use the same item label as the transaction: e.g. 1 × Chicken Burrito instead of Burrito plus a separate main Chicken line.
+- The selected price-driving modifier is folded into the heading only; its modifier notes remain visible when modifier and comment display are enabled. Other toppings and extras retain their existing order, quantities, amounts and comments. The main protein is identified by its saved modifier group/key, not by its name, so an extra Chicken remains separate.
+- Shared customer receipt renderer applies to open-check previews, paid and historical receipts, print/PDF and image exports. No data migration or recalculation; existing receipt totals, tax and payment details remain unchanged.
+- See the installation and backup instructions below. This is a TEST build.
 
 ## DEV50 — portrait phone layout (TEST, 2026-12-26)
 - Approved baseline: v1.0.4 DEV49 TEST; original recovery copy included in full package.
@@ -124,4 +131,12 @@ DEV49 TEST — targeted verification
 JavaScript and service worker syntax: PASS.
 Targeted logic (test49.cjs): PASS — exclusive group tab/header state, direct modifier selection, mobile page retention, comment group, DONE on incomplete draft, product switching, completed line preservation, legacy pending payment guard, mobile auto-advance callback and active product markup.
 Browser rendering, physical desktop/tablet/mobile, deployed GitHub Pages and offline PWA: unverified. Chromium executable unavailable. No full regression suite repeated.
+
+
+### DEV52 verification
+DEV52 TEST - targeted verification
+JavaScript and service worker syntax PASS.
+Receipt renderer tests PASS: item heading with primary price group selection, same-name extra retained, modifier ordering, notes, controls, quantity scaling, historical data, unpaid/pending, no protein, unchanged total and tax.
+Service worker offline-cache simulation PASS: all six shell resources installed and navigation returned cached DEV52 on network failure.
+Actual browser rendering, physical receipt printing, desktop/tablet/mobile and actual installed PWA offline operation remain unverified (no Chromium browser executable available). No unrelated full regression repeated. GitHub Pages deployment may take time after publishing.
 
