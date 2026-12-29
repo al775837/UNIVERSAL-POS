@@ -1,6 +1,6 @@
 {
-  "build": 60,
-  "version": "v1.0.5 DEV60 TEST",
+  "build": 61,
+  "version": "v1.0.5 DEV61 TEST",
   "url": "https://al775837.github.io/UNIVERSAL-POS/",
-  "notes": "Quantity and cash keypads honor selected values; quantity field selects on opening and click."
+  "notes": "Toolbar Check for Updates shortcut and read-only About roadmap."
 }

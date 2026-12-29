@@ -1,4 +1,10 @@
-# UNIVERSAL POS — v1.0.5 DEV60 TEST
+# UNIVERSAL POS — v1.0.5 DEV61 TEST
+
+## DEV61 — direct updates and About
+- Updates is immediately to the right of Settings on desktop/tablet; the portrait mobile header has an always-available update icon on the far right.
+- Select Updates, then Install update in the same dialog. The hosted/installed POS validates the published build, saves local data, then reloads in place. No update is installed without confirmation. Finish or cancel an incomplete item and save any unsaved settings before installation. If publication is incomplete or the network is unavailable, the current application is retained.
+- A standalone local file cannot overwrite itself. When the remote server permits downloading, use the downloaded HTML and export/restore your backup if necessary. Updates require an internet connection; the existing offline shell remains intact.
+- Settings → About contains the complete seven-phase future roadmap. Expand one phase at a time. All requested future features are documentation only, not implemented by this release.
 
 ## DEV60 — numeric keypad input selection
 - Quantity popup uses a real text input with the app keypad and a selected starting value. Tapping the field selects its contents; the first typed or keypad digit replaces the selection. Subsequent digits append. Clear, backspace, and 1–999 validation are retained.
@@ -211,3 +217,4 @@ DEV52 receipt logic PASS. PWA install and offline navigation cache simulation PA
 Browser rendering on desktop/tablet/mobile, actual installed PWA offline operation and live Pages rendering remain unverified; the local Chromium executable is unavailable. No comprehensive regression repeated. Unseen prices and hidden options are not asserted.
 
 DEV60 TEST: 12 automated regression suites passed, including quantity/cash selection logic, previous menu and dialog behavior, and offline shell simulation. Chromium launch unavailable (missing executable). Browser rendering and physical device testing are pending. No live card processing or hardware tests.
+DEV61 TEST: 13 automated regression suites passed (including update toolbar/About, manifest/shell build matching, unfinished-draft/save guards, simulated in-place reload, offline failure and offline shell simulation). Browser rendering, installed PWA behavior and a real version-to-version upgrade are not verified: no working local Chromium executable. Existing local data schema unchanged. Roadmap is read-only documentation.
