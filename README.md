@@ -1,6 +1,15 @@
-# UNIVERSAL POS — v1.0.5 DEV55 TEST
+# UNIVERSAL POS — v1.0.5 DEV56 TEST
 
 
+## DEV56 — compact app-wide layout and themes
+- Desktop Sales top row now contains Repeat and Cancel beside the main menu selector, above product tiles. Menu, catering category and product tiles remain equal-sized and left-aligned instead of stretching across available width. Compact modifier columns retain vertical ordering. Phone layouts preserve swipe pages, item actions and checkout. 
+- Standard free Dining Option / Dining Options groups containing Dine In, Takeout or Delivery are hidden in all item editors because dining is selected at the ticket level. Stored modifier indices and historical choices remain intact. Nonstandard or paid groups remain visible; the standard duplicate group no longer prevents completing a check.
+- Linked buffet removal options are not displayed as a second group or reveal button. Tap the included modifier to deselect and tap again to restore. The NO entry still records the removal for the ticket and kitchen. Independent custom removal options retain their existing visibility setting and control. Prices, allowed removal rules and automatic included selection remain unchanged.
+- All Settings sections use a centered maximum 740px configuration column, smaller context-specific fields, compact cards and responsive mobile reflow. Orders, Inventory, Reports and Cash use centered max-820px workspaces with compact controls; Inventory retains product editing and identifies items requiring prices.
+- Light mode has a muted blue-gray title/navigation bar. Dark mode uses navy surfaces, higher-contrast muted text, dark input fields and readable group headers, tighter theme consistency across sales and configuration, darker modifier tiles (preserving base category hues), visible selected borders and green payment actions. Receipt paper stays white. Theme color and installed title/system bars match when the existing sync preference is enabled.
+- Data storage key, app identity, historical orders, catalog, price, and transaction behavior maintained. No new network or external library dependency.
+- Verification: syntax, extracted production logic and markup regression tests, 20 computed dark modifier color contrast checks (at least 4.5:1 for the tested white text), simulated service-worker offline navigation and package integrity. Full visual/device tests and physical hardware remain unverified. TEST, not STABLE.
+ 
 ## DEV55 — compact sales workspace, Open Item and Settings
 - Sales menu selector displays only actual menus, selects MENU by default (or the first available menu), and no longer includes All or + Item. Catalog creation remains in Settings.
 - Open item is now in the current transaction header (and existing order options). Enter name and amount, then Add to ticket. The entry is added as quantity 1 to the current check; no new catalog button is created. Previously used names suggest their last used price; edit the amount before adding if needed. Names are matched case-insensitively. Local memory is included in backups. Existing historical open-item entries are recovered once where available. A zero amount is allowed only when explicitly entered.

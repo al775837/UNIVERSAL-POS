@@ -1,6 +1,6 @@
 {
-  "build": 55,
-  "version": "v1.0.5 DEV55 TEST",
+  "build": 56,
+  "version": "v1.0.5 DEV56 TEST",
   "url": "https://al775837.github.io/UNIVERSAL-POS/",
-  "notes": "Menu-only selector, reusable Open Item entries, single modifier headings, direct buffet toggle and compact settings."
+  "notes": "Compact app-wide layout, direct buffet removal, unified dining options, navy dark theme and blue-gray title bar."
 }
