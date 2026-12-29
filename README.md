@@ -1,5 +1,10 @@
-# UNIVERSAL POS — v1.0.5 DEV59 TEST
+# UNIVERSAL POS — v1.0.5 DEV60 TEST
 
+## DEV60 — numeric keypad input selection
+- Quantity popup uses a real text input with the app keypad and a selected starting value. Tapping the field selects its contents; the first typed or keypad digit replaces the selection. Subsequent digits append. Clear, backspace, and 1–999 validation are retained.
+- Cash keypad respects selected text and preserves amount validation and quick payment behavior.
+- No catalog, order, storage key, or pricing changes.
+ 
 ## DEV59 — delete menus and highlighted input
 - Settings → Menu, items & modifiers → Manage menus → select menu → Delete menu. Empty menus can be removed with confirmation. For a menu with items, choose another menu to transfer all products before deletion. Deletion of the last menu is blocked; create a replacement first.
 - Product IDs, prices, modifier groups, existing tickets and sales history are unchanged. Changes are saved atomically and deletion is recorded in audit history.
@@ -205,3 +210,4 @@ Catering catalog tests PASS: 13 products; 6 menu sections; known prices, choices
 DEV52 receipt logic PASS. PWA install and offline navigation cache simulation PASS.
 Browser rendering on desktop/tablet/mobile, actual installed PWA offline operation and live Pages rendering remain unverified; the local Chromium executable is unavailable. No comprehensive regression repeated. Unseen prices and hidden options are not asserted.
 
+DEV60 TEST: 12 automated regression suites passed, including quantity/cash selection logic, previous menu and dialog behavior, and offline shell simulation. Chromium launch unavailable (missing executable). Browser rendering and physical device testing are pending. No live card processing or hardware tests.

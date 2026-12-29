@@ -1,6 +1,6 @@
 {
-  "build": 59,
-  "version": "v1.0.5 DEV59 TEST",
+  "build": 60,
+  "version": "v1.0.5 DEV60 TEST",
   "url": "https://al775837.github.io/UNIVERSAL-POS/",
-  "notes": "Delete menus safely from Settings; select existing text on editable-field focus or click."
+  "notes": "Quantity and cash keypads honor selected values; quantity field selects on opening and click."
 }
