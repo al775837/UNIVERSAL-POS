@@ -1,6 +1,6 @@
 {
-  "build": 52,
-  "version": "v1.0.5 DEV52 TEST",
+  "build": 53,
+  "version": "v1.0.5 DEV53 TEST",
   "url": "https://al775837.github.io/UNIVERSAL-POS/",
-  "notes": "Receipts combine the selected main price-driving modifier with the item name; extras, notes and totals unchanged."
+  "notes": "Editable Catering submenus, 13 referenced products, known prices and modifier choices; unknown prices protected from sale."
 }

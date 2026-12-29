@@ -1,6 +1,13 @@
-# UNIVERSAL POS — v1.0.5 DEV52 TEST
+# UNIVERSAL POS — v1.0.5 DEV53 TEST
 
 
+## DEV53 — Catering catalog
+- Catering now contains six submenu filters: Taco or Plato Buffet, Burrito Packs, Taco Packs, Quesadilla Packs, Extras, Drinks. Original POS styles and compact scrolling are retained.
+- 13 products seeded once, using the screenshot prices where visible. The six extras/drinks with no shown prices appear as Set price, cannot be sold until a price is explicitly saved, and remain editable in Settings. No tax rate changes.
+- Visible buffet trays and bilingual meat choices are included. Removal choices and dining options are configurable defaults using the shown trays and existing POS ingredients; exact hidden option lists, second Included list and item discount amounts were not visible. Special Request uses the existing item comments; the existing check-level discount is unchanged. Do not assume unshown prices or discounts.
+- Settings > Menu, items & modifiers: choose Catering or search; edit item name, price, section, availability, colors, modifier groups, options, comments and preparation. Section names can be customized per product. Pre-existing matching items retain their current prices, selections, group settings and options; missing referenced groups are appended as optional and visible protein/tray choices are added without overwriting existing prices. All pre-existing orders and catalog items are preserved. Deletions after the seed are not recreated on restart.
+- A price-driving catering protein uses the documented base pack price for all shown protein choices until changed in Settings; screenshot did not show differing protein prices.
+ 
 ## DEV52 — receipt item description
 - Based on the current published DEV51 application, preserving standard header defaults, optional settings, installation identity, data and layout.
 - Receipts now use the same item label as the transaction: e.g. 1 × Chicken Burrito instead of Burrito plus a separate main Chicken line.
@@ -139,4 +146,12 @@ JavaScript and service worker syntax PASS.
 Receipt renderer tests PASS: item heading with primary price group selection, same-name extra retained, modifier ordering, notes, controls, quantity scaling, historical data, unpaid/pending, no protein, unchanged total and tax.
 Service worker offline-cache simulation PASS: all six shell resources installed and navigation returned cached DEV52 on network failure.
 Actual browser rendering, physical receipt printing, desktop/tablet/mobile and actual installed PWA offline operation remain unverified (no Chromium browser executable available). No unrelated full regression repeated. GitHub Pages deployment may take time after publishing.
+
+
+### DEV53 verification
+DEV53 TEST — targeted verification
+JavaScript and service worker syntax PASS.
+Catering catalog tests PASS: 13 products; 6 menu sections; known prices, choices and trays; merge of existing matching items without price overwrite; rollback and migration idempotence; section editing; pending price guard, save and catalog display; old cart/orders retained.
+DEV52 receipt logic PASS. PWA install and offline navigation cache simulation PASS.
+Browser rendering on desktop/tablet/mobile, actual installed PWA offline operation and live Pages rendering remain unverified; the local Chromium executable is unavailable. No comprehensive regression repeated. Unseen prices and hidden options are not asserted.
 
