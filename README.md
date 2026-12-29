@@ -1,4 +1,10 @@
-# UNIVERSAL POS — v1.0.5 DEV58 TEST
+# UNIVERSAL POS — v1.0.5 DEV59 TEST
+
+## DEV59 — delete menus and highlighted input
+- Settings → Menu, items & modifiers → Manage menus → select menu → Delete menu. Empty menus can be removed with confirmation. For a menu with items, choose another menu to transfer all products before deletion. Deletion of the last menu is blocked; create a replacement first.
+- Product IDs, prices, modifier groups, existing tickets and sales history are unchanged. Changes are saved atomically and deletion is recorded in audit history.
+- Editable text, numeric and multiline input values are selected on focus/click, and input/select focus receives a visible blue outline in both themes. Native color, file, checkbox and other non-text controls retain their behavior. All in-app dialogs dismiss on Escape or a completed click on their backdrop; native browser alert/confirm/prompt behavior is unchanged.
+- DEV58 inline layout editor and all other settings are preserved.
 
 ## DEV58 — inline Sales customization
 - Hold any visible menu, product, catering section, modifier group, modifier, or preset comment for approximately half a second. The same Sales workspace becomes editable; no separate full layout window or gear button. The ticket and payment controls are temporarily inert. Tap menu or product tiles to browse without ordering.

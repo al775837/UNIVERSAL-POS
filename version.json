@@ -1,6 +1,6 @@
 {
-  "build": 58,
-  "version": "v1.0.5 DEV58 TEST",
+  "build": 59,
+  "version": "v1.0.5 DEV59 TEST",
   "url": "https://al775837.github.io/UNIVERSAL-POS/",
-  "notes": "Inline Sales layout edit, floating drag and drop, animated repositioning, and quick entry in each section."
+  "notes": "Delete menus safely from Settings; select existing text on editable-field focus or click."
 }
