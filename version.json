@@ -1,6 +1,6 @@
 {
-  "build": 53,
-  "version": "v1.0.5 DEV53 TEST",
+  "build": 54,
+  "version": "v1.0.5 DEV54 TEST",
   "url": "https://al775837.github.io/UNIVERSAL-POS/",
-  "notes": "Editable Catering submenus, 13 referenced products, known prices and modifier choices; unknown prices protected from sale."
+  "notes": "MENU rename, blue Catering category tiles, auto-included buffet choices and configurable hidden removal options."
 }

@@ -1,5 +1,13 @@
-# UNIVERSAL POS — v1.0.5 DEV53 TEST
+# UNIVERSAL POS — v1.0.5 DEV54 TEST
 
+
+## DEV54 — Menu and Catering layout / buffet defaults
+- Approved DEV53 baseline retained. Existing Food catalog is renamed MENU once, without changing historical orders or current ticket snapshots. If a MENU catalog already exists, the Food catalog is merged into the same menu label, preserving all product IDs and records. The name remains editable.
+- Catering sections now use the same tile-grid structure as MENU with a dark-to-light blue palette. Tap a section to display its items; a single Taco or Plato Buffet product opens directly. Products retain explicitly saved item colors; new default product tiles use light blue. The old horizontal filter strip has been removed.
+- Settings > Menu, items & modifiers > Manage menus > Catering sections: edit section button titles, colors and order. Product assignment, prices, modifiers and product colors remain in each item editor.
+- For new buffet orders, all zero-price Included group options are automatically selected within configured limits. Existing price overrides or paid options are never auto-charged. Removal options are hidden by default; Show removal options reveals them. Selecting a linked NO option replaces the included entry; deselecting it restores the included entry without changing the base price. Existing orders and lines are unchanged.
+- Settings > Menu, items & modifiers > item > Modifier groups: edit the four item behaviors (auto-select, allow removals, hide removal groups, show NO options in kitchen tickets). Edit each group to enable auto-selection or identify it as a removal group. Auto-select is available for multiple/repeat groups only; zero-price modifiers only. Existing min/max limits are observed. The buffet included minimum is now optional to allow removals. Separate non-included choices and unknown catering prices remain unchanged.
+- Verification: JS syntax, actual Sales markup in a DOM stub, menu migration, rollback, buffet auto-selection, hidden removal toggle, linked removal/restore, price protection, prior receipt logic and simulated offline service worker pass. Physical devices and browser rendering/installed offline use are not verified. 
 
 ## DEV53 — Catering catalog
 - Catering now contains six submenu filters: Taco or Plato Buffet, Burrito Packs, Taco Packs, Quesadilla Packs, Extras, Drinks. Original POS styles and compact scrolling are retained.
