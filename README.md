@@ -1,4 +1,13 @@
-# UNIVERSAL POS — v1.0.5 DEV56 TEST
+# UNIVERSAL POS — v1.0.5 DEV57 TEST
+
+## DEV57 — button layout and contextual workspaces
+- Hold a main menu, catering section, product, modifier group, modifier tile or preset comment to enter the staged layout editor. On desktop a long-hold followed by dragging within the same section starts the rearrangement, and the editor permits additional drag-and-drop or Move earlier/later. On touch devices hold and release to open the editor, then drag tiles. The gear in the menu row opens the same editor; Settings → Menu, items & modifiers → Edit button layout is also available. Right-click or Shift+F10 still opens full product configuration.
+- Add or edit buttons in the editor. Products support a name, optional button title, price and color; modifier groups support selection mode, modifiers support price and color, preset comments and menus/sections can be added. All staged edits are committed together by Save layout, or discarded via Cancel. The normal catalog editor remains available for full settings, including rules and deletion. New options are available for newly added order lines; an existing order's stored selections and modifier indexes remain intact.
+- Reordering a current cart updates presentation order only, never the price, quantity or option index keys; closed and held orders remain unchanged. Per-option colors travel with their corresponding choices. Layout changes use the existing backup and local storage.
+- Selected modifier comment controls sit in the lower-left corner, including repeatable extras; the normal +/- selection remains independent.
+- Inventory has category filters, search and selected product details. Orders has filters and selected check details; Reports uses a period and computed summary; Cash uses action controls and register totals. Settings has centered navigation, icons and real contextual information. Compact mobile layouts stack panels rather than shrinking the desktop layout.
+- Verification: production-logic tests and cache simulation; physical device, installed offline, card terminal and printer tests remain unverified. TEST release, requires acceptance testing before STABLE.
+
 
 
 ## DEV56 — compact app-wide layout and themes
