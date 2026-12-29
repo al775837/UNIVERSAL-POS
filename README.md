@@ -1,4 +1,12 @@
-# UNIVERSAL POS — v1.0.5 DEV57 TEST
+# UNIVERSAL POS — v1.0.5 DEV58 TEST
+
+## DEV58 — inline Sales customization
+- Hold any visible menu, product, catering section, modifier group, modifier, or preset comment for approximately half a second. The same Sales workspace becomes editable; no separate full layout window or gear button. The ticket and payment controls are temporarily inert. Tap menu or product tiles to browse without ordering.
+- Drag a tile in its own section. The floating tile follows the pointer, adjacent tiles glide aside, and the dropped tile settles into place. Reduced-motion preference is respected; supported devices may vibrate briefly. For touch screens, if the original hold ends, drag again in editing mode. Dragging only changes the staged layout.
+- Plus buttons appear in the actual sections; a compact form opens for name, price/color where applicable, or group mode. Tap group/modifier/comment in edit mode to edit; right-click or F2 edits any tile. Arrow keys move a focused tile. Save layout commits all staged changes; Cancel/ESC discards them. Existing Settings remain available, including full item configuration.
+- Existing cart, held orders, receipts and histories retain their values and selection indexes. Current ticket display order follows the saved layout where compatible. Existing tickets do not acquire newly configured options until a new line is created.
+- Desktop normal workspace retains the DEV57 layout and lower-left modifier comment buttons. Phone editor reflows the existing workspace to scrollable groups, keeping Save and Cancel available.
+- Verification: automated regression and worker-cache simulation; physical mobile touch, installed offline, real printers/card terminals remain unverified. TEST, not STABLE.
 
 ## DEV57 — button layout and contextual workspaces
 - Hold a main menu, catering section, product, modifier group, modifier tile or preset comment to enter the staged layout editor. On desktop a long-hold followed by dragging within the same section starts the rearrangement, and the editor permits additional drag-and-drop or Move earlier/later. On touch devices hold and release to open the editor, then drag tiles. The gear in the menu row opens the same editor; Settings → Menu, items & modifiers → Edit button layout is also available. Right-click or Shift+F10 still opens full product configuration.
