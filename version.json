@@ -1,6 +1,6 @@
 {
-  "build": 54,
-  "version": "v1.0.5 DEV54 TEST",
+  "build": 55,
+  "version": "v1.0.5 DEV55 TEST",
   "url": "https://al775837.github.io/UNIVERSAL-POS/",
-  "notes": "MENU rename, blue Catering category tiles, auto-included buffet choices and configurable hidden removal options."
+  "notes": "Menu-only selector, reusable Open Item entries, single modifier headings, direct buffet toggle and compact settings."
 }

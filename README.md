@@ -1,5 +1,15 @@
-# UNIVERSAL POS — v1.0.5 DEV54 TEST
+# UNIVERSAL POS — v1.0.5 DEV55 TEST
 
+
+## DEV55 — compact sales workspace, Open Item and Settings
+- Sales menu selector displays only actual menus, selects MENU by default (or the first available menu), and no longer includes All or + Item. Catalog creation remains in Settings.
+- Open item is now in the current transaction header (and existing order options). Enter name and amount, then Add to ticket. The entry is added as quantity 1 to the current check; no new catalog button is created. Previously used names suggest their last used price; edit the amount before adding if needed. Names are matched case-insensitively. Local memory is included in backups. Existing historical open-item entries are recovered once where available. A zero amount is allowed only when explicitly entered.
+- Manage or delete saved names and prices in Settings > Menu, items & modifiers > Open items > Manage saved entries. Editing the remembered entry does not alter earlier transactions. Open item availability follows existing order action settings.
+- Removed repeated item quantity controls from the editor. Use the existing ticket −/+ buttons or tap the quantity between them to open the existing numeric quantity dialog. Repeat and Cancel remain separate actions. Repeated modifier quantities remain supported.
+- Desktop column view displays group headings once; mobile and single-group desktop view use group tabs only. Required choices retain a small cue. Single buffet selection no longer duplicates the selected product button. Included buffet options can be deselected/restored directly or via the hidden removal group. Legacy free tray-only groups get defaults once if not explicitly configured otherwise; separate paid choices are not automatically charged.
+- Catering modifier color defaults to the selected catering section blue; regular menu retains its green scheme. Set a separate modifier color in the item appearance editor, or change individual option colors. Custom light overrides remain supported.
+- Compact responsive field grids, tighter catalog and settings rows, label-above-input layout on mobile, compact operational cards and actions. Existing settings and data schema preserved; no external dependencies added.
+- Verification: individual logic and actual markup tests, saved entry memory/rollback, existing receipt and catering workflow regression, simulated service-worker offline navigation all pass. Complete visual and device testing, actual installed offline use and physical printer/payment behavior have not been verified; this is TEST.
 
 ## DEV54 — Menu and Catering layout / buffet defaults
 - Approved DEV53 baseline retained. Existing Food catalog is renamed MENU once, without changing historical orders or current ticket snapshots. If a MENU catalog already exists, the Food catalog is merged into the same menu label, preserving all product IDs and records. The name remains editable.
