@@ -1,4 +1,4 @@
-const CACHE='universal-pos-shell-58';
+const CACHE='universal-pos-shell-58-r2';
 const SHELL=['./','./index.html','./manifest.webmanifest','./icon.svg','./icon-192.png','./icon-512.png'];
 self.addEventListener('install',event=>{event.waitUntil((async()=>{const cache=await caches.open(CACHE);try{await cache.addAll(SHELL.map(url=>new Request(new URL(url,self.registration.scope),{cache:'reload'})));const manifest=await cache.match('./manifest.webmanifest'),shell=await cache.match('./index.html');if(!manifest|| (await manifest.json()).id!=='/UNIVERSAL-POS/'||!shell||!(await shell.text()).includes('POS_RELEASE=58'))throw Error('Incomplete application shell');}catch(e){await caches.delete(CACHE);throw e}})());});
 self.addEventListener('activate',event=>{event.waitUntil((async()=>{for(const key of await caches.keys()){if(key.startsWith('universal-pos-shell-')&&key!==CACHE)await caches.delete(key);}await self.clients.claim();})());});
