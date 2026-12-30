@@ -1,5 +1,12 @@
-# UNIVERSAL POS — v1.0.5 DEV62 TEST
+# UNIVERSAL POS — v1.0.5 DEV63 TEST
 
+## DEV63 — shared MENU modifier groups and smart price entry
+- Existing compatible MENU groups are linked automatically once, preserving each item's original prices as local overrides. Groups with different options, selection rules, order or colors remain separate to protect configured behavior. Catering and Retail are not automatically linked.
+- Settings → Menu, items & modifiers → Shared modifier library: choose a group to edit all linked items, or create a new reusable group. Inside an item, Add existing groups defaults to Link shared group; choose Independent copy if needed.
+- Select a linked group to edit the shared definition, change per-item prices or availability, detach as an independent copy, or remove the group from only that item. The library is retained when a product is deleted. Drag-reordering linked modifiers updates the shared order in the staged layout; Save layout commits it. Existing tickets retain their recorded prices and selections.
+- Price inputs: type 1299 for $12.99, or 12.99 for the same amount; 12.00 means twelve dollars. Bare digits are cents. Existing untouched values remain unchanged. Numeric fields maintain focus selection; tax, quantities and cash keypad retain their original units and behavior.
+- TEST: automated regression and simulated offline checks only; real browser/device layout, keyboard, printer and payment integration not verified. Export a backup before updating.
+ 
 ## DEV62 — reuse existing catalog entries
 - In Sales, hold a button to enter layout editing, press its scoped plus button, then Add existing items / modifier groups / modifiers / comments. Search across all menus, select one or more, and Add selected. Changes remain staged until Save layout.
 - In Settings → Menu, items & modifiers, Add existing items copies products into a selected menu and Catering section. Inside item settings, Add existing groups and Add existing comments reuse whole groups and preset comments; inside modifier settings, Add existing modifiers appends options to the existing form. Save the form normally. Right-click product Quick Entry and Inventory use the same catalog.

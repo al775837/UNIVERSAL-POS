@@ -1,6 +1,6 @@
 {
-  "build": 62,
-  "version": "v1.0.5 DEV62 TEST",
+  "build": 63,
+  "version": "v1.0.5 DEV63 TEST",
   "url": "https://al775837.github.io/UNIVERSAL-POS/",
-  "notes": "Add existing menu items, modifier groups, modifier options and comment presets from a searchable shared catalog in Quick Entry and Settings."
+  "notes": "Shared MENU modifier library, linked groups, per-item price/availability overrides, and smart price entry."
 }
