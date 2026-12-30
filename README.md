@@ -1,4 +1,10 @@
-# UNIVERSAL POS — v1.0.5 DEV61 TEST
+# UNIVERSAL POS — v1.0.5 DEV62 TEST
+
+## DEV62 — reuse existing catalog entries
+- In Sales, hold a button to enter layout editing, press its scoped plus button, then Add existing items / modifier groups / modifiers / comments. Search across all menus, select one or more, and Add selected. Changes remain staged until Save layout.
+- In Settings → Menu, items & modifiers, Add existing items copies products into a selected menu and Catering section. Inside item settings, Add existing groups and Add existing comments reuse whole groups and preset comments; inside modifier settings, Add existing modifiers appends options to the existing form. Save the form normally. Right-click product Quick Entry and Inventory use the same catalog.
+- Copies are independent, preserve pricing, colors and supported selection rules, and never rewrite old tickets. Local duplicates within a destination are rejected; use the existing item instead. The destination modifier group determines whether copied prices are base prices or add-ons. All reusable data is local and works offline.
+- No changes to the existing storage schema or future roadmap.
 
 ## DEV61 — direct updates and About
 - Updates is immediately to the right of Settings on desktop/tablet; the portrait mobile header has an always-available update icon on the far right.
@@ -218,3 +224,4 @@ Browser rendering on desktop/tablet/mobile, actual installed PWA offline operati
 
 DEV60 TEST: 12 automated regression suites passed, including quantity/cash selection logic, previous menu and dialog behavior, and offline shell simulation. Chromium launch unavailable (missing executable). Browser rendering and physical device testing are pending. No live card processing or hardware tests.
 DEV61 TEST: 13 automated regression suites passed (including update toolbar/About, manifest/shell build matching, unfinished-draft/save guards, simulated in-place reload, offline failure and offline shell simulation). Browser rendering, installed PWA behavior and a real version-to-version upgrade are not verified: no working local Chromium executable. Existing local data schema unchanged. Roadmap is read-only documentation.
+DEV62 TEST — 14 automated regression suites passed, including shared catalog reuse, independent cloned pricing/configuration, options ordering, duplicate protection, previous menu and transaction workflows, update validation and offline shell simulation. Physical browser, device and installed-PWA workflows are not verified; Chromium executable unavailable.
