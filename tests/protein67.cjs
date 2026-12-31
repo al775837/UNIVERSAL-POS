@@ -1,0 +1,29 @@
+const fs=require('fs'),vm=require('vm'),assert=require('assert'),path=require('path'),crypto=require('crypto');
+const html=fs.readFileSync(path.join(__dirname,'../index.html'),'utf8'),src=html.match(/<script>([\s\S]*)<\/script>/)[1];
+const clone=x=>JSON.parse(JSON.stringify(x));let success=true,modal,callback,alerts=[],controls={},refreshed=0;
+const meats=['Pollo Asado (Chicken)','Carne Asada (Steak)','Carnitas (Pork)'];
+const groups=[{name:'Protein selections',mode:'multiple',auto54:true,items:meats.map(n=>[n,0])}];
+const recipe={kind:'buffet',serves:1,rows:meats.map(n=>({name:n,when:n,amount:null,unit:'oz',basis:'ten'}))};
+const buffet={id:'buffet',name:'Buffet',category:'Catering',price:1800,groups,prep64:recipe,qty:10,mods:{'0_0':{name:meats[0],qty:1},'0_1':{name:meats[1],qty:1},'0_2':{name:meats[2],qty:1}}};
+const db={products:[clone(buffet)],cart:[clone(buffet)],held:[{id:'held',cart:[clone(buffet)]}],orders:[{id:'paid',cart:[clone(buffet)]}],cateringMigrated64:true};
+const ctx={db,clonePOS:clone,meats64:meats,rule64:(name,amount,unit='oz',basis='unit',when=name)=>({name,amount,unit,basis,when}),removalGroup54:()=>false,isCatering53:c=>c==='Catering',save:()=>success,saveMenuItem:()=>true,itemChoice:'buffet',alert:s=>alerts.push(s),openModal:(title,body,fn)=>{modal={title,body};callback=fn},esc:x=>String(x??'').replace(/&/g,'&amp;').replace(/</g,'&lt;'),normalizePrice63(){},cents41:v=>/^\d+(\.\d{1,2})?$/.test(v)?Math.round(+v*100):null,$:id=>controls[id],refreshItemEditor37:()=>refreshed++,draft47:null};
+vm.createContext(ctx);
+for(const n of ['toppings46','alias46']){let a=src.indexOf('const '+n+'=');vm.runInContext(src.slice(a,src.indexOf('\n',a)),ctx)}
+for(const n of ['toppingName46','toppingRank46','toppingGroup46','optionIndices46','groupIndices57']){let a=src.indexOf('function '+n+'(');vm.runInContext(src.slice(a,src.indexOf('\n',a)),ctx)}
+
+const r=x=>vm.runInContext(x,ctx);
+r(src.slice(src.indexOf('// DEV66: calculate'),src.indexOf('function prepMinimum64(')));
+r(src.slice(src.indexOf('// DEV67: user-confirmed'),src.indexOf("db.headerMode51||='Standard';")));
+const snapshot=JSON.stringify(db);success=false;assert.equal(r('migrateProteins67()'),false);assert.equal(JSON.stringify(db),snapshot);success=true;let paid=JSON.stringify(db.orders);assert(r('migrateProteins67()'));assert.equal(JSON.stringify(db.orders),paid);assert.equal(db.products[0].prep64.rows[0].amount,1.5);assert.equal(db.products[0].prep64.rows[0].basis,'person');assert.equal(r('prepRows64(db.cart[0])[0].qty'),15);assert.equal(r('prepRows64(db.held[0].cart[0])[0].qty'),15);
+for(let q of [1,5,10,15,25,50]){db.cart[0].qty=q;assert.equal(r('prepRows64(db.cart[0])[0].qty'),q*1.5)}
+delete db.cart[0].mods['0_1'];assert(!r('prepRows64(db.cart[0]).some(x=>x.name==="Carne Asada (Steak)")'));
+db.products[0].prep64.rows[0].amount=2.25;assert(r('migrateProteins67()'));assert.equal(db.products[0].prep64.rows[0].amount,2.25);
+const custom={...clone(buffet),prep64:{...clone(recipe),rows:[{name:meats[0],when:meats[0],amount:7,unit:'oz',basis:'ten'}]}};ctx.custom=custom;assert.equal(r('proteinRules67(custom.prep64,custom.groups).rows[0].amount'),7);
+r('addPrepProtein67()');assert(modal.body.includes('Portion (oz per person)'));assert(modal.body.includes('value="1.5"'));controls={prepProteinName67:{value:'Shrimp'},prepProteinAmount67:{value:'1.75'},prepProteinPrice67:{value:'0'}};let before=JSON.stringify(db);success=false;assert.equal(callback(),false);assert.equal(JSON.stringify(db),before);success=true;assert(callback());assert.equal(refreshed,1);assert.equal(db.products[0].groups[0].items.at(-1)[0],'Shrimp');assert.equal(db.products[0].prep64.rows.at(-1).amount,1.75);assert.equal(db.cart[0].groups[0].items.length,3);assert.equal(JSON.stringify(db.orders),paid);
+assert.equal(r('addProteinRule67(db.products[0],"shrimp",1.5,0)'),null);
+const quesadilla={...clone(buffet),id:'q',qty:2,prep64:{kind:'quesadilla',serves:20,rows:recipe.rows},groups:[{name:'Quesadilla Protein Choice',mode:'single',basePrice:true,items:meats.map(n=>[n,10500])}],mods:{'0_0':{name:meats[0],qty:1}}};ctx.q=quesadilla;assert.equal(r('q.prep64=proteinRules67(q.prep64,q.groups);prepRows64(q)[0].qty'),60);
+let pack={...clone(buffet),prep64:{kind:'taco-steak-chicken',serves:20,rows:[{name:'Chicken tacos',amount:10,unit:'ea',basis:'unit',when:''},{name:'Steak tacos',amount:10,unit:'ea',basis:'unit',when:''}]},groups:[],mods:{},qty:1};ctx.pack=pack;assert.equal(r('pack.prep64=proteinRules67(pack.prep64,pack.groups);prepRows64(pack).find(x=>x.name==="Pollo Asado (Chicken)").qty'),15);
+let a=src.indexOf('function formKind67(');r(src.slice(a,src.indexOf('\n',a)));assert.equal(r('formKind67("Customer & order information")'),'customer');assert.equal(r('formKind67("Catering preparation · Buffet")'),'recipe');assert.equal(r('formKind67("CASH PAYMENT")'),'');assert.equal(r('formKind67("Receipt")'),'');assert.equal(r('formKind67("Edit menu")'),'standard');
+assert(html.includes('id="cust64_address" rows="2"'));assert(html.includes('class="form-section67"><h3>Order details'));assert(html.includes('grid-template-columns:repeat(2,minmax(0,1fr))'));assert(html.includes('@media(max-width:600px)'));assert(src.includes("btn('Add protein','addPrepProtein67()')"));assert(src.includes("['person','Per person / serving']"));
+let pstart=src.indexOf('function printPage66('),pend=src.indexOf('// DEV67: user-confirmed');assert.equal(crypto.createHash('sha256').update(src.slice(pstart,pend).trim()).digest('hex'),'47f742dac7dd93c99bc9f05c78a0f32644bf1edc0d5c35da3faf14ec6eb02ae0');
+console.log('PASS DEV67: 1.5 oz per selected person, exclusions, preserved existing configured amounts, fixed taco and quesadilla protein weights, atomic migration and add-protein rollback, saved ticket selections and paid history intact, form scope and markup, identical approved print block.');

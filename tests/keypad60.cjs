@@ -1,0 +1,10 @@
+const fs=require('fs'),vm=require('vm'),assert=require('assert'),path=require('path');
+const s=fs.readFileSync(path.resolve(__dirname,'../index.html'),'utf8');
+let e={value:'15',selectionStart:0,selectionEnd:2,focus(){},setSelectionRange(a,b){this.selectionStart=a;this.selectionEnd=b}};
+let ctx={e,$:()=>e,cashUpdate(){}};vm.createContext(ctx);
+let a=s.indexOf('function keypadEdit60('),b=s.indexOf('function itemActions39',a);vm.runInContext(s.slice(a,b),ctx);
+a=s.indexOf('function cashKey(k)');b=s.indexOf('function cardPayment',a);vm.runInContext(s.slice(a,b),ctx);
+const q=k=>vm.runInContext('quantityKey39('+JSON.stringify(k)+')',ctx),c=k=>vm.runInContext('cashKey('+JSON.stringify(k)+')',ctx);
+q('5');assert.equal(e.value,'5');q('2');assert.equal(e.value,'52');e.setSelectionRange(0,2);q('3');q('0');assert.equal(e.value,'30');q('⌫');assert.equal(e.value,'3');q('9');q('9');q('9');assert.equal(e.value,'399');q('C');assert.equal(e.value,'');q('0');q('4');assert.equal(e.value,'4');
+e.value='25';e.setSelectionRange(0,2);c('9');c('.');c('5');c('2');c('3');assert.equal(e.value,'9.52');e.setSelectionRange(0,4);c('⌫');assert.equal(e.value,'');assert(s.includes('id="qtyDisplay39" class="qty-display39" type="text"'));assert(s.includes("e.focus();e.select()"));assert(s.includes("Number($('qtyDisplay39').value)"));assert(s.includes(".qty-keys39 button,.cash-keys button"));
+console.log('PASS: quantity and cash actual keypad functions replace selected text, append, backspace, clear, and enforce digit limits. Input markup and focus initialization checked.');

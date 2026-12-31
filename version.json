@@ -1,6 +1,1 @@
-{
-  "build": 63,
-  "version": "v1.0.5 DEV63 TEST",
-  "url": "https://al775837.github.io/UNIVERSAL-POS/",
-  "notes": "Shared MENU modifier library, linked groups, per-item price/availability overrides, and smart price entry."
-}
+{"build":73,"version":"v1.0.5 DEV73 TEST","url":"https://al775837.github.io/UNIVERSAL-POS/","notes":"Configurable fees, guarded NY credit surcharge, split tender, catering receipt modes."}

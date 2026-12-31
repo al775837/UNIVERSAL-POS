@@ -1,0 +1,16 @@
+// GitHub CI: real Chromium, desktop/tablet/mobile, fresh isolated storage.
+const {chromium}=require('playwright'), assert=require('assert'), path=require('path'),{pathToFileURL}=require('url');
+(async()=>{let browser=await chromium.launch({headless:true,args:['--no-sandbox']});try{
+for(const viewport of [{width:1440,height:900},{width:820,height:1000},{width:390,height:844}]){
+ let ctx=await browser.newContext({viewport,hasTouch:viewport.width<1000,isMobile:viewport.width<700}),p=await ctx.newPage(),errors=[];p.on('pageerror',e=>errors.push(e.message));p.on('dialog',d=>d.dismiss());
+ await p.goto(pathToFileURL(path.resolve(__dirname,'../index.html')).href);
+ await p.evaluate(()=>{navigate('Settings');switchSetting('Business')});await p.locator('#taxState72').selectOption('NY');await p.locator('#taxLocal72').selectOption('2811');await p.evaluate(()=>saveSection());await p.evaluate(()=>{$('modal').close();switchSetting('Payments & promotions')});
+ await p.locator('#feeCreditRate73').fill('2');await p.locator('#feeCreditCost73').fill('2.5');await p.locator('#feeCreditEnabled73').check();await p.locator('#feeDisclose73').check();await p.locator('#feeProcessor73').check();await p.evaluate(()=>saveSection());assert.equal(await p.evaluate(()=>creditRate73()),2);
+ await p.evaluate(()=>{$('modal').close();switchSetting('Payments & promotions')});assert(await p.locator('#feeRows73').isVisible());await p.locator('.fee-entry73 summary').first().click();assert(await p.locator('[data-fee73=name]').first().isVisible());
+ let bounds=await p.evaluate(()=>{let e=document.querySelector('.fee-entry73'),f=e.getBoundingClientRect(),inputs=[...e.querySelectorAll('input,select')].filter(x=>x.getBoundingClientRect().width>0);return {ok:f.left>=0&&f.right<=innerWidth+2&&inputs.every(x=>x.getBoundingClientRect().right<=f.right+2),scroll:e.scrollWidth<=e.clientWidth+2}});assert(bounds.ok&&bounds.scroll,JSON.stringify(bounds));
+ await p.evaluate(()=>{switchSetting('Tickets, receipts & printers')});let select=p.locator('[data-rc=cateringDetail73]');await select.selectOption('summary');assert((await p.locator('#rcPreview').innerText()).includes('Tray Spanish Rice & Beans'));await select.selectOption('detailed');assert((await p.locator('#rcPreview').innerText()).includes('Black Beans'));await select.selectOption('main');assert(!(await p.locator('#rcPreview').innerText()).includes('Spanish Rice'));await p.evaluate(()=>saveSection());await p.evaluate(()=>{$('modal').close();navigate('Sales');let product=db.products.find(p=>p.id==='catering53-buffet');add(product.id);doneItem();payment()});assert(await p.locator('.pay-grid73').isVisible());assert.equal(await p.locator('.pay-choice73').count(),4);
+ await p.locator('.pay-choice73').filter({hasText:'Debit / prepaid'}).click();assert(!(await p.locator('#modal').innerText()).includes('Credit surcharge'));await p.keyboard.press('Escape');
+ for(let n of ['Orders','Inventory','Reports','Cash','Settings','Sales']){await p.evaluate(n=>navigate(n),n);assert(await p.locator('#work').isVisible())}
+ assert.deepEqual(errors,[]);await ctx.close();console.log('PASS Chromium',viewport);
+}
+}finally{await browser.close()}})().catch(e=>{console.error(e);process.exit(1)});

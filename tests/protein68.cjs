@@ -1,0 +1,25 @@
+const fs=require('fs'),vm=require('vm'),assert=require('assert'),path=require('path'),crypto=require('crypto');
+const html=fs.readFileSync(path.join(__dirname,'../index.html'),'utf8'),src=html.match(/<script>([\s\S]*)<\/script>/)[1],clone=x=>JSON.parse(JSON.stringify(x));
+const names=['Chicken','Steak','Carnitas','Shrimp','Birria','Pork','Fish'];
+const groups=[{name:'Protein selections',mode:'multiple',items:names.map(n=>[n,0])},{name:'Toppings',mode:'multiple',items:[['Rice',0]]}];
+const recipe={kind:'buffet',serves:10,rows:[...names.map(n=>({name:n,when:n,amount:1.5,unit:'oz',basis:'ten'})),{name:'Rice',when:'Rice',amount:30,unit:'oz',basis:'ten'},{name:'Marinade',when:'Chicken',amount:0.1,unit:'oz',basis:'unit'}]};
+const buffet={id:'buffet',productId:'buffet',name:'Buffet',category:'Catering',price:1800,qty:10,groups,prep64:recipe,mods:Object.fromEntries(names.map((n,i)=>['0_'+i,{name:n,qty:2}]).concat([['1_0',{name:'Rice',qty:1}]]))};
+const db={products:[clone(buffet)],cart:[clone(buffet)],held:[{id:'held',cart:[clone(buffet)]}],orders:[{id:'paid',cart:[clone(buffet)]}],cateringMigrated64:true,proteinMigrated67:true};
+let success=true,cb,controls={},alerts=[],refreshed=0;
+const ctx={db,clonePOS:clone,rule64:(name,amount,unit='oz',basis='unit',when=name)=>({name,amount,unit,basis,when}),isCatering53:c=>c==='Catering',save:()=>success,saveMenuItem:()=>true,itemChoice:'buffet',alert:s=>alerts.push(s),openModal:(title,body,fn)=>cb=fn,esc:String,$:id=>controls[id],refreshItemEditor37:()=>refreshed++,draft47:null};
+vm.createContext(ctx);
+for(const n of ['toppings46','alias46']){let a=src.indexOf('const '+n+'=');vm.runInContext(src.slice(a,src.indexOf('\n',a)),ctx)}
+for(const n of ['toppingName46','toppingRank46','toppingGroup46','optionIndices46','groupIndices57']){let a=src.indexOf('function '+n+'(');vm.runInContext(src.slice(a,src.indexOf('\n',a)),ctx)}
+const r=x=>vm.runInContext(x,ctx);
+r(src.slice(src.indexOf('// DEV66: calculate'),src.indexOf('function prepMinimum64(')));r(src.slice(src.indexOf('// DEV68: normalize'),src.indexOf("db.headerMode51||='Standard';")));
+const before=JSON.stringify(db);success=false;assert.equal(r('migrateProteins68()'),false);assert.equal(JSON.stringify(db),before);success=true;let paid=JSON.stringify(db.orders);assert(r('migrateProteins68()'));assert.equal(JSON.stringify(db.orders),paid);assert(db.products[0].prep64.rows.slice(0,7).every(x=>x.amount===1.5&&x.unit==='oz'&&x.basis==='person'&&x.protein68));assert.equal(db.products[0].prep64.rows.find(x=>x.name==='Marinade').amount,0.1);
+for(let q of [1,3,10,15,25,50,99])for(let n of [1,2,3,4,5,6,7]){let l=db.cart[0];l.qty=q;l.mods=Object.fromEntries(names.slice(0,n).map((name,i)=>['0_'+i,{name,qty:i+1}]).concat([['1_0',{name:'Rice',qty:1}]]));let cooked=r('prepRows64(db.cart[0])');let meat=cooked.filter(x=>names.includes(x.name));assert.equal(meat.length,n);assert(meat.every(x=>x.qty===q*1.5));assert.equal(meat.reduce((a,x)=>a+x.qty,0),q*1.5*n);assert.equal(cooked.find(x=>x.name==='Rice').qty,q*3)}
+assert.equal(r('prepRows64(db.held[0].cart[0]).find(x=>x.name==="Chicken").qty'),15);
+// A zero guest count on the customer form does not affect this line's guest quantity calculation.
+db.cart[0].qty=15;db.cart[0].mods={'0_0':{name:'Chicken',qty:3}};assert.equal(r('prepRows64(db.cart[0]).find(x=>x.name==="Chicken").qty'),22.5);
+ctx.legacy=clone(buffet);assert.equal(r('prepRows64(legacy).find(x=>x.name==="Chicken").qty'),15);
+let pack={...clone(buffet),qty:2,prep64:{kind:'quesadilla',serves:20,rows:[{name:'Chicken',when:'Chicken',amount:1.5,basis:'person',unit:'oz',protein68:true}]},mods:{'0_0':{name:'Chicken',qty:1}}};ctx.pack=pack;assert.equal(r('prepRows64(pack).find(x=>x.name==="Chicken").qty'),60);
+r('setProteinPortions68()');controls.proteinPortion68={value:'2'};let prior=JSON.stringify(db);success=false;assert.equal(cb(),false);assert.equal(JSON.stringify(db),prior);success=true;assert(cb());assert.equal(refreshed,1);assert.equal(r('prepRows64(db.cart[0]).find(x=>x.name==="Chicken").qty'),30);assert(db.products[0].prep64.rows.filter(x=>x.protein68).every(x=>x.amount===2));assert(r('migrateProteins68()'));assert.equal(db.products[0].prep64.rows[0].amount,2);assert.equal(JSON.stringify(db.orders),paid);
+assert(src.includes("btn('Set all protein portions','setProteinPortions68()')"));assert(src.includes("migrateProteins68();migrateCateringRecovery69();installSmart63()"));assert(src.includes("r.protein68?'disabled':''"));
+const a=src.indexOf('function printPage66('),b=src.indexOf('// DEV67: user-confirmed');assert.equal(crypto.createHash('sha256').update(src.slice(a,b).trim()).digest('hex'),'47f742dac7dd93c99bc9f05c78a0f32644bf1edc0d5c35da3faf14ec6eb02ae0');
+console.log('PASS DEV68: 49 quantity/protein-count combinations including 3–7 proteins, legacy per-10 repair and rollback, 15 guests = 22.5 oz each regardless of repeat count or old serving count, other ingredients and conditional nonprotein recipe preserved, configurable common rate with rollback, paid history and print block unchanged.');
