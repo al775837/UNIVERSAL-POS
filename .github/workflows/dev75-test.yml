@@ -1,7 +1,7 @@
-name: DEV74 POS test
+name: DEV75 POS test
 on:
   push:
-    branches: [dev74-test]
+    branches: [dev75-test]
   workflow_dispatch:
 permissions:
   contents: read

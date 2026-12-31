@@ -1,10 +1,20 @@
-# UNIVERSAL POS — v1.0.5 DEV74 TEST
+# UNIVERSAL POS — v1.0.5 DEV75 TEST
+
+## DEV75 — default-included catering Quick Entry repair
+- Fixes the reported DEV74 issue: a new zero-price modifier in an auto-included catering group was added to the current line without selecting it, causing both receipts to describe it as excluded and the prep checklist to omit it. Direct Quick Entry now atomically selects newly created/reused free included options on the active line, honoring the group rules and limits. Existing exclusions remain intentional; paid or optional selections do not silently add charges.
+- Ingredients stay in their original group. Protein classifications take precedence over ingredient-name heuristics in the summary receipt, preventing a protein with a name like Hot Shrimp from being grouped under sauces. Prep receipt continues using the configured independent portion per person. For ten guests, a free included protein at 1.5 oz/person prints 15 oz without dividing by the protein count.
+- Existing DEV74 active tickets with a protein excluded need a deliberate tap to include it; no automatic migration guesses which earlier exclusions were intentional. Closed history and other open lines are preserved. The catalog still defaults newly ordered buffet options to included.
+- DEV74 mobile snap tabs, plus buttons, customer/prep print layouts and fee settings are preserved. No new internet dependencies. DEV74 prior build and DEV73 approved recovery included.
+- TEST. Local automated suites include the immediate selection, receipt content/ordering, quantity, deselect/reselect, paid modifier and save rollback behavior.
+
 
 ## DEV74 — direct quick entry and mobile navigation
 - Based on approved DEV73. Plus controls create menus, catering categories, products, modifier groups, modifiers and comment presets directly in Sales, without activating layout editing. Existing item/group/modifier/comment reuse uses the catalog library. Shared modifiers update linked items; additions are available on the active ticket without silently selecting them. Save failures roll back catalog and ticket snapshots.
 - Catering proteins default to 1.5 oz per person per selected protein; explicit portion can be changed in the quick entry. Other optional prep portions may be configured; unspecified quantities are not guessed. Existing order selections and closed history are preserved.
 - On mobile, navigation packs whole buttons into viewport-sized snap pages. Active group follows modifier paging. Plus is pinned to the right-hand first row of each mobile modifier page. Desktop keeps approved receipt controls. Hold-and-drag editing is retained.
 - No new network dependencies. DEV73 recovery included. TEST; physical hardware/PWA installation not verified.
+- GitHub Actions PASS: 24 existing regression suites, Chromium at 1440×900, 820×1000 and 390×844 (direct scoped entry, protein portion, shared modifier, group creation, catalog reuse, persistence, complete snap pages, mobile plus position, DEV73 payment/receipt and customer-form browser checks). Commit cc8db82120a89a7c5b3ccf56a1233683f7fa1ae9. https://github.com/al775837/UNIVERSAL-POS/actions/runs/52922118407 .
+- Isolated dev74-test branch only; live release was not changed.
 
 
 ## DEV73 — Fees, surcharges and customer receipt detail
