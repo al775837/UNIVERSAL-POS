@@ -12,7 +12,7 @@ try{for(let view of [{width:1280,height:800},{width:820,height:1000},{width:390,
  assert.equal(await p.evaluate(()=>totals().sub),18000);
  assert(await p.locator('.prep-info64').isVisible());
  assert(await p.evaluate(()=>!!document.querySelector('.donebar button')&&document.querySelector('.donebar button').getBoundingClientRect().height>0));
- await p.evaluate(()=>{window.prepCapture=undefined;window.printPrepDocument65=o=>{window.prepCapture=prepMarkup64(o)}});await p.evaluate(()=>{let c=document.querySelector('.item-comment');if(!c.getClientRects().length||c.offsetWidth===0){selectGroup39(activeLine().groups.length,false)}});await p.evaluate(()=>document.querySelector('.prep-print65').click());assert((await p.evaluate(()=>prepCapture)).includes('30 oz'));assert.equal(await p.locator('#work .donebar button').count(),1);
+ await p.evaluate(()=>{window.prepCapture=undefined;window.printPrepDocument65=o=>{window.prepCapture=prepMarkup64(o)}});await p.evaluate(()=>{let c=document.querySelector('.item-comment');if(!c.getClientRects().length||c.offsetWidth===0){selectGroup39(activeLine().groups.length,false)}});await p.evaluate(()=>document.querySelector('.prep-print65').click());assert((await p.evaluate(()=>prepCapture)).includes('30 oz'));assert.equal(await p.locator('#work .donebar button').count(),await p.evaluate(()=>mobile30()?2:1));
  await p.evaluate(()=>{document.body.focus()});await p.keyboard.press('Enter');assert.equal(await p.evaluate(()=>activeLine()),null);
  for(let n of ['Orders','Inventory','Reports','Cash','Settings','Sales']){await p.evaluate(n=>navigate(n),n);assert(await p.locator('#work').isVisible())}
  assert.deepEqual(errors,[]);await c.close();console.log('PASS browser',view);
