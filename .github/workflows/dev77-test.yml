@@ -1,0 +1,34 @@
+name: DEV77 POS test
+on:
+  push:
+    branches: [dev77-test]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  regression:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Regression tests (offline)
+        run: |
+          set -e
+          for test in tests/*.cjs; do
+            case "$test" in tests/browser*.cjs) continue;; esac
+            node "$test"
+          done
+      - name: Install Chromium
+        run: |
+          npm install --no-save playwright
+          npx playwright install --with-deps chromium
+      - name: Responsive browser tests
+        run: |
+          node tests/browser73.cjs
+          node tests/browser74.cjs
+          node tests/browser76.cjs
+          node tests/browser77.cjs
+          node tests/browser67.optional.js
