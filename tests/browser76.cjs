@@ -29,7 +29,7 @@ for(const viewport of [{width:390,height:844},{width:820,height:1000},{width:144
  await p.evaluate(i=>selectGroup39(i),gi);await p.waitForTimeout(500);
  live=p.locator('.group[data-mod-group="'+gi+'"] .tile').filter({hasText:'Grilled Shrimp'}).first();await live.scrollIntoViewIfNeeded();box=await live.boundingBox();
  await p.mouse.move(box.x+box.width/2,box.y+box.height/2);await p.mouse.down();await p.waitForTimeout(650);await p.mouse.up();
- await p.locator('#layout58Quick [data-delete76]').click();await p.locator('button').filter({hasText:/^Save layout$/}).click();
+ assert.equal(await p.locator('#l57name').inputValue(),'Grilled Shrimp');await p.locator('#layout58Quick [data-delete76]').click();assert(await p.evaluate(()=>layout57&&!product57().groups.some(g=>g.items.some(x=>x[0]==='Grilled Shrimp'))),'staged deletion failed');await p.locator('button').filter({hasText:/^Save layout$/}).click();assert(await p.evaluate(()=>!layout57),'save layout was not applied');
  assert(await p.evaluate(()=>!db.products.find(x=>x.id==='catering53-buffet').groups.some(g=>g.items.some(x=>x[0]==='Grilled Shrimp'))&&!Object.values(activeLine().mods).some(x=>x.name==='Grilled Shrimp')&&!prepRows64(activeLine()).some(x=>x.name==='Grilled Shrimp')));
  assert.equal(await p.evaluate(()=>lineTotal(activeLine())),18000);
  // Category selection in inline editor navigates to real child items.

@@ -3363,6 +3363,8 @@ function finishDrag58(e){
 }
 function findDescriptor58(d){let i=descriptorIndex57(d),g=d.kind==='modifier'?layout57.group:-1;return $('work').querySelector('[data-e58="'+d.kind+'"][data-i58="'+i+'"][data-g58="'+g+'"]')}
 document.addEventListener('pointerdown',e=>{
+ // Guard only the synthetic click following a hold/drag; a new press is a new action.
+ if(!editDrag58&&!editHold58)editClick58=0;
  if(!e.isPrimary||e.button!==0||$('modal').open||quickOpen37()||$('layout58Quick').open)return;
  if(layout57){let b=e.target.closest('[data-e58]');if(b){editHold58={id:e.pointerId,b,x:e.clientX,y:e.clientY,inline:true};try{$('work').setPointerCapture(e.pointerId)}catch{}}return}
  if(page!=='Sales'||e.target.closest('[data-quick74],.comment,.qty15-comment,.qty15-hit>button'))return;
