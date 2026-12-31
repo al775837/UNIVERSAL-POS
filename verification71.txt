@@ -1,0 +1,44 @@
+---- catering56.cjs
+PASS: MENU migration and rollback, blue category grid, direct buffet add, seven existing included options, paid optional excluded, hidden removals, remove/restore and failed-save rollback, unchanged 10 × $18 total, price guard retained and old history untouched.
+---- catering64.cjs
+PASS DEV64: one-time catalog migration and save rollback; existing history unchanged; all buffet inclusions and portion scaling/exclusions; no catering minimum, required protein, fixed package counts, editable customer reuse, tax/tip calculations, cash settlement without duplicate tips, prep printable markup and unknown portion warnings.
+---- catering69.cjs
+PASS DEV69: full startup on fresh and stale-flag saved catalog; 13 products and six categories restored; partial catalog, prices, historical data, custom item IDs, saved cart, 1.5 oz per guest and rollback preserved; mobile portrait startup returns to menu; optional manual restore for disabled catalog.
+---- catering71.cjs
+PASS DEV71: actual inline quick-entry forms add new protein/topping to correct group on active item, preserve old ticket selections/history; selected Shrimp 15 oz, unconfigured topping warning, recipe ordering, consolidated mixed-line order, customer/prep receipts, custom portion retained after reorder/rename, catalog section selection.
+---- inline58.cjs
+PASS: editing markup renders directly into #work; real scoped plus buttons, inert transaction/navigation, no detached layout dialog/gear, animation hooks, unchanged cart.
+---- keypad60.cjs
+PASS: quantity and cash actual keypad functions replace selected text, append, backspace, clear, and enforce digit limits. Input markup and focus initialization checked.
+---- layout56.cjs
+PASS: duplicate standard dining hidden without mutation, required validation honors ticket-level dining, custom paid choice retained; paired buffet removal group hidden with independent custom NO options accessible; 20 dark modifier contrast checks ≥4.5:1; inventory markup and compact layout rules.
+---- layout57.cjs
+PASS: staged ordering across menus, products, groups and modifiers; colors travel with their modifier; failed save rollback; existing cart option index keys, line prices and order history preserved; ticket display follows staged order.
+---- menu59.cjs
+PASS: empty menu deletion, atomic rollback, transfer with unchanged product and historical ticket data, last-menu guard, focus selection and non-text control isolation.
+---- modifier56.cjs
+PASS: customized legacy buffet tray groups auto-selected once, tap to remove/restore, blue selected modifiers despite white product color, hidden linked NO group without duplicate toggle, compact item actions and ticket quantity keypad retained.
+---- offline56.cjs
+PASS: actual worker installed all six local shell resources; simulated network failure returned cached DEV71 page. Browser/device offline still unverified.
+---- open55.cjs
+PASS: open item two fields, old open entries recovered once, direct ticket addition, persistence with case-insensitive reuse, last-price fill, settings edit/delete, invalid input and disabled action guards, atomic rollback, prior orders untouched.
+---- popup59.cjs
+PASS: all four dialog types close safely on backdrop click and Escape; drag beginning inside does not dismiss; click propagation suppressed.
+---- print66.cjs
+PASS DEV66: fixed Epson 72×200 geometry, 48×300, Letter, continuous only measures actual length; both print actions use the new shared document engine; known + unknown totals, separate taco counts, one-unit orders, no minimum, permission guards, current cart unchanged, and print settings.
+---- protein67.cjs
+PASS DEV67: 1.5 oz per selected person, exclusions, preserved existing configured amounts, fixed taco and quesadilla protein weights, atomic migration and add-protein rollback, saved ticket selections and paid history intact, form scope and markup, identical approved print block.
+---- protein68.cjs
+PASS DEV68: 49 quantity/protein-count combinations including 3–7 proteins, legacy per-10 repair and rollback, 15 guests = 22.5 oz each regardless of repeat count or old serving count, other ingredients and conditional nonprotein recipe preserved, configurable common rate with rollback, paid history and print block unchanged.
+---- receipt52.cjs
+PASS: merged main price-driving modifier; extra same-name Chicken remains; modifier ordering, notes, toggle behavior, quantity scaling, pending and no-protein items; original saved data and totals preserved.
+---- render55.cjs
+PASS: actual Sales markup for MENU and Catering category home, active category and product drill-down; no old horizontal strip; no unrelated menu items.
+---- reuse62.cjs
+PASS: cross-menu searchable catalog, independent deep copies, complete item and group configuration, modifier price/color/rules/order, duplicate protection, staged editing and save rollback hooks, original catalog and ticket unchanged.
+---- shared63.cjs
+PASS: one shared MENU library, price overrides survive rename, independent copies, attachment, atomic rollback, idempotent migration, untouched tickets, smart entry.
+---- storage70.cjs
+PASS DEV70: exact Android content:// denied read/write startup has MENU and Catering, 13 items, 6 categories, no warning banner; real test buffet commits in memory and computes 15 oz each for ten guests; payments blocked, healthy local storage writes one durable catalog, failed production writes preserve saved data and warn, corrupt storage untouched.
+---- update61.cjs
+PASS: toolbar & About markup, seven roadmap phases, current/update-available states, exact release validation, unfinished item and save guards, hosted in-place reload, offline failure.

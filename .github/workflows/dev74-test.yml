@@ -1,7 +1,7 @@
-name: DEV73 POS test
+name: DEV74 POS test
 on:
   push:
-    branches: [dev73-test]
+    branches: [dev74-test]
   workflow_dispatch:
 permissions:
   contents: read
@@ -18,7 +18,7 @@ jobs:
         run: |
           set -e
           for test in tests/*.cjs; do
-            if [ "$test" = tests/browser73.cjs ]; then continue; fi
+            case "$test" in tests/browser*.cjs) continue;; esac
             node "$test"
           done
       - name: Install Chromium
@@ -28,4 +28,5 @@ jobs:
       - name: Responsive browser tests
         run: |
           node tests/browser73.cjs
+          node tests/browser74.cjs
           node tests/browser67.optional.js
