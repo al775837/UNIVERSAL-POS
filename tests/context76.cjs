@@ -1,0 +1,26 @@
+const fs=require('fs'),path=require('path'),vm=require('vm'),assert=require('assert');
+const src=fs.readFileSync(path.join(__dirname,'../index.html'),'utf8').match(/<script>([\s\S]*)<\/script>/)[1],noop=()=>{};let saved=null,fail=false;
+const doc={addEventListener:noop,getElementById:id=>({addEventListener:noop,querySelector:()=>null,style:{}}),querySelector:()=>null,querySelectorAll:()=>[]};
+const ctx={document:doc,window:{addEventListener:noop},navigator:{},location:{protocol:'file:'},localStorage:{getItem:()=>saved,setItem:(k,v)=>{if(fail)throw Error('save error');saved=v}},matchMedia:()=>({matches:false,addEventListener:noop,addListener:noop}),console,URL,alert:noop,setTimeout:noop,clearTimeout:noop,requestAnimationFrame:noop,Intl};
+vm.createContext(ctx);const r=x=>vm.runInContext(x,ctx);
+vm.runInContext(src.replace('startupBrowse69();finishStartupStorage70();render();if(storageWarning)showStorageWarning();','startupBrowse69();finishStartupStorage70();'),ctx);
+r("render=()=>{};renderLayout57=()=>{};restoreComment58=()=>{};clearMode58=()=>{};notify=()=>{};let p76=db.products.find(p=>p.id==='catering53-buffet');db.cart=[2,10].map((qty,i)=>{let l={...clonePOS(p76),productId:p76.id,id:'line'+i,qty,mods:{},note:''};initIncluded54(l);return l});selected='line1';cat=p76.category;cateringSection53=sectionFor53(p76);db.orders=[{id:'prior',cart:[clonePOS(db.cart[0])]}];let orig76=JSON.stringify([db.cart[0].mods,db.orders]);let gi76=activeLine().groups.findIndex(g=>g.name==='Protein selections');quickCatalog74(quickScope74('modifier',gi76),[{name:'Shrimp',price:0,portion:1.5}]);let stage76=()=>{layout57={products:clonePOS(db.products),sharedGroups63:clonePOS(db.sharedGroups63),menus:menuNames(),sections:availableSections53(),styles:{},menu:'Catering',section:sectionFor53(p76),product:p76.id,group:gi76,selected:null};editOrigin58={line:'line1'}};stage76()");
+assert(r("let idx76=layoutGroup57().items.findIndex(x=>x[0]==='Shrimp');deleteEdit76('modifier',idx76,'','local')"));
+assert(r("!layoutGroup57().items.some(x=>x[0]==='Shrimp')"));assert(r("activeLine().groups.some(g=>g.items.some(x=>x[0]==='Shrimp'))"));
+const before=r('JSON.stringify(db)');fail=true;r('saveLayout57()');assert.equal(r('JSON.stringify(db)'),before);fail=false;r("storageMode70='persistent';saveLayout57()");
+assert(r("!activeLine().groups.some(g=>g.items.some(x=>x[0]==='Shrimp'))&&!prepRows64(activeLine()).some(x=>x.name==='Shrimp')"));
+assert.equal(r('JSON.stringify([db.cart[0].mods,db.orders])'),r('orig76'));
+// Simulated rename/price/portion operation retains selection and recalculates current item.
+r("quickCatalog74(quickScope74('modifier',gi76),[{name:'Shrimp',price:0,portion:1.5}]);stage76();let g76=layoutGroup57(),j76=g76.items.findIndex(x=>x[0]==='Shrimp');g76.items[j76]=['Grilled Shrimp',50];renameRecipeOption71(product57(),'Shrimp','Grilled Shrimp');product57().prep64.rows.find(x=>x.when==='Grilled Shrimp').amount=2;editChange76(product57(),g76,'Shrimp','Grilled Shrimp',50,2,false);saveLayout57()");
+assert.equal(r("prepRows64(activeLine()).find(x=>x.name==='Grilled Shrimp').qty"),20);
+assert.equal(r("lineTotal(activeLine())"),18500);
+assert(r("!Object.values(activeLine().mods).some(m=>m.name==='Shrimp')&&Object.values(activeLine().mods).some(m=>m.name==='Grilled Shrimp')"));
+assert.equal(r('JSON.stringify([db.cart[0].mods,db.orders])'),r('orig76'));
+r("stage76();let sharedProduct76=layout57.products.find(p=>p.category==='MENU'&&p.groups.some(g=>g.sharedId63&&g.items.length>2&&minimum38(g)<g.items.length));layout57.menu='MENU';layout57.product=sharedProduct76.id;layout57.group=sharedProduct76.groups.findIndex(g=>g.sharedId63&&g.items.length>2&&minimum38(g)<g.items.length);let sharedId76=layoutGroup57().sharedId63;let name76=layoutGroup57().items[0][0];let sharedCount76=rec63(layout57,sharedId76).group.items.length");
+assert(r("deleteEdit76('modifier',0,'','local')"));assert(r("!layoutGroup57().sharedId63&&rec63(layout57,sharedId76).group.items.length===sharedCount76"));
+r("stage76();layout57.menu='MENU';layout57.product=sharedProduct76.id;layout57.group=product57().groups.findIndex(g=>g.sharedId63===sharedId76)");
+assert(r("deleteEdit76('modifier',0,'','all')"));assert(r("rec63(layout57,sharedId76).group.items.length===sharedCount76-1&&layout57.products.every(p=>p.groups.filter(g=>g.sharedId63===sharedId76).every(g=>!g.items.some(x=>x[0]===name76)))"));
+r("stage76();let sec76=sections57().indexOf('Burrito Packs')");
+assert(!r("deleteEdit76('section',sec76,'','local')"));
+assert(r("deleteEdit76('section',sec76,'Taco Packs','local')"));assert(r("!sections57().includes('Burrito Packs')&&layout57.products.filter(p=>p.name.includes('Burrito Pack')).every(p=>sectionFor53(p)==='Taco Packs')"));
+console.log('PASS DEV76: staged deletion and rollback, active item rename/price/portion and selection, other active lines/history preserved, linked local/all scope, occupied category transfer');

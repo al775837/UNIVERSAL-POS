@@ -48,3 +48,6 @@ PASS DEV70: exact Android content:// denied read/write startup has MENU and Cate
 PASS DEV72: 51 state/DC presets and all 77 NY reporting codes; precise combined rates, actual state/jurisdiction change handlers, manual overrides, validation, saved selection, atomic failure rollback, tax/exempt calculations, unchanged cart/held records and completed history, offline embedded dataset.
 ---- tests/update61.cjs
 PASS: toolbar & About markup, seven roadmap phases, current/update-available states, exact release validation, unfinished item and save guards, hosted in-place reload, offline failure.
+
+GitHub Actions: SUCCESS — https://github.com/al775837/UNIVERSAL-POS/actions/runs/52923207013
+25 Node regression suites; real Chromium desktop/tablet/mobile testing. New free catering protein immediately included, correct 10-person portion, customer summary, deselect/reselect. Physical printer, handset touch and installed PWA offline not tested.

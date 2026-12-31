@@ -1,11 +1,17 @@
-# UNIVERSAL POS — v1.0.5 DEV75 TEST
+# UNIVERSAL POS — v1.0.5 DEV76 TEST
+
+## DEV76 — Contextual catalog editor
+- Long-press an ordering button to open layout editing at that exact menu, category, item, group or modifier. On release without dragging, a modifier opens its form. Navigation buttons show their children immediately, independent of mobile ordering page styles. The selected menu/category/item/group has a visible Edit action in the editor toolbar. Hold and drag tiles to reorder within their own section; plus buttons stay scoped.
+- Edit names, item/option prices (smart entry), colors, group mode, comments, and catering portions. Default free selection and prep inclusion can be adjusted per catering modifier. Apply stages changes; Save layout commits; Cancel discards. Shared groups/modifiers offer local independent copy or linked updates. Existing menu/category assignments must be transferred before deletion; item, group, option and comment deletion requires confirmation. Existing recorded tickets remain intact except explicit modifier rename/price/portion/deletion on the current open item being edited. Other catalog changes apply to future orders.
+- Prep calculation and customer receipt use the current line snapshot. Paid orders and other lines retain recorded values. Existing order selection taps and direct Quick Entry remain unchanged. New free direct Quick Entry modifiers are still selected automatically on the active buffet.
+- TEST; DEV75 recovery archived. Local automated regression and simulated offline worker tests run; physical handset, actual thermal printer and installed PWA not verified. GitHub test branch only; production publication not requested.
 
 ## DEV75 — default-included catering Quick Entry repair
 - Fixes the reported DEV74 issue: a new zero-price modifier in an auto-included catering group was added to the current line without selecting it, causing both receipts to describe it as excluded and the prep checklist to omit it. Direct Quick Entry now atomically selects newly created/reused free included options on the active line, honoring the group rules and limits. Existing exclusions remain intentional; paid or optional selections do not silently add charges.
 - Ingredients stay in their original group. Protein classifications take precedence over ingredient-name heuristics in the summary receipt, preventing a protein with a name like Hot Shrimp from being grouped under sauces. Prep receipt continues using the configured independent portion per person. For ten guests, a free included protein at 1.5 oz/person prints 15 oz without dividing by the protein count.
 - Existing DEV74 active tickets with a protein excluded need a deliberate tap to include it; no automatic migration guesses which earlier exclusions were intentional. Closed history and other open lines are preserved. The catalog still defaults newly ordered buffet options to included.
 - DEV74 mobile snap tabs, plus buttons, customer/prep print layouts and fee settings are preserved. No new internet dependencies. DEV74 prior build and DEV73 approved recovery included.
-- TEST. Local automated suites include the immediate selection, receipt content/ordering, quantity, deselect/reselect, paid modifier and save rollback behavior.
+- TEST. 25 automated regression suites passed. GitHub Actions passed Node and real Chromium at 1440×900, 820×1000 and 390×844, including immediate inclusion and 10-person scaled prep quantity, correct summary and exclusions, deselect/reselect, and existing navigation/quick catalog/payment/receipt/customer forms. Commit cebee385e6edd8bf5641f93c1260458619f99fae. https://github.com/al775837/UNIVERSAL-POS/actions/runs/52923207013 . Physical printer, actual handset and installed offline PWA remain unverified. Isolated test branch only; no live publication.
 
 
 ## DEV74 — direct quick entry and mobile navigation

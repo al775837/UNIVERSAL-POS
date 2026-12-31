@@ -4,13 +4,13 @@ const noop=()=>{};let saved=null,form,reads=0,writes=0,fail=false;
 const nodes={l57name:{value:'',focus:noop},l57price:{value:'0'},l57color:{value:'#225d94'}};
 const dialog={replaceChildren:noop,append:f=>form=f,showModal:noop,close:noop,addEventListener:noop,querySelector:()=>null,style:{}};
 nodes.layout58Quick=dialog;
-const doc={addEventListener:noop,getElementById:id=>nodes[id]||{addEventListener:noop,querySelector:()=>null,style:{}},querySelector:()=>null,querySelectorAll:()=>[],createElement:n=>n==='form'?{firstElementChild:{after:noop},querySelector:()=>({}),append:noop}:{}};
+const doc={addEventListener:noop,getElementById:id=>nodes[id]||{addEventListener:noop,querySelector:()=>null,style:{}},querySelector:()=>null,querySelectorAll:()=>[],createElement:n=>n==='form'?{firstElementChild:{after:noop},querySelector:()=>({addEventListener:noop}),append:noop}:{}};
 const ctx={document:doc,window:{addEventListener:noop},navigator:{},location:{protocol:'file:'},localStorage:{getItem:()=>{reads++;return saved},setItem:(k,v)=>{if(fail)throw Error('save error');saved=v;writes++}},matchMedia:()=>({matches:false,addEventListener:noop,addListener:noop}),console,URL,alert:noop,setTimeout:noop,clearTimeout:noop,requestAnimationFrame:noop,Intl};
 vm.createContext(ctx);const r=x=>vm.runInContext(x,ctx);
 vm.runInContext(src.replace('startupBrowse69();finishStartupStorage70();render();if(storageWarning)showStorageWarning();','startupBrowse69();finishStartupStorage70();'),ctx);
 r("render=()=>{};renderLayout57=()=>{};cancelLayout57=()=>{layout57=null};restoreComment58=()=>{};notify=()=>{};let p71=db.products.find(p=>p.id==='catering53-buffet');db.cart=[2,10].map((qty,i)=>{let l={...clonePOS(p71),productId:p71.id,id:'line'+i,qty,mods:{},note:''};initIncluded54(l);return l});selected='line1';editOrigin58={line:'line1'};db.orders=[{id:'historical',cart:[clonePOS(db.cart[0])]}];layout57={products:clonePOS(db.products),sharedGroups63:clonePOS(db.sharedGroups63||[]),menus:clonePOS(db.menus),sections:availableSections53(),styles:{},menu:'Catering',product:p71.id,group:1,section:sectionFor53(p71)}");
 const old=r('JSON.stringify(db.orders)'), originalMods=r('JSON.stringify(db.cart[1].mods)');
-function enter(name,group){r('layout57.group='+group+';editLayoutForm57("modifier",-1)');nodes.l57name.value=name;nodes.l57price.value='0';form.onsubmit({preventDefault:noop});}
+function enter(name,group){r('layout57.group='+group+';editLayoutForm57("modifier",-1)');nodes.l57name.value=name;nodes.l57price.value='0';nodes.portion76={value:group===1?'1.5':''};nodes.prep76={checked:true};nodes.default76={checked:true};form.onsubmit({preventDefault:noop});}
 enter('Shrimp',1);enter('Pickled Onions',2);
 // Actual staged quick entry handlers and save action.
 assert(r('product57().groups[1].items.some(x=>x[0]==="Shrimp")'));assert(r('product57().groups[2].items.some(x=>x[0]==="Pickled Onions")'));
