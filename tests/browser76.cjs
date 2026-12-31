@@ -3,13 +3,13 @@ const {chromium}=require('playwright'),assert=require('assert'),path=require('pa
 for(const viewport of [{width:390,height:844},{width:820,height:1000},{width:1440,height:900}]){
  const c=await b.newContext({viewport,hasTouch:viewport.width<1000,isMobile:viewport.width<700}),p=await c.newPage(),errors=[];p.on('pageerror',e=>{errors.push(e.message);console.error(e.message)});p.on('dialog',d=>d.type()==='confirm'?d.accept():d.dismiss());
  await p.goto(pathToFileURL(path.resolve(__dirname,'../index.html')).href);
- await p.evaluate(()=>{cat='Catering';cateringSection53='Taco or Plato Buffet';add('catering53-buffet');setItemQty39(activeLine().id,10);let gi=activeLine().groups.findIndex(g=>g.name==='Protein selections');quickCatalog74(quickScope74('modifier',gi),[{name:'Shrimp test',price:0,portion:1.5}]);selectGroup39(gi)});
+ await p.evaluate(()=>{db.saveConfirm='false';cat='Catering';cateringSection53='Taco or Plato Buffet';add('catering53-buffet');setItemQty39(activeLine().id,10);let gi=activeLine().groups.findIndex(g=>g.name==='Protein selections');quickCatalog74(quickScope74('modifier',gi),[{name:'Shrimp test',price:0,portion:1.5}]);selectGroup39(gi)});
  await p.waitForTimeout(500);
  const gi=await p.evaluate(()=>activeLine().groups.findIndex(g=>g.name==='Protein selections'));
  let live=p.locator('.group[data-mod-group="'+gi+'"] .tile').filter({hasText:'Shrimp test'}).first();
  await live.scrollIntoViewIfNeeded();let box=await live.boundingBox();assert(box);
  // real pointer hold, not synthetic layout state
- await p.mouse.move(box.x+box.width/2,box.y+box.height/2);let hit=await p.evaluate(({x,y})=>{let e=document.elementFromPoint(x,y);return {tag:e?.tagName,cls:e?.className,text:e?.textContent?.slice(0,120),descriptor:e&&liveLayoutDescriptor57(liveTarget57(e)||e)}},{x:box.x+box.width/2,y:box.y+box.height/2});console.log('HOLD HIT',JSON.stringify(hit));await p.mouse.down();await p.waitForTimeout(650);console.log('HOLD READY',await p.evaluate(()=>JSON.stringify({layout:!!layout57,group:layout57?.group,select:layout57?.selected,hold:editHold58&&{initial:editHold58.initial,id:editHold58.id,descriptor:editHold58.descriptor},dialog:$('layout58Quick').open})));await p.mouse.up();
+ await p.mouse.move(box.x+box.width/2,box.y+box.height/2);let hit=await p.evaluate(({x,y})=>{let e=document.elementFromPoint(x,y);return {tag:e?.tagName,cls:e?.className,text:e?.textContent?.slice(0,120),descriptor:e&&liveLayoutDescriptor57(liveTarget57(e)||e)}},{x:box.x+box.width/2,y:box.y+box.height/2});assert.equal(hit.descriptor?.name,'Shrimp test',JSON.stringify(hit));await p.mouse.down();await p.waitForTimeout(650);await p.mouse.up();
  await p.waitForTimeout(150);
  assert(await p.locator('#layout58Quick').isVisible(),'exact modifier form did not open: '+await p.evaluate(()=>JSON.stringify({layout:!!layout57,selection:layout57?.selected,hold:!!editHold58,drag:!!editDrag58,html:$('work').innerText.slice(0,500)})));
  assert.equal(await p.locator('#l57name').inputValue(),'Shrimp test');assert.equal(await p.locator('#portion76').inputValue(),'1.5');
@@ -18,6 +18,9 @@ for(const viewport of [{width:390,height:844},{width:820,height:1000},{width:144
  assert(await p.locator('#work [data-e58=modifier]').filter({hasText:'Grilled Shrimp'}).count());
  // All product modifier groups are present and actually rendered, including Mobile.
  let visibility=await p.evaluate(()=>[...document.querySelectorAll('.edit-group58')].map(el=>({text:el.innerText,rect:el.getBoundingClientRect().height,tiles:el.querySelectorAll('[data-e58=modifier]').length})));assert(visibility.every(x=>x.rect>30));assert(visibility.some(x=>x.text.includes('Protein selections')&&x.text.includes('Grilled Shrimp')));
+ let tiles=p.locator('[data-scope58="modifier-'+gi+'"] [data-e58=modifier]');let from=tiles.nth(0),to=tiles.nth(1);await from.scrollIntoViewIfNeeded();await to.scrollIntoViewIfNeeded();let f=await from.boundingBox(),t=await to.boundingBox(),first=await from.innerText(),second=await to.innerText();
+ await p.mouse.move(f.x+f.width/2,f.y+f.height/2);await p.mouse.down();await p.mouse.move(t.x+t.width/2,t.y+t.height/2,{steps:12});await p.waitForTimeout(120);await p.mouse.up();await p.waitForTimeout(400);assert.equal(await tiles.nth(0).innerText(),second,'drag reorder failed');
+
  await p.locator('button').filter({hasText:/^Save layout$/}).click();
  assert(await p.evaluate(()=>activeLine().groups.some(g=>g.items.some(x=>x[0]==='Grilled Shrimp'&&x[1]===50))));
  assert(await p.evaluate(()=>prepRows64(activeLine()).some(x=>x.name==='Grilled Shrimp'&&x.qty===20)));
