@@ -1,4 +1,8 @@
-# UNIVERSAL POS — v1.0.5 DEV76 TEST
+# UNIVERSAL POS — v1.0.5 DEV77 TEST
+
+## DEV77 — Prep receipt preview
+- The existing Print Prep Receipt button now opens the preparation receipt inside the same in-app receipt modal used for the current customer receipt. Printing occurs only after selecting Print / PDF. The preview and print share the same snapshot, contents, permissions and existing independent preparation printer configuration.
+- DEV76 remains recoverable in Git history. No storage schema changes. TEST: syntax, preparation print geometry, simulated offline caching, receipt grouping, included modifier and contextual editing regression tests passed. Browser/device visual review, installed PWA, and physical printer testing remain pending.
 
 ## DEV76 — Contextual catalog editor
 - Long-press an ordering button to open layout editing at that exact menu, category, item, group or modifier. On release without dragging, a modifier opens its form. Navigation buttons show their children immediately, independent of mobile ordering page styles. The selected menu/category/item/group has a visible Edit action in the editor toolbar. Hold and drag tiles to reorder within their own section; plus buttons stay scoped.
