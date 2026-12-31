@@ -3279,9 +3279,9 @@ function editLayoutForm57(k,i){
  };
  $('l57name').focus();
 }
-function liveLayoutDescriptor57(el){let l=activeLine(),p=l&&db.products.find(x=>x.id===l.productId),d={};if(el.matches('[data-cat]'))return {kind:'menu',menu:el.dataset.cat,name:el.dataset.cat};if(el.matches('[data-section53]'))return {kind:'section',menu:cat,section:el.dataset.section53,name:el.dataset.section53};if(el.matches('[data-product]'))return {kind:'product',product:el.dataset.product};if(!p)return null;if(el.matches('[data-comment]'))return {kind:'comment',product:p.id,name:el.dataset.comment};let groupEl=el.closest('[data-mod-group]'),gi=el.matches('[data-tab39]')?Number(el.dataset.tab39):Number(groupEl?.dataset.modGroup),g=l.groups[gi];if(!g)return null;d={kind:el.matches('.tile')?'modifier':'group',product:p.id,groupName:g.name};if(d.kind==='modifier'){let i=Number(el.dataset.option57);if(!Number.isInteger(i)||!g.items[i])return null;d.name=g.items[i][0];d.price=g.items[i][1]}return d}
+function liveLayoutDescriptor57(el){let l=activeLine(),p=l&&db.products.find(x=>x.id===l.productId),d={};if(el.matches('[data-cat]'))return {kind:'menu',menu:el.dataset.cat,name:el.dataset.cat};if(el.matches('[data-section53]'))return {kind:'section',menu:cat,section:el.dataset.section53,name:el.dataset.section53};if(el.matches('[data-product]'))return {kind:'product',product:el.dataset.product};if(!p)return null;if(el.matches('[data-comment]'))return {kind:'comment',product:p.id,name:el.dataset.comment};let groupEl=el.closest('[data-mod-group]'),gi=el.matches('[data-tab39]')?Number(el.dataset.tab39):Number(groupEl?.dataset.modGroup),g=l.groups[gi];if(!g)return null;d={kind:el.matches('[data-option57]')?'modifier':'group',product:p.id,groupName:g.name};if(d.kind==='modifier'){let i=Number(el.dataset.option57);if(!Number.isInteger(i)||!g.items[i])return null;d.name=g.items[i][0];d.price=g.items[i][1]}return d}
 function descriptorIndex57(d){let p=product57(),g=layoutGroup57();return d.kind==='menu'?layout57.menus.indexOf(d.name):d.kind==='section'?sections57().indexOf(d.name):d.kind==='product'?menuProducts57().findIndex(x=>x.id===d.product):d.kind==='group'?p?.groups.findIndex(x=>x.name===d.groupName):d.kind==='modifier'?g?.items.findIndex(x=>x[0]===d.name&&x[1]===d.price):presetsFor(p).findIndex(x=>x.text===d.name)}
-function liveTarget57(e){return e?.closest?.('[data-cat],[data-section53],[data-product],.pos-options .tile,.pos-options [data-mod-group] h3,[data-tab39],.comment-presets [data-comment]')}
+function liveTarget57(e){return e?.closest?.('[data-cat],[data-section53],[data-product],.pos-options [data-option57],.pos-options [data-mod-group] h3,[data-tab39],.comment-presets [data-comment]')}
 
 function beginLayout57(source=null){return startEdit58(source)}
 function cancelLayout57(){layout57=null;drag57=null;clearMode58()}
@@ -3316,7 +3316,7 @@ function renderLayout57(){
  (p?'<div class="edit-options58" data-scope58="group">'+groups.map(({g,i})=>{let ids=optionIndices46(g),count=ids.length+1,cols=Math.max(1,Math.ceil(count/8)),rows=Math.max(1,Math.ceil(count/cols));return '<div class="edit-group58" data-group58="'+i+'" style="--group-weight:'+cols+';--group-cols:'+cols+'"><h3>'+editTile58('group',i,g.name,'',false,-1,'edit-group-title58')+'</h3><div class="grid edit-mods58" data-scope58="modifier-'+i+'" style="--group-cols:'+cols+';--group-rows46:'+rows+';--mobile-rows58:'+Math.max(1,Math.ceil(count/3))+'">'+ids.map(j=>editTile58('modifier',j,g.items[j][0],editModifierStyle58(p,g,j),false,i,'tile',g.items[j][1]||g.basePrice?money(g.items[j][1]):'')).join('')+plus58('modifier',i)+'</div></div>'}).join('')+
  '<div class="edit-group-add58">'+plus58('group')+'</div><div class="edit-comments58"><h3>Item comments</h3><div class="comment-presets" data-scope58="comment">'+presetsFor(p).map((x,i)=>editTile58('comment',i,x.text+(x.enabled===false?' (hidden)':''),'',false,-1,'preset19')).join('')+plus58('comment')+'</div></div></div>':'')+
  '<div class="edit-status58" role="status">Editing layout · Drag buttons to move them · + adds a button</div>';
- if(sel&&['menu','section','product','group'].includes(sel.kind)){let bar=document.createElement('div');bar.className='context-edit76';bar.innerHTML='<span>'+esc(layoutLabel57(sel.kind,sel.i)||'')+'</span><button type="button" onclick="editSelected76()">Edit '+editLabel76(sel.kind)+'</button>';w.querySelector('.edit-top58').append(bar)}
+ if(sel&&['menu','section','product','group','modifier','comment'].includes(sel.kind)){let bar=document.createElement('div');bar.className='context-edit76';bar.innerHTML='<span>'+esc(layoutLabel57(sel.kind,sel.i)||'')+'</span><button type="button" onclick="editSelected76()">Edit '+editLabel76(sel.kind)+'</button>';w.querySelector('.edit-top58').append(bar)}
  w.scrollTop=scroll;
 }
 function pick58(b){let k=b.dataset.e58,i=Number(b.dataset.i58),g=Number(b.dataset.g58);if(k==='menu')selectLayout57(k,layout57.menus[i]);else if(k==='section')selectLayout57(k,sections57()[i]);else if(k==='product')selectLayout57(k,menuProducts57()[i]?.id);else if(k==='group')layout57.group=i;else if(k==='modifier')layout57.group=g}
@@ -3367,17 +3367,29 @@ document.addEventListener('pointerdown',e=>{
  if(page!=='Sales'||e.target.closest('[data-quick74],.comment,.qty15-comment,.qty15-hit>button'))return;
  let b=liveTarget57(e.target),descriptor=b&&liveLayoutDescriptor57(b);if(!descriptor)return;
  let h={id:e.pointerId,b,descriptor,x:e.clientX,y:e.clientY};editHold58=h;
- h.timer=setTimeout(()=>{if(editHold58!==h)return;if(!startEdit58(h.descriptor))return;let tile=findDescriptor58(h.descriptor);if(tile){let k=tile.dataset.e58,i=Number(tile.dataset.i58),g=Number(tile.dataset.g58);layout57.selected={kind:k,i,g};renderLayout57();tile=findDescriptor58(h.descriptor);revealEdit76(k,i,g);editHold58={id:h.id,b:tile,x:h.x,y:h.y,inline:true,initial:true};try{$('work').setPointerCapture(h.id)}catch{}}else{editClick58=performance.now()+500;editHold58=null}},520);
+ h.timer=setTimeout(()=>{
+  if(editHold58!==h)return;
+  // Capture on the permanent workspace BEFORE replacing the source tile.
+  // Otherwise a mobile browser can cancel the gesture when the ordering DOM disappears.
+  try{$('work').setPointerCapture(h.id)}catch{}
+  if(!startEdit58(h.descriptor))return;
+  let k=h.descriptor.kind,i=descriptorIndex57(h.descriptor),g=k==='modifier'?layout57.group:-1;
+  if(i<0){editHold58=null;editClick58=performance.now()+500;return}
+  layout57.selected={kind:k,i,g};renderLayout57();
+  let tile=findDescriptor58(h.descriptor);
+  editHold58={id:h.id,b:tile,x:h.x,y:h.y,inline:true,initial:true,descriptor:h.descriptor};
+  if(tile)revealEdit76(k,i,g);
+ },520);
 },true);
 document.addEventListener('pointermove',e=>{
  if(editDrag58){preview58(e);return}
  let h=editHold58;if(!h||h.id!==e.pointerId)return;
- if(Math.hypot(e.clientX-h.x,e.clientY-h.y)>8){clearTimeout(h.timer);editHold58=null;if(h.inline){lift58(h.b,{pointerId:h.id,clientX:h.x,clientY:h.y});preview58(e)}}
+ if(Math.hypot(e.clientX-h.x,e.clientY-h.y)>8){clearTimeout(h.timer);editHold58=null;if(h.inline&&h.b){lift58(h.b,{pointerId:h.id,clientX:h.x,clientY:h.y});preview58(e)}}
 },true);
 function endPointer58(e){
  if(editDrag58){finishDrag58(e);return}
  let h=editHold58;if(!h||h.id!==e.pointerId)return;clearTimeout(h.timer);editHold58=null;
- if(h.inline&&e.type==='pointerup'){let k=h.b.dataset.e58,i=Number(h.b.dataset.i58),g=Number(h.b.dataset.g58);chooseEdit76(h.b);editClick58=performance.now()+220;e.preventDefault();e.stopImmediatePropagation()}
+ if(h.inline&&(e.type==='pointerup'||h.initial&&e.type==='pointercancel')){let b=h.descriptor?findDescriptor58(h.descriptor):h.b;if(b&&layout57){chooseEdit76(b);editClick58=performance.now()+350;e.preventDefault();e.stopImmediatePropagation()}}
 }
 document.addEventListener('pointerup',endPointer58,true);document.addEventListener('pointercancel',endPointer58,true);
 document.addEventListener('click',e=>{

@@ -9,9 +9,9 @@ for(const viewport of [{width:390,height:844},{width:820,height:1000},{width:144
  let live=p.locator('.group[data-mod-group="'+gi+'"] .tile').filter({hasText:'Shrimp test'}).first();
  await live.scrollIntoViewIfNeeded();let box=await live.boundingBox();assert(box);
  // real pointer hold, not synthetic layout state
- await p.mouse.move(box.x+box.width/2,box.y+box.height/2);await p.mouse.down();await p.waitForTimeout(650);await p.mouse.up();
+ await p.mouse.move(box.x+box.width/2,box.y+box.height/2);let hit=await p.evaluate(({x,y})=>{let e=document.elementFromPoint(x,y);return {tag:e?.tagName,cls:e?.className,text:e?.textContent?.slice(0,120),descriptor:e&&liveLayoutDescriptor57(liveTarget57(e)||e)}},{x:box.x+box.width/2,y:box.y+box.height/2});console.log('HOLD HIT',JSON.stringify(hit));await p.mouse.down();await p.waitForTimeout(650);console.log('HOLD READY',await p.evaluate(()=>JSON.stringify({layout:!!layout57,group:layout57?.group,select:layout57?.selected,hold:editHold58&&{initial:editHold58.initial,id:editHold58.id,descriptor:editHold58.descriptor},dialog:$('layout58Quick').open})));await p.mouse.up();
  await p.waitForTimeout(150);
- assert(await p.locator('#layout58Quick').isVisible(),'exact modifier form did not open');
+ assert(await p.locator('#layout58Quick').isVisible(),'exact modifier form did not open: '+await p.evaluate(()=>JSON.stringify({layout:!!layout57,selection:layout57?.selected,hold:!!editHold58,drag:!!editDrag58,html:$('work').innerText.slice(0,500)})));
  assert.equal(await p.locator('#l57name').inputValue(),'Shrimp test');assert.equal(await p.locator('#portion76').inputValue(),'1.5');
  await p.locator('#l57name').fill('Grilled Shrimp');await p.locator('#l57price').fill('0.50');await p.locator('#portion76').fill('2');
  await p.locator('#layout58Quick button[type=submit]').click();
